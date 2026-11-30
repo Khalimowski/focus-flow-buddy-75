@@ -124,9 +124,7 @@ autoryzacji konektora Cloudflare albo dashboardu), zgłoszenie sitemapy.
   przez UTM/`referrer` w linku do Play (widoczne w Play Console → Pozyskiwanie).
   Wymaga: założenia strony w CF Web Analytics (token; dashboard albo konektor
   Cloudflare po autoryzacji) i dopisania zdania o analityce w `/privacy`
-  (`src/routes/privacy.tsx` — to kod aplikacji → bump wersji wg CLAUDE.md,
-  bez wpisu „co nowego”, bo w aplikacji nic się nie zmienia dla użytkownika…
-  wpis w CHANGELOG jest wymagany tylko dla zmian widocznych; ta jest niewidoczna).
+  (`src/routes/privacy.tsx` — to kod aplikacji, więc bump `versionCode`/`versionName`/`APP_VERSION` wg CLAUDE.md; wpis w CHANGELOG pomijamy, bo zmiana jest niewidoczna w aplikacji).
 - **Dane o frazach:** brak. Frazy szacowane z wyszukiwarki, podpowiedzi Google,
   „Ludzie pytają też”, Reddit/fora; w `keywords.md` każda fraza ma oznaczenie
   „szacunek”, a lista stron jest weryfikowana po 4–8 tygodniach danymi z Search Console.
