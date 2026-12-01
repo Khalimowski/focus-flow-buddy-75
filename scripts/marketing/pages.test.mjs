@@ -67,7 +67,7 @@ test("title over 60 chars is reported with file and field", () => {
 
 test("one-way alternate is reported", () => {
   const msgs = mutated((d) =>
-    edit(d, "pl/aplikacja-na-adhd.md", (s) => s.replace(/^alternate: .*\n/m, "")));
+    edit(d, "pl/aplikacja-na-adhd.md", (s) => s.replace(/^alternate: .*\r?\n/m, "")));
   assert.ok(msgs.some((m) => m.includes("adhd-app.md") && m.includes("alternate")), msgs.join("\n"));
 });
 
@@ -86,7 +86,7 @@ test("banned claim in body is reported", () => {
 test("missing pl landing is reported", () => {
   const msgs = mutated((d) => {
     fs.rmSync(path.join(d, "pl", "index.md"));
-    edit(d, "en/index.md", (s) => s.replace(/^alternate: .*\n/m, ""));
+    edit(d, "en/index.md", (s) => s.replace(/^alternate: .*\r?\n/m, ""));
   });
   assert.ok(msgs.some((m) => m.includes("landing") && m.includes("pl")), msgs.join("\n"));
 });
@@ -97,7 +97,7 @@ test("short article, missing date, duplicate title, lang/folder mismatch", () =>
   assert.ok(short.some((m) => m.includes("start-your-day.md") && m.includes("words")), short.join("\n"));
 
   const nodate = mutated((d) =>
-    edit(d, "en/blog/start-your-day.md", (s) => s.replace(/^date: .*\n/m, "")));
+    edit(d, "en/blog/start-your-day.md", (s) => s.replace(/^date: .*\r?\n/m, "")));
   assert.ok(nodate.some((m) => m.includes("start-your-day.md") && m.includes("date")), nodate.join("\n"));
 
   const dup = mutated((d) => {
