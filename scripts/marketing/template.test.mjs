@@ -12,7 +12,7 @@ const byId = (id) => pages.find((p) => p.id === id);
 
 function ldBlocks(html) {
   return [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) =>
-    JSON.parse(m[1].replaceAll("<\\/", "</")),
+    JSON.parse(m[1]),
   );
 }
 
@@ -73,7 +73,7 @@ test("JSON-LD parses and has offers price 0 on landing", () => {
 test("article: disclaimer, breadcrumbs, Article ld, no SoftwareApplication", () => {
   const p = byId("article-start-en");
   const html = renderPage(p, pages, SITE);
-  assert.ok(html.includes("FlowDay is an organising tool, not therapy or medical advice."));
+  assert.ok(html.includes("FlowDay is an organizing tool, not therapy or medical advice."));
   const blocks = jsonLd(p, SITE).concat();
   const types = blocks.map((b) => b["@type"]);
   assert.ok(types.includes("BreadcrumbList") && types.includes("Article"));
@@ -109,7 +109,7 @@ test("index page: breadcrumb only, no disclaimer", () => {
   const html = renderPage(p, [...pages, p], SITE);
   const types = jsonLd(p, SITE).map((b) => b["@type"]);
   assert.deepEqual(types, ["BreadcrumbList"]);
-  assert.ok(!html.includes("organising tool"));
+  assert.ok(!html.includes("organizing tool"));
 });
 
 test("nav, language switch, logo, footer", () => {
@@ -134,10 +134,11 @@ test("no scripts except JSON-LD and beacon", () => {
   }
 });
 
-test("</ is escaped inside JSON-LD", () => {
-  const p = { ...byId("landing-en"), faq: [{ q: "x", a: "</script><b>y" }] };
+test("every < is escaped inside JSON-LD and round-trips", () => {
+  const p = { ...byId("landing-en"), faq: [{ q: "x </script><b>", a: "</script><b>y" }] };
   const html = renderPage(p, pages, SITE);
   const inner = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]);
-  assert.ok(inner.every((s) => !s.includes("</")));
+  assert.ok(inner.every((s) => !s.includes("<")));
+  assert.ok(ldBlocks(html).some((o) => JSON.stringify(o).includes("x </script><b>")));
   assert.ok(ldBlocks(html).length >= 1);
 });

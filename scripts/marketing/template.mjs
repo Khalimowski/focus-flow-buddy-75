@@ -16,7 +16,7 @@ const TEXT = {
   },
   en: {
     cta: "Get it on Google Play",
-    disclaimer: "FlowDay is an organising tool, not therapy or medical advice.",
+    disclaimer: "FlowDay is an organizing tool, not therapy or medical advice.",
     other: "Polski",
     blog: "Blog",
     privacy: "Privacy",
@@ -104,7 +104,7 @@ export function jsonLd(page, site) {
 }
 
 const ldScript = (obj) =>
-  `<script type="application/ld+json">${JSON.stringify(obj).replace(/<\//g, "<\\/")}</script>`;
+  `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, "\\u003c")}</script>`;
 
 function twinOf(page, pages) {
   return page.alternate ? pages.find((p) => p.id === page.alternate) : undefined;

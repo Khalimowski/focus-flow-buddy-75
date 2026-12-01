@@ -43,6 +43,9 @@ function blogIndexes(pages, site) {
   return out;
 }
 
+// Only pages with a real date get a lastmod; a build-date fallback would claim every page changed on every deploy.
+const lastmod = (d) => (d ? `    <lastmod>${ymd(d)}</lastmod>\n` : "");
+
 function sitemap(pages, site, now) {
   const byId = new Map(pages.map((p) => [p.id, p]));
   const entries = pages.map((p) => {
@@ -51,9 +54,9 @@ function sitemap(pages, site, now) {
     if (twin) {
       for (const q of [p, twin]) links.push(`    <xhtml:link rel="alternate" hreflang="${q.lang}" href="${xml(q.url)}" />`);
     }
-    return `  <url>\n    <loc>${xml(p.url)}</loc>\n    <lastmod>${ymd(p.updated ?? p.date ?? now)}</lastmod>\n${links.length ? links.join("\n") + "\n" : ""}  </url>`;
+    return `  <url>\n    <loc>${xml(p.url)}</loc>\n${lastmod(p.updated ?? p.date)}${links.length ? links.join("\n") + "\n" : ""}  </url>`;
   });
-  entries.push(`  <url>\n    <loc>${xml(site.origin + "/privacy")}</loc>\n    <lastmod>${ymd(now)}</lastmod>\n  </url>`);
+  entries.push(`  <url>\n    <loc>${xml(site.origin + "/privacy")}</loc>\n  </url>`);
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries.join("\n")}\n</urlset>\n`;
 }
 
@@ -62,7 +65,7 @@ function llms(pages, site) {
   for (const lang of LANGS) {
     const list = pages.filter((p) => p.lang === lang);
     if (!list.length) continue;
-    parts.push(`## ${BLOG[lang].group}\n\n${list.map((p) => `- [${p.title}](${p.url}): ${p.description}`).join("\n")}\n`);
+    parts.push(`## ${BLOG[lang].group}\n\n${list.map((p) => `- [${p.title.replace(/[[\]]/g, "\\$&")}](${p.url}): ${p.description}`).join("\n")}\n`);
   }
   return parts.join("\n");
 }

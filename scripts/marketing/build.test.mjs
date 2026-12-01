@@ -55,7 +55,12 @@ test("sitemap is well-formed with hreflang pairs and lastmod", () => {
   assert.match(xml, /<xhtml:link rel="alternate" hreflang="pl" href="https:\/\/flowday\.day\/pl\/"\s*\/>/);
   assert.match(xml, /<xhtml:link rel="alternate" hreflang="en" href="https:\/\/flowday\.day\/en\/"\s*\/>/);
   assert.match(xml, /<lastmod>2026-12-01<\/lastmod>/); // article date
-  assert.match(xml, /<lastmod>2026-12-05<\/lastmod>/); // build date fallback
+  assert.ok(!xml.includes("2026-12-05"), "build date must not leak into lastmod");
+  const entry = (u) => xml.split("<url>").find((e) => e.includes(`<loc>${u}</loc>`));
+  for (const u of ["https://flowday.day/en/", "https://flowday.day/en/blog/", "https://flowday.day/privacy"]) {
+    assert.ok(!entry(u).includes("<lastmod>"), `${u} has no date, so no lastmod`);
+  }
+  assert.ok(entry("https://flowday.day/en/blog/start-your-day/").includes("<lastmod>"));
   assert.equal(xml.split("<url>").length, xml.split("</url>").length);
 });
 
@@ -107,4 +112,15 @@ test("article slug outside blog/ is a validation error, nothing written", () => 
   assert.equal(res.pages, 0);
   assert.ok(res.errors.some((e) => e.includes("start-your-day.md") && e.includes("blog/")));
   assert.deepEqual(fs.readdirSync(out), []);
+});
+
+test("brackets in titles are escaped in llms.txt links", () => {
+  const src = makeSrc((s) => {
+    const f = path.join(s, "content", "en", "adhd-app.md");
+    fs.writeFileSync(f, fs.readFileSync(f, "utf8").replace(/^title: .*$/m, "title: ADHD app [beta] tasks and reminders"));
+  });
+  const out = tmp();
+  const res = buildMarketing({ srcDir: src, outDir: out, now: NOW });
+  assert.deepEqual(res.errors, []);
+  assert.ok(read(out, "llms.txt").includes("- [ADHD app \\[beta\\] tasks and reminders](https://flowday.day/en/adhd-app/)"));
 });

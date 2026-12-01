@@ -144,3 +144,8 @@ test("date and updated must be YYYY-MM-DD", () => {
     edit(d, "en/blog/start-your-day.md", (s) => s.replace(/^date: .*$/m, (l) => `${l}\nupdated: nope`)));
   assert.ok(upd.some((m) => m.includes("start-your-day.md") && m.includes("updated")), upd.join("\n"));
 });
+
+test("a body line starting with '# ' (second H1) is reported with file and H1", () => {
+  const msgs = mutated((d) => edit(d, "en/adhd-app.md", (s) => s + "\n\n# Another top heading\n"));
+  assert.ok(msgs.some((m) => m.startsWith("en/adhd-app.md") && m.includes("H1")), msgs.join("\n"));
+});

@@ -110,6 +110,7 @@ export function validatePages(pages) {
       else seen[key].set(v, p.file);
     }
     if ((p.type === "feature" || p.type === "article") && p.words < 300) err(p, `only ${p.words} words, need 300`);
+    if (/^# /m.test(p.raw)) err(p, 'body has a line starting with "# " (a second H1); the title is the H1, use ## for headings');
     if (p.type === "article" && !p.date) err(p, "article needs date");
     if (!/^$|^[a-z0-9]+(?:[-/][a-z0-9]+)*$/.test(p.slug)) err(p, `invalid slug "${p.slug}"`);
     if (p.type === "article" && !p.slug.startsWith("blog/")) err(p, `article slug "${p.slug}" must start with "blog/"`);
