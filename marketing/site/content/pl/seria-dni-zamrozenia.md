@@ -24,6 +24,8 @@ Wystarczy ukończyć jedną rzecz dziennie. Może to być:
 
 Nie musisz zrobić wszystkiego. Jedna odhaczona rzecz zalicza dzień. Liczy się też odhaczenie nawyku z jego powiadomienia oraz zadania z [widżetu na ekranie głównym](/pl/widzet-zadania-android/).
 
+![Ekran Zadania w FlowDay z kartą serii dni, licznikiem zamrożeń i polem dodawania zadania](/site-assets/screens/pl-streak.webp)
+
 ## Zamrożenia: ratunek na opuszczony dzień
 
 Co 7 dni z rzędu dostajesz jedno zamrożenie. Możesz mieć najwyżej 2. Gdy opuścisz dzień, zamrożenie pokrywa go automatycznie. Nic nie klikasz, niczego nie wybierasz.

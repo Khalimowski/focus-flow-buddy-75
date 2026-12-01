@@ -23,11 +23,17 @@ Nie obiecujemy, że zmieni Twoją głowę. To narzędzie organizacyjne: pomaga z
 - **Widżet na ekranie głównym.** Pokazuje dzisiejsze otwarte zadania (tyle, ile zmieści rozmiar widżetu) i pozwala je odhaczać bez otwierania aplikacji.
 - **Dyktowanie.** Mówisz „dentysta jutro o wpół do piątej”, a FlowDay ustawia dzień i godzinę.
 
+![Zakładka Nawyki w FlowDay: formularz własnego nawyku z wyborem dni tygodnia i lista codziennych nawyków](/site-assets/screens/pl-habits.webp)
+
+![Zakładka Cykle w FlowDay: wydarzenia cykliczne, np. szczepienie i przegląd u dentysty, z datą następnego terminu i przyciskiem Odhacz](/site-assets/screens/pl-cycles.webp)
+
 ## Seria, która wybacza
 
 Seria liczy każdy dzień, w którym ukończysz cokolwiek: zadanie, pozycję z listy To-Do albo nawyk. Co 7 dni z rzędu dostajesz zamrożenie (możesz mieć 2). Jeśli opuścisz dzień, zamrożenie pokryje go samo.
 
 Dzięki temu jedno potknięcie nie kasuje tygodni starań. Szczegóły znajdziesz na stronie o [serii dni i zamrożeniach](/pl/seria-dni-zamrozenia/).
+
+![Ekran Zadania w FlowDay z kartą serii dni, licznikiem zamrożeń i polem dodawania zadania](/site-assets/screens/pl-streak.webp)
 
 ## Jak zacząć w trzy minuty
 

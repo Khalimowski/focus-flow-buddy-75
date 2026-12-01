@@ -20,6 +20,8 @@ Każdy wpis ma swoją najbliższą datę i liczbę dni, które zostały do termi
 
 W dniu terminu aplikacja przypomina o nim powiadomieniem o ustawionej godzinie.
 
+![Zakładka Cykle w FlowDay: wydarzenia cykliczne, np. szczepienie i przegląd u dentysty, z datą następnego terminu i przyciskiem Odhacz](/site-assets/screens/pl-cycles.webp)
+
 ## Gotowe propozycje na start
 
 Nie zaczynasz od pustej strony. FlowDay podpowiada kilka typowych wpisów:

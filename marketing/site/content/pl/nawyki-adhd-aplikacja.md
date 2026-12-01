@@ -20,6 +20,8 @@ Domyślnie nawyk powtarza się codziennie. Jeśli zaznaczysz konkretne dni, będ
 
 Dni nawyku widać na liście obok jego godzin. Nic nie zaznaczasz? Powtarza się codziennie. To najprostsza droga, jeśli dopiero zaczynasz.
 
+![Zakładka Nawyki w FlowDay: formularz własnego nawyku z wyborem dni tygodnia i lista codziennych nawyków](/site-assets/screens/pl-habits.webp)
+
 ## Gotowe propozycje i własne nawyki
 
 Na start możesz wybrać gotową propozycję, na przykład picie wody, branie leków albo rozciąganie. Możesz też dodać własny nawyk i napisać, o czym ma Ci przypomnieć, własnymi słowami.
