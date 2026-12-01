@@ -1,17 +1,17 @@
 @echo off
 setlocal
 
-echo [1/9] Building web project...
+echo [1/10] Building web project...
 call bun run build
 if errorlevel 1 goto :fail
 
-echo [2/9] Verifying build output...
+echo [2/10] Verifying build output...
 if not exist dist\client\_shell.html (
     echo ERROR: dist\client\_shell.html missing - the build did not produce fresh output.
     goto :fail
 )
 
-echo [3/9] Verifying brand assets in the build...
+echo [3/10] Verifying brand assets in the build...
 if not exist dist\client\logo-lockup.png (
     echo ERROR: dist\client\logo-lockup.png is missing from the build.
     echo        This file exists only from the bust-and-checklist rebrand onward,
@@ -19,7 +19,7 @@ if not exist dist\client\logo-lockup.png (
     goto :fail
 )
 
-echo [4/9] Verifying native icons in the checkout...
+echo [4/10] Verifying native icons in the checkout...
 if not exist android\app\src\main\res\mipmap-xxxhdpi\ic_launcher_monochrome.png (
     echo ERROR: mipmap-xxxhdpi\ic_launcher_monochrome.png is missing.
     echo        Launcher icons live under android\app\src\main\res and are never
@@ -35,32 +35,46 @@ if exist android\app\src\main\res\drawable\ic_launcher_foreground.xml (
     goto :fail
 )
 
-echo [5/9] Preparing index.html...
+echo [5/10] Preparing index.html...
 copy /y dist\client\_shell.html dist\client\index.html >nul
 if errorlevel 1 goto :fail
 
-echo [6/9] Cleaning old Android assets...
+echo [6/10] Cleaning old Android assets...
 if exist android\app\src\main\assets\public rmdir /s /q android\app\src\main\assets\public
 mkdir android\app\src\main\assets\public
 
-echo [7/9] Copying new assets...
+echo [7/10] Copying new assets...
 xcopy /e /y /q dist\client\* android\app\src\main\assets\public\
 if errorlevel 1 goto :fail
 
-echo [8/9] Verifying copied assets...
+echo [8/10] Verifying copied assets...
 if not exist android\app\src\main\assets\public\logo-lockup.png (
     echo ERROR: logo-lockup.png did not reach android\app\src\main\assets\public.
     echo        The copy step did not deliver the fresh bundle.
     goto :fail
 )
 
-echo [9/9] Syncing Capacitor...
+echo [9/10] Syncing Capacitor...
 if exist node_modules\.bin\cap.cmd (
     call node_modules\.bin\cap sync android
 ) else (
     call npx cap sync android
 )
 if errorlevel 1 goto :fail
+
+echo [10/10] Removing marketing pages from the APK...
+rem cap sync re-copies webDir, so this must run after it. The static SEO pages
+rem are web-only; the app never routes to them and they only bloat the APK.
+for %%D in (pl en site-assets) do (
+    if exist android\app\src\main\assets\public\%%D rmdir /s /q android\app\src\main\assets\public\%%D
+)
+for %%F in (sitemap.xml llms.txt) do (
+    if exist android\app\src\main\assets\public\%%F del /q android\app\src\main\assets\public\%%F
+)
+if exist android\app\src\main\assets\public\pl (
+    echo ERROR: marketing pages are still in android\app\src\main\assets\public.
+    goto :fail
+)
 
 echo.
 echo SUCCESS! Assets synced.
