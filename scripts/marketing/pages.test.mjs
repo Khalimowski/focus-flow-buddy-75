@@ -110,3 +110,37 @@ test("short article, missing date, duplicate title, lang/folder mismatch", () =>
     edit(d, "en/adhd-app.md", (s) => s.replace(/^lang: .*$/m, "lang: pl")));
   assert.ok(lang.some((m) => m.includes("adhd-app.md") && m.includes("lang")), lang.join("\n"));
 });
+
+test("article slug must start with blog/", () => {
+  const msgs = mutated((d) =>
+    edit(d, "en/blog/start-your-day.md", (s) => s.replace(/^slug: .*$/m, "slug: start-your-day")));
+  assert.ok(msgs.some((m) => m.includes("start-your-day.md") && m.includes("blog/")), msgs.join("\n"));
+});
+
+test("unsafe slugs are rejected", () => {
+  for (const bad of ["../x", "/abs", "trail/", "a//b", "Upper", "a b"]) {
+    const msgs = mutated((d) =>
+      edit(d, "en/adhd-app.md", (s) => s.replace(/^slug: .*$/m, `slug: ${bad}`)));
+    assert.ok(msgs.some((m) => m.includes("adhd-app.md") && m.includes("slug")), `${bad}: ${msgs.join("\n")}`);
+  }
+});
+
+test("reserved blog slug and <lang>-blog id are rejected", () => {
+  const slug = mutated((d) =>
+    edit(d, "en/adhd-app.md", (s) => s.replace(/^slug: .*$/m, "slug: blog")));
+  assert.ok(slug.some((m) => m.includes("adhd-app.md") && m.includes("reserved")), slug.join("\n"));
+  const id = mutated((d) =>
+    edit(d, "en/adhd-app.md", (s) => s.replace(/^id: .*$/m, "id: en-blog")));
+  assert.ok(id.some((m) => m.includes("adhd-app.md") && m.includes("reserved")), id.join("\n"));
+});
+
+test("date and updated must be YYYY-MM-DD", () => {
+  for (const bad of ["2026-13-01", "2026-02-30", "12/01/2026", "soon"]) {
+    const msgs = mutated((d) =>
+      edit(d, "en/blog/start-your-day.md", (s) => s.replace(/^date: .*$/m, `date: ${bad}`)));
+    assert.ok(msgs.some((m) => m.includes("start-your-day.md") && m.includes("date")), `${bad}: ${msgs.join("\n")}`);
+  }
+  const upd = mutated((d) =>
+    edit(d, "en/blog/start-your-day.md", (s) => s.replace(/^date: .*$/m, (l) => `${l}\nupdated: nope`)));
+  assert.ok(upd.some((m) => m.includes("start-your-day.md") && m.includes("updated")), upd.join("\n"));
+});

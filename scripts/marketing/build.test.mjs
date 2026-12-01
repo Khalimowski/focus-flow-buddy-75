@@ -89,3 +89,22 @@ test("missing content dir returns a clear error and writes nothing", () => {
   assert.match(res.errors[0], /content/);
   assert.deepEqual(fs.readdirSync(out), []);
 });
+
+test("blog index links use the article's own url path", () => {
+  const out = tmp();
+  buildMarketing({ srcDir: makeSrc(), outDir: out, now: NOW });
+  assert.ok(read(out, "en/blog/index.html").includes('href="/en/blog/start-your-day/"'));
+  assert.ok(read(out, "pl/blog/index.html").includes('href="/pl/blog/jak-zaczac-dzien/"'));
+});
+
+test("article slug outside blog/ is a validation error, nothing written", () => {
+  const src = makeSrc((s) => {
+    const f = path.join(s, "content", "en", "blog", "start-your-day.md");
+    fs.writeFileSync(f, fs.readFileSync(f, "utf8").replace(/^slug: .*$/m, "slug: foo"));
+  });
+  const out = tmp();
+  const res = buildMarketing({ srcDir: src, outDir: out, now: NOW });
+  assert.equal(res.pages, 0);
+  assert.ok(res.errors.some((e) => e.includes("start-your-day.md") && e.includes("blog/")));
+  assert.deepEqual(fs.readdirSync(out), []);
+});

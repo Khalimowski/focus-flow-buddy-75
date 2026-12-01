@@ -30,7 +30,7 @@ function blogIndexes(pages, site) {
       .sort((a, b) => String(b.date).localeCompare(String(a.date)));
     if (!articles.length) continue;
     const items = articles
-      .map((a) => `<li><a href="/${lang}/blog/${a.slug.replace(/^blog\//, "")}/">${escapeHtml(a.title)}</a><p>${escapeHtml(a.description)}</p></li>`)
+      .map((a) => `<li><a href="${new URL(a.url).pathname}">${escapeHtml(a.title)}</a><p>${escapeHtml(a.description)}</p></li>`)
       .join("\n");
     out.push({
       id: `${lang}-blog`, lang, slug: "blog", url: `${site.origin}/${lang}/blog/`, type: "index",

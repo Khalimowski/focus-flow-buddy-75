@@ -82,6 +82,13 @@ export function loadPages(contentDir, site) {
   return pages;
 }
 
+function isIsoDate(v) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v));
+  if (!m) return false;
+  const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+  return d.getUTCFullYear() === +m[1] && d.getUTCMonth() === +m[2] - 1 && d.getUTCDate() === +m[3];
+}
+
 // validatePages(pages) -> string[]; every message starts with the file name.
 export function validatePages(pages) {
   const errs = [];
@@ -104,6 +111,14 @@ export function validatePages(pages) {
     }
     if ((p.type === "feature" || p.type === "article") && p.words < 300) err(p, `only ${p.words} words, need 300`);
     if (p.type === "article" && !p.date) err(p, "article needs date");
+    if (!/^$|^[a-z0-9]+(?:[-/][a-z0-9]+)*$/.test(p.slug)) err(p, `invalid slug "${p.slug}"`);
+    if (p.type === "article" && !p.slug.startsWith("blog/")) err(p, `article slug "${p.slug}" must start with "blog/"`);
+    if (p.slug === "blog" || (p.id && LANGS.some((l) => p.id === `${l}-blog`))) {
+      err(p, `slug "blog" and id "<lang>-blog" are reserved for the generated blog index`);
+    }
+    for (const f of ["date", "updated"]) {
+      if (p[f] !== undefined && !isIsoDate(p[f])) err(p, `${f} "${p[f]}" is not a valid YYYY-MM-DD date`);
+    }
     if (p.alternate) {
       const twin = byId.get(p.alternate);
       if (!twin) err(p, `alternate "${p.alternate}" does not exist`);
