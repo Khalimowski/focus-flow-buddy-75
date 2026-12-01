@@ -390,14 +390,14 @@ export function TaskTimeline({
       className={`grid size-5 shrink-0 place-items-center rounded-full border transition ${
         item.done
           ? item.kind === "habit"
-            ? "border-amber-500 bg-amber-500 text-white"
+            ? "border-habit bg-habit text-habit-foreground"
             : item.kind === "cycle"
-              ? "border-sky-500 bg-sky-500 text-white"
+              ? "border-cycle bg-cycle text-cycle-foreground"
               : "border-mint bg-mint text-mint-foreground"
           : item.kind === "habit"
-            ? "border-border hover:border-amber-500"
+            ? "border-border hover:border-habit"
             : item.kind === "cycle"
-              ? "border-border hover:border-sky-500"
+              ? "border-border hover:border-cycle"
               : "border-border hover:border-primary"
       }`}
     >
@@ -508,9 +508,9 @@ export function TaskTimeline({
                     tight ? "gap-1 px-1.5" : "gap-2 px-2"
                   } ${
                     item.kind === "habit"
-                      ? "bg-amber-500/10 border-amber-500/20"
+                      ? "bg-habit/10 border-habit/20"
                       : item.kind === "cycle"
-                        ? "bg-sky-500/10 border-sky-500/20"
+                        ? "bg-cycle/10 border-cycle/20"
                         : "bg-card border-border"
                   } ${draggable ? "cursor-grab active:cursor-grabbing touch-pan-y" : ""} ${
                     isDragged
@@ -551,9 +551,9 @@ export function TaskTimeline({
                   {item.kind !== "task"
                     ? !compact &&
                       (item.kind === "habit" ? (
-                        <Sparkles className="size-3.5 shrink-0 text-amber-500/50" />
+                        <Sparkles className="size-3.5 shrink-0 text-habit-text/60" />
                       ) : (
-                        <CalendarSync className="size-3.5 shrink-0 text-sky-500/50" />
+                        <CalendarSync className="size-3.5 shrink-0 text-cycle-text/60" />
                       ))
                     : (!compact || expanded) && (
                         <div className="flex shrink-0 items-center">

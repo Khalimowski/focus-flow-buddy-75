@@ -207,7 +207,7 @@ export function Analytics() {
                       delta > 0
                         ? "bg-mint/15 text-mint"
                         : delta < 0
-                          ? "bg-amber-500/10 text-amber-600"
+                          ? "bg-habit/10 text-habit-text"
                           : "bg-secondary text-muted-foreground"
                     }`}
                   >

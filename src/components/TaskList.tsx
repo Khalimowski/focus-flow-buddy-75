@@ -631,14 +631,14 @@ export function TaskList() {
       className={`flex items-center gap-3 border p-3 ${
         nested
           ? item.kind === 'habit'
-            ? "rounded-xl bg-amber-500/[0.06] border-amber-500/25"
+            ? "rounded-xl bg-habit/[0.06] border-habit/25"
             : item.kind === 'cycle'
-              ? "rounded-xl bg-sky-500/[0.06] border-sky-500/25"
+              ? "rounded-xl bg-cycle/[0.06] border-cycle/25"
               : "rounded-xl border-border bg-surface"
           : item.kind === 'habit'
-            ? "rounded-2xl bg-amber-500/[0.06] border-amber-500/25 shadow-soft"
+            ? "rounded-2xl bg-habit/[0.06] border-habit/25 shadow-soft"
             : item.kind === 'cycle'
-              ? "rounded-2xl bg-sky-500/[0.06] border-sky-500/25 shadow-soft"
+              ? "rounded-2xl bg-cycle/[0.06] border-cycle/25 shadow-soft"
               : "rounded-2xl bg-card border-border shadow-soft"
       }`}
     >
@@ -717,14 +717,14 @@ export function TaskList() {
             className={`grid size-6 shrink-0 place-items-center rounded-full border transition ${
               item.done
                 ? item.kind === 'habit'
-                  ? "border-amber-500 bg-amber-500 text-white"
+                  ? "border-habit bg-habit text-habit-foreground"
                   : item.kind === 'cycle'
-                    ? "border-sky-500 bg-sky-500 text-white"
+                    ? "border-cycle bg-cycle text-cycle-foreground"
                     : "border-mint bg-mint text-mint-foreground"
                 : item.kind === 'habit'
-                  ? "border-border hover:border-amber-500"
+                  ? "border-border hover:border-habit"
                   : item.kind === 'cycle'
-                    ? "border-border hover:border-sky-500"
+                    ? "border-border hover:border-cycle"
                     : "border-border hover:border-primary"
             }`}
           >
@@ -738,12 +738,12 @@ export function TaskList() {
                 {item.title}
               </div>
               {item.kind === 'habit' && (
-                <span className="inline-flex items-center rounded-full bg-amber-500/10 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-amber-600">
+                <span className="inline-flex items-center rounded-full bg-habit/10 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-habit-text">
                   {t('habits')}
                 </span>
               )}
               {item.kind === 'cycle' && (
-                <span className="inline-flex shrink-0 items-center rounded-full bg-sky-500/10 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-sky-600">
+                <span className="inline-flex shrink-0 items-center rounded-full bg-cycle/10 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-cycle-text">
                   {t('cycles')}
                 </span>
               )}
@@ -805,12 +805,12 @@ export function TaskList() {
             </div>
           )}
           {item.kind === 'habit' && (
-            <div className="flex items-center justify-center size-8 text-amber-500/40">
+            <div className="flex items-center justify-center size-8 text-habit-text/60">
               <Sparkles className="size-4" />
             </div>
           )}
           {item.kind === 'cycle' && (
-            <div className="flex items-center justify-center size-8 text-sky-500/40">
+            <div className="flex items-center justify-center size-8 text-cycle-text/60">
               <CalendarSync className="size-4" />
             </div>
           )}
