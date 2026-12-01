@@ -832,6 +832,7 @@ export function TaskList() {
           return (
             <button
               key={i}
+              aria-pressed={active}
               onClick={() => {
                 setSelectedDate(startOfDay(date));
                 setNewTaskDate(startOfDay(date));
@@ -875,6 +876,7 @@ export function TaskList() {
             name="task-title"
             autoComplete="off"
             placeholder={t('task_input_placeholder')}
+            aria-label={t('task_input_placeholder')}
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && add()}

@@ -211,6 +211,7 @@ export function AuthGate() {
             type="email"
             autoComplete="email"
             placeholder={t("email")}
+            aria-label={t("email")}
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             disabled={busy || mode === "reset" || mode === "codeverify"}
@@ -221,6 +222,7 @@ export function AuthGate() {
               inputMode="numeric"
               autoComplete="one-time-code"
               placeholder={t("reset_code")}
+              aria-label={t("reset_code")}
               value={otp}
               onChange={(e) => setOtp(e.target.value)}
               disabled={busy}
@@ -232,16 +234,17 @@ export function AuthGate() {
               type="password"
               autoComplete={mode === "signin" ? "current-password" : "new-password"}
               placeholder={mode === "reset" ? t("new_password") : t("password")}
+              aria-label={mode === "reset" ? t("new_password") : t("password")}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               disabled={busy}
             />
           )}
 
-          {info && <p className="text-xs text-mint">{info}</p>}
+          {info && <p role="status" className="text-xs text-mint">{info}</p>}
           {error && (
             <div className="space-y-0.5">
-              <p className="text-xs text-destructive">{error}</p>
+              <p role="alert" className="text-xs text-destructive">{error}</p>
               {detail && <p className="text-[11px] text-muted-foreground">{detail}</p>}
             </div>
           )}

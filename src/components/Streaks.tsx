@@ -26,7 +26,7 @@ export function useStreak() {
 }
 
 export function StreakStrip({ streak }: { streak: Streak }) {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
   // Back to the original fortnight of dated squares. The two-row dot grid that
   // replaced it read as decoration: you could see *that* a day was kept but not
   // *which*, so the strip stopped answering "did I miss Tuesday?".
@@ -39,6 +39,14 @@ export function StreakStrip({ streak }: { streak: Streak }) {
       done: streak.days.includes(key),
       frozen: streak.frozen?.includes(key) ?? false,
       label: d.getDate(),
+      // The visible cell is just a number; this is what a screen reader says.
+      spoken: `${d.toLocaleDateString(language, { day: "numeric", month: "long" })}: ${
+        streak.days.includes(key)
+          ? t('streak_cell_done')
+          : streak.frozen?.includes(key)
+            ? t('streak_cell_frozen')
+            : t('streak_cell_missed')
+      }`,
     };
   });
 
@@ -85,7 +93,9 @@ export function StreakStrip({ streak }: { streak: Streak }) {
           <div
             key={c.key}
             title={c.key}
-            className={`grid aspect-square place-items-center rounded-md border font-mono text-[10px] leading-none transition ${
+            role="img"
+            aria-label={c.spoken}
+            className={`grid aspect-square place-items-center rounded-md border font-mono text-[11px] leading-none transition ${
               c.done
                 ? "border-mint bg-mint/80 text-mint-foreground shadow-soft"
                 : c.frozen
