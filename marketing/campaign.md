@@ -46,10 +46,9 @@ Skróty: **S-** = szkice społeczności (sekcja 3), **V-** = skrypty wideo (sekc
 | 3 | czw | TikTok, IG, YT | Publikacja V-PL-3 | [V-PL-3](#v-pl-3) | j.w. |
 | 3 | czw | r/ADHD_Programmers | Post bez linku, tylko po zgodzie moderatorów | [S-EN-3](#s-en-3) | bez linku |
 | 3 | sob | TikTok, IG, YT | Publikacja V-PL-4 | [V-PL-4](#v-pl-4) | j.w. |
-| 3 | śr | Indie Hackers | Profil produktu i post "build in public" | [backlinki](#backlinki) | indiehackers, community |
 | 3 | dowolny | E-mail | Kolejna paczka 3 do 5 maili | [outreach](#outreach-szablony) | outreach, email |
 | 4 | wt | TikTok, IG, YT | Powtórka najlepszego wideo z nowym hookiem | [wideo](#wideo-kalendarz) | j.w. |
-| 4 | śr | r/getdisciplined lub r/productivity | Post bez linku, tylko jeśli aktualne reguły pozwalają, inaczej pomiń | [S-EN-4](#s-en-4) | bez linku |
+| 4 | śr | Indie Hackers | Profil produktu i post "build in public" | [backlinki](#backlinki) | indiehackers, community |
 | 4 | czw | TikTok, IG, YT | Publikacja V-EN-6 | [V-EN-6](#v-en-6) | j.w. |
 | 4 | pt | r/adhd_pl lub Wykop | Pytanie o serię dni, bez linku | [S-PL-3](#s-pl-3) | bez linku |
 | 4 | sob | TikTok, IG, YT | Wideo-odpowiedź na najlepszy komentarz (FACE, 15 do 20 s) | [wideo](#wideo-kalendarz) | j.w. |
@@ -57,7 +56,7 @@ Skróty: **S-** = szkice społeczności (sekcja 3), **V-** = skrypty wideo (sekc
 | 4 | dowolny | Product Hunt | Szkic premiery zaplanowany (premiera po tygodniu 4, jeśli konto "rozgrzane") | [checklista PH](#ph-checklista) | producthunt, directory |
 | 1 do 4 | pierwszy wolny slot | Grupa FB | S-PL-4, tylko jeśli admin się zgodził i nie przekraczasz 2 postów w tygodniu | [S-PL-4](#s-pl-4) | facebook, community |
 
-Liczniki: każdy tydzień = 7 działań (bez opcjonalnego S-PL-4); część to warunkowe posty, które wypadają, gdy reguły nie pozwalają. Pomiar (poniedziałek, 30 min) i nagrywanie (niedziela) są rutyną poza licznikiem. Product Hunt: w tygodniu 4 tylko szkic, sama premiera dopiero po kampanii (wybór planistyczny: konto ma być "rozgrzane" wcześniej).
+Liczniki: tygodnie 1, 2 i 4 = 7 działań, tydzień 3 = 6 (bez opcjonalnego S-PL-4); w każdym tygodniu maks. 2 posty w społecznościach (S-EN-4 jest tylko rezerwą, gdy zwolni się slot, a Indie Hackers liczy się jako post); część to warunkowe posty, które wypadają, gdy reguły nie pozwalają. Pomiar (poniedziałek, 30 min) i nagrywanie (niedziela) są rutyną poza licznikiem. Product Hunt: w tygodniu 4 tylko szkic, sama premiera dopiero po kampanii (wybór planistyczny: konto ma być "rozgrzane" wcześniej).
 
 ## 3. Społeczności
 <a id="spolecznosci"></a>
@@ -146,7 +145,7 @@ Tytuł: `Checklist: what makes a reminder actually get acted on (notes from buil
 ```
 Disclosure: I'm building a to-do app as a side project. This post names no product and has no link, I just want to compare notes.
 
-What I've found makes a reminder actually get done, in my experience:
+What I've found makes a reminder actually get done, in my experience [wpisz tylko to, co rzeczywiście sprawdziło się u Ciebie lub u osób, które o tym mówiły]:
 - It has a time AND a rough duration. "Call dentist" at 14:00 is vague, "call dentist, 10 min" is something you can fit in.
 - You can finish it from the notification. Every extra tap is another chance to get pulled away.
 - One reminder per thing, not five. Fewer pings, less ignoring.
@@ -285,16 +284,18 @@ Jedno konto na platformę, te same nazwy; **język główny EN** (aplikacja jest
 - TikTok: sprawdź, która opcja konta (Business lub twórca) daje link w bio bez progu obserwujących (`nie zweryfikowano`, zasady się zmieniają). Instagram: konto twórcy/firmowe (statystyki), 3 przypięte rolki (intro, odhaczanie z powiadomienia, najlepszy wynik). YouTube: kanał z nazwą marki, w "O kanale" i "Linki" ten sam link z UTM.
 - Przypięte wideo na TikToku: V-EN-5. Przypięty komentarz w pierwszej godzinie:
   - EN: `I'm the developer. Free Android app (with ads), link in my bio. Ask me anything. It's an organizing tool, not medical advice.`
-  - PL: `Jestem twórcą aplikacji. Darmowa na Androida (z reklamami), link w bio. Pytajcie. To narzędzie do organizacji, nie porada medyczna.`
+  - PL: `Jestem twórcą aplikacji. Darmowa na Androida (z reklamami), wpisz flowday.day/pl (link w bio prowadzi do wersji EN). Pytajcie. To narzędzie do organizacji, nie porada medyczna.`
 
 Bio (limity: TikTok 80, Instagram 150 znaków):
 
 ```
 TikTok EN: Free Android app for ADHD: reminders, habits, forgiving streaks
 TikTok PL: Darmowa apka na Androida dla ADHD: przypomnienia, nawyki, seria bez wstydu
-Instagram EN: Free Android app for people with ADHD: tasks, habits, reminders you tick off from the notification. Built by a solo dev in Poland.
-Instagram PL: Darmowa aplikacja na Androida dla osób z ADHD: zadania, nawyki, przypomnienia odhaczane z powiadomienia. Robi ją jeden dev z Polski.
+Instagram EN: Free Android app for people with ADHD: tasks, habits, reminders you tick off from the notification. Solo dev, Poland. Organizer, not treatment.
+Instagram PL: Darmowa aplikacja na Androida dla osób z ADHD: zadania, nawyki, przypomnienia z odhaczaniem w powiadomieniu. Dev z Polski. Organizer, nie leczenie.
 ```
+
+TikTok: limit 80 znaków nie mieści "organizer, not treatment", więc to zastrzeżenie jest w przypiętym komentarzu pod każdym wideo (patrz wyżej). Link w bio prowadzi do `/en/`, dlatego polskie wideo kieruje na `flowday.day/pl` wpisany tekstem.
 
 YouTube, opis kanału:
 
@@ -391,7 +392,7 @@ Filar C.
 - **Ujęcia:** 0 do 6 s hook i przedstawienie; 6 do 15 s przegląd zadań, nawyków, serii, widżetu, Cykli; 15 do 24 s zasady i uczciwość o reklamach; 24 do 28 s zaproszenie do komentarza.
 - **Napisy:** "Jeden dev. Polska." / "Zadania, nawyki, przypomnienia" / "Darmowa, z reklamami" / "Czego ci brakuje?"
 - **Voiceover:** "Robię aplikację dla osób z ADHD. Sam, z Polski. Nazywa się FlowDay i jest darmowa na Androida, z reklamami. Ma zadania z przypomnieniami, nawyki w wybrane dni, serię, która wybacza, widżet i zakładkę Cykle. To narzędzie do organizacji, nie leczenie. W kolejnych filmach pokażę po jednej funkcji. Napisz w komentarzu, czego ci brakuje."
-- **CTA:** "Link w bio. Napisz, czego brakuje." Na koncie EN podpisz też `flowday.day/pl` tekstem.
+- **CTA:** "Wpisz flowday.day/pl. Napisz, czego brakuje." (link w bio prowadzi do `/en/`; adres PL podpisz też tekstem w opisie)
 - **Caption:** `Jestem twórcą FlowDay, darmowej aplikacji na Androida (z reklamami) do zadań, nawyków i przypomnień. Napisz, jakiej funkcji ci brakuje. To narzędzie do organizacji, nie leczenie. flowday.day/pl`
 - **Hashtagi:** #adhd #adhdpolska #aplikacja #polskiedev #android
 
@@ -401,8 +402,8 @@ Fraza `przypomnienie co 5 tygodni aplikacja` (`pl-cykle`), filar A.
 - **Hook:** zakładka Cykle. Napis "Co 5 tygodni. Ani co tydzień, ani codziennie."
 - **Ujęcia:** 0 do 4 s zakładka Cykle; 4 do 14 s cykl "Pchły i kleszcze (demo)" i ustawienie, co ile wraca; 14 do 23 s lista z odliczaniem dni, drugi przykład (urodziny, odnowienie raz w roku); 23 do 28 s ikona i "Zakładka Cykle".
 - **Napisy:** "Co kilka tygodni" / "Pchły, kleszcze, urodziny, odnowienia" / "Ustawiasz, co ile. Aplikacja odlicza dni." / "Termin ustala weterynarz."
-- **Voiceover:** "Co 5 tygodni. Nie codziennie, nie co tydzień, i właśnie o takich rzeczach łatwo zapomnieć. Preparat na pchły i kleszcze dla psa. Urodziny. Odnowienie czegoś raz w roku. W FlowDay jest do tego zakładka Cykle. Ustawiasz, co ile to wraca, a aplikacja odlicza dni. Termin ustala weterynarz, ona tylko liczy za ciebie. Darmowa na Androida, link w bio."
-- **CTA:** "Link w bio." Pytanie: "Co wraca u ciebie co kilka tygodni?"
+- **Voiceover:** "Co 5 tygodni. Nie codziennie, nie co tydzień, i właśnie o takich rzeczach łatwo zapomnieć. Preparat na pchły i kleszcze dla psa. Urodziny. Odnowienie czegoś raz w roku. W FlowDay jest do tego zakładka Cykle. Ustawiasz, co ile to wraca, a aplikacja odlicza dni. Termin ustala weterynarz, ona tylko liczy za ciebie. Darmowa na Androida, wpisz flowday.day/pl."
+- **CTA:** "Wpisz flowday.day/pl." Pytanie: "Co wraca u ciebie co kilka tygodni?"
 - **Caption:** `Cykle: rzeczy, które wracają co kilka tygodni lub raz w roku, z odliczaniem dni. Pchły i kleszcze, urodziny, odnowienia. Darmowa aplikacja na Androida. Narzędzie do organizacji, nie leczenie. flowday.day/pl`
 - **Hashtagi:** #adhd #przypomnienia #aplikacjaandroid #pies #organizacja
 
@@ -412,8 +413,8 @@ Fraza `nawyki bez presji, seria dni` (`pl-seria`), filar B.
 - **Hook:** FACE. Napis "Jeden opuszczony dzień i seria znika?"
 - **Ujęcia:** 0 do 4 s hook; 4 do 12 s ekran serii liczący zadania, to-do i nawyki ("dane demo"); 12 do 21 s opuszczony dzień uratowany zamrożeniem (tylko to, co widać w aplikacji); 21 do 27 s zamknięcie.
 - **Napisy:** "Opuścisz dzień = koniec serii?" / "Liczy zadania, to-do i nawyki" / "Zamrożenie ratuje dzień" / "Wróć jutro."
-- **Voiceover:** "Jeden opuszczony dzień i seria znika. Tak działa większość apek i łatwo się wtedy zniechęcić. W FlowDay seria liczy to, co skończysz: zadania, to-do, nawyki. A jeśli dzień ci umknie, ratuje go zamrożenie. Nie chodzi o idealny wynik, tylko o to, żeby wrócić jutro. Darmowa na Androida, link w bio."
-- **CTA:** "Link w bio." Pytanie: "Rzuciłeś(-aś) kiedyś coś przez przerwaną serię?"
+- **Voiceover:** "Jeden opuszczony dzień i seria znika. Tak działa większość apek i łatwo się wtedy zniechęcić. W FlowDay seria liczy to, co skończysz: zadania, to-do, nawyki. A jeśli dzień ci umknie, ratuje go zamrożenie. Nie chodzi o idealny wynik, tylko o to, żeby wrócić jutro. Darmowa na Androida, wpisz flowday.day/pl."
+- **CTA:** "Wpisz flowday.day/pl." Pytanie: "Rzuciłeś(-aś) kiedyś coś przez przerwaną serię?"
 - **Caption:** `Seria, która wybacza opuszczony dzień. Liczy zadania, to-do i nawyki, a zamrożenie ratuje dzień. Darmowa aplikacja na Androida. Narzędzie do organizacji, nie leczenie. flowday.day/pl`
 - **Hashtagi:** #adhd #nawyki #seria #aplikacjaandroid #adhdpolska
 
@@ -423,8 +424,8 @@ Frazy `widżet z zadaniami android` (`pl-widzet`), `przypomnienia` (`pl-przypomn
 - **Hook:** powiadomienie. Napis "Odhaczasz zadanie. Aplikacja zamknięta."
 - **Ujęcia:** 0 do 3 s powiadomienie z zadaniem; 3 do 10 s sposób 1, odhaczenie w powiadomieniu; 10 do 19 s sposób 2, widżet na ekranie głównym; 19 do 25 s jak dodać widżet.
 - **Napisy:** "Sposób 1: z powiadomienia" / "Sposób 2: z widżetu" / "Przytrzymaj ekran > Widżety > FlowDay" / "Darmowa na Androida"
-- **Voiceover:** "Odhaczasz zadanie bez otwierania aplikacji. Sposób pierwszy: przychodzi przypomnienie i klikasz odhaczenie w powiadomieniu. Sposób drugi: widżet na ekranie głównym z otwartymi zadaniami. Dodajesz go, przytrzymując ekran główny i wybierając Widżety. Darmowa na Androida, link w bio."
-- **CTA:** "Link w bio." Pytanie: "Wolisz powiadomienie czy widżet?"
+- **Voiceover:** "Odhaczasz zadanie bez otwierania aplikacji. Sposób pierwszy: przychodzi przypomnienie i klikasz odhaczenie w powiadomieniu. Sposób drugi: widżet na ekranie głównym z otwartymi zadaniami. Dodajesz go, przytrzymując ekran główny i wybierając Widżety. Darmowa na Androida, wpisz flowday.day/pl."
+- **CTA:** "Wpisz flowday.day/pl." Pytanie: "Wolisz powiadomienie czy widżet?"
 - **Caption:** `Dwa sposoby, żeby odhaczyć zadanie bez otwierania aplikacji: z powiadomienia albo z widżetu na ekranie głównym. Darmowa aplikacja na Androida. flowday.day/pl`
 - **Hashtagi:** #adhd #widzet #android #przypomnienia #produktywnosc
 
@@ -491,7 +492,7 @@ Tydzień przed premierą:
 - [ ] Strona /en/ sprawdzona na telefonie, przycisk Play działa, `referrer` poprawny; bieżąca wersja opublikowana w Play (nie "w trakcie wdrażania").
 - [ ] Bez hunterów i bez płacenia komukolwiek.
 
-W dniu premiery: opublikuj i wstaw pierwszy komentarz; odpowiadaj na każdy komentarz, także krytyczny; poproś znajomych **indywidualnie** o odwiedziny i komentarz, nie o upvote; żadnych grup "upvote exchange" ani botów; wieczorem zapisz wyniki. Po premierze: podziękuj komentującym, zanotuj prośby o funkcje (bez dat). Ten sam produkt nie może być zgłoszony drugi raz.
+W dniu premiery: opublikuj i wstaw pierwszy komentarz; odpowiadaj na każdy komentarz, także krytyczny; poproś znajomych **indywidualnie** tylko o obejrzenie i szczerą opinię, bez skoordynowanych komentarzy, bez gotowych tekstów do wklejenia i bez prośby o upvote; żadnych grup "upvote exchange" ani botów; wieczorem zapisz wyniki. Po premierze: podziękuj komentującym, zanotuj prośby o funkcje (bez dat). Ten sam produkt nie może być zgłoszony drugi raz.
 
 ### 5.2 Listy "aplikacje ADHD" i media PL
 <a id="listy-adhd"></a>
@@ -536,7 +537,7 @@ Temat: `Free ADHD-friendly Android app from a solo dev, thought of your episode 
 > Thanks for the work you do,
 > {Imię}, developer of FlowDay
 
-Warianty (tylko jeśli prawdziwe): coach, "If you ever want to try it with a client, there's nothing to buy and you can look around in guest mode on Android" (tryb gościa jest tylko na Androidzie; nie obiecuj więcej); podcaster, "If you ever do episodes with makers, I'm happy to talk about building for ADHD as a person with {szczera informacja, jeśli chcesz ją ujawnić}." Nie wymyślaj historii.
+Warianty (tylko jeśli prawdziwe): coach, "If you ever want to try it with a client, it's free to use, with ads, and you can look around in guest mode on Android" (tryb gościa jest tylko na Androidzie; nie obiecuj więcej); podcaster, "If you ever do episodes with makers, I'm happy to talk about building for ADHD as a person with {szczera informacja, jeśli chcesz ją ujawnić}." Nie wymyślaj historii.
 
 Follow-up (raz, po ok. 10 dniach): `Hi {Imię}, just a quick bump in case this got buried. No worries if it's not for you. Thanks again for {materiał}.`
 
@@ -656,6 +657,7 @@ Produkt i strony:
 - [ ] Każda funkcja wymieniona w szkicach istnieje w wydanym APK: odhaczanie z powiadomienia, nawyki w wybrane dni, seria z zamrożeniami, widżet, zakładka Cykle z "days left". Nic nie wspomina o wersji przeglądarkowej ani Premium.
 - [ ] Sposób opisania reklam i darmowości jest zgodny ze stanem (bez "no paywall"); `utm_content` i UTM przetestowane, Cloudflare je pokazuje (`DO SPRAWDZENIA`), Play Console pokazuje `referrer`.
 - [ ] Search Console ustawiony, sitemap zaindeksowana, hreflang bez błędów.
+- [ ] Ustaw `cfBeaconToken` w `marketing/site/site.json` (Cloudflare Web Analytics, ręczny snippet, nie automatyczne wstrzykiwanie).
 - [ ] Listing w Play ma link do strony /pl/ i /en/.
 
 Społeczności:
