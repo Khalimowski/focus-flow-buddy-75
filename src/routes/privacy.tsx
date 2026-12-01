@@ -476,7 +476,7 @@ const POLICY: Record<Language, Section[]> = {
           p: "**Brak.** Aplikacja nie zawiera SDK analitycznego, SDK zgłaszania awarii ani pikseli śledzących. Ekrany Statystyk i passy liczone są na Twoim urządzeniu z danych, które już masz. Jedyną stroną trzecią otrzymującą dane reklamowe urządzenia jest opisany wyżej AdMob — i tylko w darmowej wersji na Androida.",
         },
         {
-          p: "Publiczne strony informacyjne pod adresami flowday.day/pl/ i flowday.day/en/ (nie sama aplikacja) korzystają z **Cloudflare Web Analytics**, aby zliczać wizyty zbiorczo. Nie ustawia ono plików cookie i nie tworzy profilu osobowego odwiedzających. Dane przetwarza Cloudflare, zgodnie z [polityką prywatności Cloudflare](https://www.cloudflare.com/privacypolicy/). Sama aplikacja nadal nie zawiera żadnej analityki.",
+          p: "Publiczne strony informacyjne pod adresami flowday.day/pl/ i flowday.day/en/ (nie sama aplikacja) korzystają z **Cloudflare Web Analytics**, aby zliczać wizyty zbiorczo. Usługa ta nie ustawia plików cookie i nie tworzy profilu osobowego odwiedzających. Dane przetwarza Cloudflare, zgodnie z [polityką prywatności Cloudflare](https://www.cloudflare.com/privacypolicy/). Sama aplikacja nadal nie zawiera żadnej analityki.",
         },
         {
           p: "Jeden wyjątek wart nazwania: podglądowa kompilacja wersji webowej jest hostowana na Lovable, a to środowisko może zbierać zgłoszenia błędów JavaScriptu. Aplikacja z Google Play i flowday.day tego nie robią.",
