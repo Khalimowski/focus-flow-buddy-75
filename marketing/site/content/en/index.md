@@ -8,7 +8,7 @@ description: A free ADHD app for Android with tasks, habits, reminders and a str
 alternate: pl-landing
 ---
 
-FlowDay is a free ADHD app for Android that keeps your tasks, habits and reminders in one calm place, with a streak that forgives missed days. It is an organising tool, not a medical product, and the free version has a small ad banner.
+FlowDay is a free ADHD app for Android that keeps your tasks, habits and reminders in one calm place, with a streak that forgives missed days. It is an organizing tool, not a medical product, and the free version has a small ad banner.
 
 If you want an ADHD app for Android that doesn't shout at you when a day goes sideways, it is built for exactly that.
 
@@ -62,12 +62,12 @@ FlowDay is one option. You give each task a time and, if you like, a duration, a
 
 ### Is FlowDay medical advice or therapy?
 
-No. It is an organising tool for tasks, habits and reminders. It doesn't diagnose anything, and it can't replace advice or care from a professional.
+No. It is an organizing tool for tasks, habits and reminders. It doesn't diagnose anything, and it can't replace advice or care from a professional.
 
 ### Does FlowDay work without an account?
 
 On Android, yes. You can continue as a guest and your data stays on that phone. An account is only needed if you want your tasks and habits to sync between devices.
 
-### Does it work offline?
+### Is FlowDay available outside Poland?
 
-Yes. Your tasks live on your phone, and voice dictation runs on your device too. Changes made offline are uploaded when you are back online.
+Yes — it's available on Google Play worldwide, in English and Polish.

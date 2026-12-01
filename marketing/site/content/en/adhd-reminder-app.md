@@ -72,4 +72,4 @@ Yes. The Android app is free with a small ad banner. Optional Premium removes th
 
 ### Does it replace professional support?
 
-No. FlowDay helps you organise tasks and remember them. It makes no medical claims, and it is not a substitute for care from a professional.
+No. FlowDay helps you organize tasks and remember them. It makes no medical claims, and it is not a substitute for care from a professional.
