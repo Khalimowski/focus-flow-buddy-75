@@ -731,14 +731,14 @@ export function TaskList() {
             {item.done && <Check className="size-3.5" strokeWidth={3} />}
           </button>
           <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
               <div
                 className={`font-serif text-[15px] leading-snug break-words min-w-0 ${item.done ? "text-muted-foreground line-through" : ""}`}
               >
                 {item.title}
               </div>
               {item.kind === 'habit' && (
-                <span className="inline-flex items-center rounded-full bg-habit/10 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-habit-text">
+                <span className="inline-flex shrink-0 items-center rounded-full bg-habit/10 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-habit-text">
                   {t('habits')}
                 </span>
               )}

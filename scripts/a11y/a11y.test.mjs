@@ -111,3 +111,19 @@ test("toasts, form errors, nav and streak cells expose their meaning to screen r
   assert.match(src("routes/index.tsx"), /aria-current=\{active \? "page" : undefined\}/);
   assert.match(src("components/TaskList.tsx"), /aria-pressed=\{active\}/);
 });
+
+// 11px badges next to a title are wider than the 8-9px ones they replaced; on a
+// 375px phone the title (or the badge) would be squeezed to a few letters, so
+// these rows must be allowed to wrap.
+test("AI Coach header lets the beta badge wrap under the title", () => {
+  const f = src("components/AICoach.tsx");
+  assert.match(f, /<div className="flex flex-wrap items-center gap-x-2 gap-y-1">\s*<h3[^>]*>AI Flow Coach/);
+  assert.match(f, /shrink-0 whitespace-nowrap[^"]*"[^>]*>\s*\{t\('ai_coach_beta'\)\}/);
+});
+
+test("task row lets habit, cycle and overdue badges wrap under the title", () => {
+  assert.match(
+    src("components/TaskList.tsx"),
+    /<div className="flex flex-wrap items-center gap-x-2 gap-y-1">\s*<div\s+className=\{`font-serif text-\[15px\]/,
+  );
+});

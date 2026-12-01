@@ -418,9 +418,9 @@ export function AICoach() {
               <div className="flex-1 min-w-0 pr-6 text-left">
                 {step === "greeting" ? (
                   <>
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                       <h3 className="font-serif text-base leading-tight">AI Flow Coach</h3>
-                      <span className="rounded-full bg-primary/20 px-2 py-0.5 text-[11px] font-bold uppercase text-primary">
+                      <span className="shrink-0 whitespace-nowrap rounded-full bg-primary/20 px-2 py-0.5 text-[11px] font-bold uppercase text-primary">
                         {t('ai_coach_beta')}
                       </span>
                     </div>
