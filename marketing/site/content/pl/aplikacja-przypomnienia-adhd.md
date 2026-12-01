@@ -51,6 +51,10 @@ Pamiętaj tylko, żeby pozwolić aplikacji na powiadomienia. Bez tego telefon ni
 
 ## FAQ
 
+### Jaka aplikacja przypomina o zadaniach przy ADHD?
+
+FlowDay został do tego stworzony. Każde zadanie ma godzinę i opcjonalnie czas trwania, a przypomnienie przychodzi jako powiadomienie, z którego możesz je odhaczyć. Aplikacja jest darmowa na Androidzie.
+
 ### Czy przypomnienia działają, gdy aplikacja jest zamknięta?
 
 Tak, przypomnienia to zwykłe powiadomienia na telefonie, więc nie trzeba trzymać aplikacji otwartej. Zadbaj tylko o to, żeby system nie ograniczał jej działania w tle ani powiadomień.
@@ -59,9 +63,9 @@ Tak, przypomnienia to zwykłe powiadomienia na telefonie, więc nie trzeba trzym
 
 Zadanie ma jedną godzinę. Jeśli chcesz zostawić sobie zapas, dodaj drugie zadanie wcześniej, na przykład „Wyjdź z domu” na 17:00 przy wizycie o 17:30.
 
-### Ile kosztuje FlowDay?
+### Czy jest darmowa aplikacja z przypomnieniami na ADHD?
 
-Aplikacja na Androida jest darmowa i ma niewielki baner reklamowy. Premium usuwa reklamy i odblokowuje wersję w przeglądarce: 14,99 zł miesięcznie albo 150 zł jednorazowo. Ceny w Twojej walucie pokazuje Google Play.
+Tak. Aplikacja na Androida jest darmowa i ma niewielki baner reklamowy. Premium usuwa reklamy i odblokowuje wersję w przeglądarce: 14,99 zł miesięcznie albo 150 zł jednorazowo. Ceny w swojej walucie zobaczysz w Google Play.
 
 ### Czy to zastępuje leczenie albo wsparcie specjalisty?
 

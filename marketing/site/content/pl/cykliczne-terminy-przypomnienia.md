@@ -64,7 +64,7 @@ Wpis pokaże, ile dni jest po terminie, a w Zadaniach przeniesie się na dzisiaj
 
 ### Czy cykle są płatne?
 
-Nie. Są w darmowej aplikacji na Androida z niewielkim banerem reklamowym. Premium usuwa reklamy i odblokowuje wersję w przeglądarce: 14,99 zł miesięcznie albo 150 zł jednorazowo. Ceny w Twojej walucie pokazuje Google Play.
+Nie. Są w darmowej aplikacji na Androida z niewielkim banerem reklamowym. Premium usuwa reklamy i odblokowuje wersję w przeglądarce: 14,99 zł miesięcznie albo 150 zł jednorazowo. Ceny w swojej walucie zobaczysz w Google Play.
 
 ### Czy FlowDay zastępuje wizytę u weterynarza lub lekarza?
 

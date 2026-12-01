@@ -10,7 +10,7 @@ alternate: en-landing
 
 ## Aplikacja na ADHD, która nie wytyka potknięć
 
-FlowDay to darmowa aplikacja na ADHD na Androida. Zbiera w jednym miejscu zadania, nawyki, przypomnienia i codzienną serię. Jest zbudowana tak, żeby opuszczony dzień nie był końcem świata.
+FlowDay to darmowa aplikacja na Androida dla osób z ADHD, która zbiera w jednym miejscu zadania z przypomnieniami, nawyki w wybrane dni i codzienną serię z zamrożeniami. To narzędzie organizacyjne, nie terapia, a darmowa wersja ma niewielki baner reklamowy.
 
 Nie obiecujemy, że zmieni Twoją głowę. To narzędzie organizacyjne: pomaga zapisać rzecz, o której masz pamiętać, i przypomnieć o niej we właściwej chwili. Reszta zostaje po Twojej stronie.
 
@@ -46,9 +46,13 @@ FlowDay działa po polsku i po angielsku. Możesz też zsynchronizować zadania 
 
 ## FAQ
 
-### Czy FlowDay jest darmowy?
+### Czy jest darmowa aplikacja na ADHD na Androida?
 
-Tak. Aplikacja na Androida jest darmowa i ma niewielki baner reklamowy. Premium jest opcjonalne: usuwa reklamy i odblokowuje wersję w przeglądarce. Kosztuje 14,99 zł miesięcznie albo 150 zł jednorazowo, a ceny w swojej walucie zobaczysz w Google Play.
+Tak. FlowDay jest darmowy na Androidzie i ma niewielki baner reklamowy. Premium jest opcjonalne: usuwa reklamy i odblokowuje wersję w przeglądarce, kosztuje 14,99 zł miesięcznie albo 150 zł jednorazowo. Ceny w swojej walucie zobaczysz w Google Play.
+
+### Jaka aplikacja przypomina o zadaniach przy ADHD?
+
+FlowDay to jedna z możliwości. Każde zadanie dostaje godzinę i opcjonalnie czas trwania, a przypomnienie przychodzi jako powiadomienie, z którego możesz je odhaczyć. Wspierają to nawyki, cykle i widżet na ekranie głównym.
 
 ### Czy FlowDay leczy ADHD albo zastępuje specjalistę?
 
@@ -56,12 +60,8 @@ Nie. FlowDay to narzędzie organizacyjne, a nie porada medyczna. Pomaga porządk
 
 ### Czy potrzebuję konta?
 
-Do synchronizacji między urządzeniami tak. Na Androidzie możesz też zacząć jako gość, wtedy dane zostają tylko na tym telefonie.
+Tylko do synchronizacji między urządzeniami. Na Androidzie możesz zacząć jako gość, wtedy dane zostają na tym telefonie.
 
 ### Czy mogę dodawać zadania głosem?
 
 Tak, dyktowanie jest darmowe. Działa na Twoim telefonie, więc nie potrzebuje zasięgu. Przy pierwszym użyciu aplikacja pobiera pakiet głosowy.
-
-### Czy jest wersja na iPhone'a?
-
-Nie. FlowDay jest aplikacją na Androida. Wersja w przeglądarce jest częścią Premium.

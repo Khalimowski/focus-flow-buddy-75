@@ -50,6 +50,10 @@ Cały obraz znajdziesz na [stronie głównej FlowDay](/pl/).
 
 ## FAQ
 
+### Czy jest darmowa aplikacja do nawyków na ADHD?
+
+Tak. Nawyki są w darmowej aplikacji FlowDay na Androida, która ma niewielki baner reklamowy. Premium usuwa reklamy i odblokowuje wersję w przeglądarce: 14,99 zł miesięcznie albo 150 zł jednorazowo. Ceny w swojej walucie zobaczysz w Google Play.
+
 ### Czy nawyk może powtarzać się tylko w niektóre dni?
 
 Tak. Zaznacz dni tygodnia, w które nawyk ma działać. Poza nimi nie wyświetli się w zadaniach i nie wyśle powiadomienia.
@@ -57,10 +61,6 @@ Tak. Zaznacz dni tygodnia, w które nawyk ma działać. Poza nimi nie wyświetli
 ### Co się dzieje, gdy opuszczę nawyk?
 
 Nic złego. FlowDay nie karze i nie wypomina. Jeśli opuścisz cały dzień, seria może przetrwać dzięki zamrożeniu, o ile masz już jakieś zdobyte.
-
-### Czy nawyki są płatne?
-
-Nie. Nawyki są w darmowej aplikacji na Androida, która ma niewielki baner reklamowy. Premium usuwa reklamy i odblokowuje wersję w przeglądarce: 14,99 zł miesięcznie albo 150 zł jednorazowo. Ceny w Twojej walucie zobaczysz w Google Play.
 
 ### Czy to aplikacja medyczna?
 

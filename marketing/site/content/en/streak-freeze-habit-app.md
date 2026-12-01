@@ -58,7 +58,7 @@ A streak works best when finishing things is already easy. Set up your [habits o
 
 Not if you have a freeze. A freeze covers the missed day automatically. Without one, the current streak restarts and your best streak is kept.
 
-### How do I earn a freeze?
+### How do I earn a streak freeze?
 
 Every 7 days in a row earns one. You can hold up to 2 freezes.
 
@@ -66,6 +66,6 @@ Every 7 days in a row earns one. You can hold up to 2 freezes.
 
 All three count. Finish any one task, to-do or habit to keep the day.
 
-### Is it free?
+### Is there a free habit app with streak freezes?
 
-Yes. The Android app is free with a small ad banner. Optional Premium removes the banner and unlocks the browser version. It costs 14,99 zł per month or 150 zł once, and Google Play shows prices in your own currency.
+Yes. FlowDay is free on Android with a small ad banner. Optional Premium removes the banner and unlocks the browser version. It costs 14,99 zł per month or 150 zł once. Google Play shows prices in your own currency.

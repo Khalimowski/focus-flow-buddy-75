@@ -51,6 +51,10 @@ A routine you can keep beats a routine you planned in detail. Pick the smallest 
 
 ## FAQ
 
+### Is there an ADHD habit tracker for Android?
+
+Yes. FlowDay lets you set habits with reminder times on the weekdays you choose. It is free on Android with a small ad banner.
+
 ### Can a habit repeat only on certain days?
 
 Yes. Choose the weekdays when you add or edit the habit. If you choose none, it repeats every day.
@@ -63,6 +67,6 @@ Yes. A habit can have several times, and they are listed next to its days.
 
 Yes, on the days they run. A habit that runs only on Mondays appears in Tasks only on Mondays.
 
-### Is FlowDay free?
+### Is the habit tracker free?
 
-The Android app is free with a small ad banner. Premium is optional and removes the banner. It costs 14,99 zł per month or 150 zł once, and Google Play shows prices in your own currency.
+Yes. The Android app is free with a small ad banner. Premium is optional and removes the banner. It costs 14,99 zł per month or 150 zł once. Google Play shows prices in your own currency.

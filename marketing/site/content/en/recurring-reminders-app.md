@@ -54,9 +54,13 @@ You can see the full picture on the [FlowDay home page](/en/).
 
 ## FAQ
 
+### Can I set a reminder that repeats every 5 weeks?
+
+Yes. FlowDay's cycles repeat after a gap you choose, such as every 5 weeks or every year, and show the days left until the next one.
+
 ### How is this different from a habit?
 
-Habits repeat on days of the week, such as every Monday. Cycles repeat after a gap, such as every 5 weeks or every year, and show the days left until the next one.
+Habits repeat on days of the week, such as every Monday. Cycles repeat after a gap and show the days left until the next one.
 
 ### What if I tick it off late?
 
@@ -68,4 +72,4 @@ Yes. You can change its name, next date, interval, reminder time and how it coun
 
 ### Is it free?
 
-Yes. The Android app is free with a small ad banner. Premium is optional and removes the banner. It costs 14,99 zł per month or 150 zł once, and Google Play shows prices in your own currency.
+Yes. The Android app is free with a small ad banner. Premium is optional and removes the banner. It costs 14,99 zł per month or 150 zł once. Google Play shows prices in your own currency.

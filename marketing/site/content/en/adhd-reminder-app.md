@@ -54,18 +54,22 @@ One-off tasks are not the only thing that slips. Use [habits](/en/adhd-habit-tra
 
 ## FAQ
 
-### Do I need an account to get reminders?
+### Which app reminds me of tasks if I have ADHD?
 
-No. On Android you can continue as a guest and your tasks and reminders stay on that phone. An account is only needed to sync between devices.
+FlowDay is built for this. Each task gets a time and optionally a duration, and the reminder arrives as a notification you can tick off from. It is free on Android.
 
 ### Can I add a reminder by voice?
 
 Yes. Tap the mic next to the add button and say, for example, "call the pharmacy tomorrow at ten". The day and time are filled in for you, and you can check them before adding the task. Voice input is free and runs on your device.
 
-### Is the reminder app free?
+### Do I need an account to get reminders?
 
-Yes, the Android app is free with a small ad banner. Optional Premium removes the banner and unlocks the browser version. It costs 14,99 zł per month or 150 zł once, and Google Play shows prices in your own currency.
+No. On Android you can continue as a guest and your tasks and reminders stay on that phone. An account is only needed to sync between devices.
+
+### Is there a free ADHD reminder app for Android?
+
+Yes. The Android app is free with a small ad banner. Optional Premium removes the banner and unlocks the browser version. It costs 14,99 zł per month or 150 zł once. Google Play shows prices in your own currency.
 
 ### Does it replace professional support?
 
-No. FlowDay helps you organize tasks and remember them. It makes no medical claims, and it is not a substitute for care from a professional.
+No. FlowDay helps you organise tasks and remember them. It makes no medical claims, and it is not a substitute for care from a professional.

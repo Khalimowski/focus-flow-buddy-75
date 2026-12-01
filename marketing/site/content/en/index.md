@@ -8,7 +8,9 @@ description: A free ADHD app for Android with tasks, habits, reminders and a str
 alternate: pl-landing
 ---
 
-If you are looking for an ADHD app for Android that doesn't shout at you when a day goes sideways, FlowDay is built for exactly that. It keeps your tasks, habits and reminders in one calm place, and it is free to use worldwide.
+FlowDay is a free ADHD app for Android that keeps your tasks, habits and reminders in one calm place, with a streak that forgives missed days. It is an organising tool, not a medical product, and the free version has a small ad banner.
+
+If you want an ADHD app for Android that doesn't shout at you when a day goes sideways, it is built for exactly that.
 
 FlowDay is an organizing tool, not a medical product. It simply makes the everyday stuff (what to do, when, and what you promised yourself) a little easier to hold on to.
 
@@ -50,22 +52,22 @@ Optional extras include syncing with your phone calendar or Google Calendar, and
 
 ## FAQ
 
-### Is FlowDay really free?
+### Is there a free ADHD app for Android?
 
-Yes. The Android app is free to download and use, with a small ad banner. Premium is optional. It removes the banner and unlocks the browser version. Premium costs 14,99 zł per month or 150 zł once, and Google Play shows the price in your own currency.
+Yes. FlowDay is free to download and use on Android, with a small ad banner. Premium is optional: it removes the banner and unlocks the browser version, and costs 14,99 zł per month or 150 zł once. Google Play shows prices in your own currency.
 
-### Is it available outside Poland?
+### Which app reminds me of tasks if I have ADHD?
 
-Yes. FlowDay is available worldwide on Google Play, and the app comes in English and Polish.
+FlowDay is one option. You give each task a time and, if you like, a duration, and the reminder arrives as a notification you can tick off. Habits, cycles and a home screen widget back it up.
 
 ### Is FlowDay medical advice or therapy?
 
-No. It is an organizing tool for tasks, habits and reminders. It doesn't diagnose anything, and it can't replace advice or care from a professional.
+No. It is an organising tool for tasks, habits and reminders. It doesn't diagnose anything, and it can't replace advice or care from a professional.
 
-### Does it work without an account?
+### Does FlowDay work without an account?
 
 On Android, yes. You can continue as a guest and your data stays on that phone. An account is only needed if you want your tasks and habits to sync between devices.
 
 ### Does it work offline?
 
-Your tasks live on your phone, so you can use the app without a connection. Voice dictation also runs on your device. Changes made offline are uploaded when you are back online.
+Yes. Your tasks live on your phone, and voice dictation runs on your device too. Changes made offline are uploaded when you are back online.

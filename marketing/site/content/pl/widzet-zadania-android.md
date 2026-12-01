@@ -51,9 +51,9 @@ Nie wrzucaj na dzisiaj piętnastu zadań. Widżet jest najlepszy, gdy lista jest
 
 ## FAQ
 
-### Czy widżet jest darmowy?
+### Czy jest widżet z zadaniami na ekran główny Androida?
 
-Tak. Widżet jest częścią darmowej aplikacji na Androida, która ma niewielki baner reklamowy. Premium usuwa reklamy i odblokowuje wersję w przeglądarce: 14,99 zł miesięcznie albo 150 zł jednorazowo. Ceny w swojej walucie zobaczysz w Google Play.
+Tak. Widżet FlowDay pokazuje dzisiejsze otwarte zadania i pozwala je odhaczać. Jest częścią darmowej aplikacji na Androida.
 
 ### Czy mogę odhaczać zadania bez otwierania aplikacji?
 
@@ -62,6 +62,10 @@ Tak, to główny pomysł widżetu. Odhaczasz zadanie na ekranie głównym, a zmi
 ### Co zrobić, jeśli nie widzę widżetu na liście?
 
 Przytrzymaj palec na ekranie głównym, wybierz „Widżety” i poszukaj FlowDay na liście. Wygląd tego menu zależy od launchera, który masz w telefonie.
+
+### Czy widżet jest darmowy?
+
+Tak. Aplikacja na Androida jest darmowa i ma niewielki baner reklamowy. Premium usuwa reklamy i odblokowuje wersję w przeglądarce: 14,99 zł miesięcznie albo 150 zł jednorazowo. Ceny w swojej walucie zobaczysz w Google Play.
 
 ### Czy widżet jest na iPhone'a?
 

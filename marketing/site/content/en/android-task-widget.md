@@ -49,18 +49,22 @@ For a tour of everything else, see the [FlowDay home page](/en/).
 
 ## FAQ
 
-### Does the widget need an account?
+### Is there an Android widget that shows today's tasks?
 
-No. It reads the tasks on your phone. An account is only needed if you want to sync your tasks between devices.
+Yes. FlowDay has a home screen widget that lists your open tasks for today and lets you tick them off. It is part of the free Android app.
 
 ### Can I tick tasks off without opening FlowDay?
 
 Yes. Tap a task in the widget and it is marked done, and it counts towards your streak.
 
+### Does the widget need an account?
+
+No. It reads the tasks on your phone. An account is only needed if you want to sync your tasks between devices.
+
 ### The widget prompt didn't open. What now?
 
 Some launchers don't show the dialog. Long-press your home screen, pick Widgets, and choose FlowDay from the list.
 
-### Is FlowDay free?
+### Is the widget free?
 
-Yes. The Android app is free with a small ad banner. Premium is optional and removes the banner. It costs 14,99 zł per month or 150 zł once, and Google Play shows prices in your own currency.
+Yes. The Android app is free with a small ad banner. Premium is optional and removes the banner. It costs 14,99 zł per month or 150 zł once. Google Play shows prices in your own currency.

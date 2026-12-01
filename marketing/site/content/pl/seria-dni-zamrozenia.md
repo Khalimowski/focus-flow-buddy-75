@@ -58,9 +58,13 @@ Seria zaczyna się od nowa, ale rekord zostaje zapisany. Jedna rzecz odhaczona d
 
 Dwa. Nowe dostajesz za każde 7 dni z rzędu, dopóki nie masz maksimum.
 
-### Czy seria jest płatna?
+### Czy seria dni liczy też nawyki i listę To-Do?
 
-Nie. Seria i zamrożenia są w darmowej aplikacji na Androida z niewielkim banerem reklamowym. Premium usuwa reklamy i odblokowuje wersję w przeglądarce: 14,99 zł miesięcznie albo 150 zł jednorazowo. Ceny w swojej walucie sprawdzisz w Google Play.
+Tak. Liczy się każda ukończona rzecz: zadanie, pozycja z listy To-Do albo nawyk.
+
+### Czy jest darmowa aplikacja z serią dni i zamrożeniami?
+
+Tak. Seria i zamrożenia są w darmowej aplikacji FlowDay na Androida z niewielkim banerem reklamowym. Premium usuwa reklamy i odblokowuje wersję w przeglądarce: 14,99 zł miesięcznie albo 150 zł jednorazowo. Ceny w swojej walucie zobaczysz w Google Play.
 
 ### Czy seria zastępuje wsparcie specjalisty?
 

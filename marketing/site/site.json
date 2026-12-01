@@ -2,7 +2,7 @@
   "origin": "https://flowday.day",
   "playPackage": "com.khalimowski.focusflow",
   "cfBeaconToken": "",
-  "llmsIntro": "FlowDay is an ADHD-friendly task, habit and reminder app for Android.",
+  "llmsIntro": "FlowDay is a free, ad-supported ADHD-friendly task, habit and reminder app for Android, made for people with ADHD and kept in one calm place. Tasks have a time and a duration, and reminders can be ticked off from the notification. Habits repeat on chosen weekdays, cycles cover things that return every few weeks or years, and a streak with freezes forgives missed days. It also offers voice input, an evening check-in and a home screen widget. Premium optionally removes ads. FlowDay is an organising tool, not therapy or medical advice.",
   "nav": {
     "pl": [
       { "label": "FlowDay", "id": "pl-landing" },
