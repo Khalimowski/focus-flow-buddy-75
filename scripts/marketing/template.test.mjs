@@ -53,7 +53,7 @@ test("page without twin has no hreflang pointing elsewhere", () => {
 
 test("beacon only with token, exactly once", () => {
   const p = byId("landing-en");
-  assert.ok(!renderPage(p, pages, SITE).includes("cloudflareinsights"));
+  assert.ok(!renderPage(p, pages, { ...SITE, cfBeaconToken: "" }).includes("cloudflareinsights"));
   const html = renderPage(p, pages, { ...SITE, cfBeaconToken: "abc123" });
   assert.equal(html.split("cloudflareinsights").length - 1, 1);
   assert.ok(html.includes("abc123"));
