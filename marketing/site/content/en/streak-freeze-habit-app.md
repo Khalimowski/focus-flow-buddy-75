@@ -22,7 +22,7 @@ You keep the streak alive by finishing one thing a day. Any one of these counts:
 
 You don't have to finish everything. One small win is enough to keep the day. That matters when your energy is unpredictable, because a hard day can still be a day that counts.
 
-Ticks made from a notification or from the home screen widget count too.
+Tasks ticked off from the home screen widget and habits ticked off from their notification count too.
 
 ## How a habit streak freeze app works
 

@@ -22,8 +22,7 @@ That is useful when opening an app feels like one step too many. Your next thing
 
 Tap a task in the widget to mark it done. No app launch, no scrolling, no hunting for the right tab. It is the shortest path from "I did it" to "it's ticked".
 
-Ticks made in the widget count toward your [streak](/en/streak-freeze-habit-app/), the same as ticks made in the app. Habits ticked off there count too.
-
+Ticks made in the widget count toward your [streak](/en/streak-freeze-habit-app/), the same as ticks made in the app.
 ## How to add the widget
 
 FlowDay offers to add it for you.
@@ -42,9 +41,9 @@ The widget was redrawn to match the look of the rest of FlowDay: calm, readable,
 
 A widget is only as good as what is in it. A few ideas.
 
-- Keep today's list short, so the widget shows the whole thing.
+- Keep today's list short. The widget shows today's open tasks (as many as fit the widget's size), so a short list fits in full.
 - Give your tasks times, and the [reminders](/en/adhd-reminder-app/) will nudge you as well as the widget showing them.
-- Put one small habit on a daily schedule, so the list is never empty on a hard day.
+- Add one small daily task, such as "Drink a glass of water", so there is always an easy win waiting on a hard day.
 
 For a tour of everything else, see the [FlowDay home page](/en/).
 

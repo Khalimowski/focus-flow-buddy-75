@@ -16,9 +16,9 @@ Nie trzeba szukać ikony, otwierać aplikacji ani pamiętać, że w ogóle warto
 
 ## Co pokazuje widżet
 
-Widżet pokazuje to, co masz na dziś. Odhaczasz zadanie jednym dotknięciem, bez wchodzenia do aplikacji. Zmiany od razu trafiają do FlowDay, więc lista w aplikacji i na ekranie głównym jest taka sama.
+Widżet pokazuje dzisiejsze otwarte zadania (tyle, ile zmieści rozmiar widżetu). Odhaczasz zadanie jednym dotknięciem, bez wchodzenia do aplikacji. Zmiany od razu trafiają do FlowDay, więc lista w aplikacji i na ekranie głównym jest taka sama.
 
-Odhaczenie z widżetu liczy się też do codziennej [serii dni](/pl/seria-dni-zamrozenia/). Działa to zarówno dla zadań, jak i dla nawyków.
+Odhaczenie zadania z widżetu liczy się też do codziennej [serii dni](/pl/seria-dni-zamrozenia/). Nawyki w widżecie się nie pojawiają, ale odhaczysz je z ich powiadomienia.
 
 ## Jak dodać widżet
 
@@ -39,7 +39,7 @@ Dobrze działa razem z przypomnieniami: powiadomienie zwraca uwagę o ustalonej 
 ## Widżet plus reszta FlowDay
 
 - **Przypomnienia.** Zadanie z godziną odezwie się w ustalonej chwili. Zobacz [aplikację do przypomnień](/pl/aplikacja-przypomnienia-adhd/).
-- **Nawyki.** Powtarzalne rzeczy pojawiają się w dniach, w które działają.
+- **Nawyki.** Mają własne powiadomienia, z których je odhaczysz. W widżecie ich nie ma.
 - **Synchronizacja.** Z kontem to samo widzisz na każdym urządzeniu.
 - **Dyktowanie.** Dodaj zadanie głosem w aplikacji i od razu zobacz je na ekranie głównym.
 

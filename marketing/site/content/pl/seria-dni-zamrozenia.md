@@ -22,7 +22,7 @@ Wystarczy ukończyć jedną rzecz dziennie. Może to być:
 - pozycja z listy „Do zrobienia”,
 - nawyk.
 
-Nie musisz zrobić wszystkiego. Jedna odhaczona rzecz zalicza dzień. Liczy się też odhaczenie z powiadomienia i z [widżetu na ekranie głównym](/pl/widzet-zadania-android/).
+Nie musisz zrobić wszystkiego. Jedna odhaczona rzecz zalicza dzień. Liczy się też odhaczenie nawyku z jego powiadomienia oraz zadania z [widżetu na ekranie głównym](/pl/widzet-zadania-android/).
 
 ## Zamrożenia: ratunek na opuszczony dzień
 

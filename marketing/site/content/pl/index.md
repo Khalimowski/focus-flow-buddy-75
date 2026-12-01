@@ -20,7 +20,7 @@ Nie obiecujemy, że zmieni Twoją głowę. To narzędzie organizacyjne: pomaga z
 - **Nawyki w wybrane dni.** Siłownia tylko w poniedziałki o 18:00? Nawyk pojawi się wtedy, kiedy ma.
 - **Cykle.** Ochrona psa na pchły i kleszcze co 5 tygodni, coroczne szczepienie, urodziny. Widzisz datę i liczbę dni do niej.
 - **Lista „Do zrobienia”.** Miejsce na rzeczy bez dnia. Odhaczone chowają się w grupie „Zrobione”.
-- **Widżet na ekranie głównym.** Dzisiejsze zadania widzisz i odhaczasz bez otwierania aplikacji.
+- **Widżet na ekranie głównym.** Pokazuje dzisiejsze otwarte zadania (tyle, ile zmieści rozmiar widżetu) i pozwala je odhaczać bez otwierania aplikacji.
 - **Dyktowanie.** Mówisz „dentysta jutro o wpół do piątej”, a FlowDay ustawia dzień i godzinę.
 
 ## Seria, która wybacza

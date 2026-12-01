@@ -33,7 +33,7 @@ The point is to make each cue arrive at the right time, in the same quiet way, e
 
 ## Tick it off without opening the app
 
-Habits show up in your Tasks on the days they run, so your day is one list instead of two. You can also tick a habit off straight from its notification or from the home screen widget. Those ticks count toward your streak.
+Habits show up in your Tasks on the days they run, so your day is one list instead of two. You can also tick a habit off straight from its notification. That tick counts toward your streak.
 
 ## Habits feed a streak that forgives
 
