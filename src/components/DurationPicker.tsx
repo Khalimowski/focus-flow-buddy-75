@@ -64,7 +64,7 @@ export function DurationPicker({
         onClick={() => onOpenChange(true)}
         className={cn(
           "inline-flex items-center gap-1.5 rounded-full bg-secondary/50 font-mono font-medium cursor-pointer transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring",
-          size === "sm" ? "h-7 px-2.5 text-[10px]" : "h-8 px-3 text-xs",
+          size === "sm" ? "h-7 px-2.5 text-[11px]" : "h-8 px-3 text-xs",
           value === null && "text-muted-foreground font-sans",
           className,
         )}

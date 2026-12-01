@@ -168,7 +168,7 @@ export function Analytics() {
               key={range}
               onClick={() => setGranularity(range)}
               aria-pressed={granularity === range}
-              className={`rounded-full px-3 py-1.5 text-[10px] font-bold transition-all ${
+              className={`rounded-full px-3 py-1.5 text-[11px] font-bold transition-all ${
                 granularity === range
                   ? "bg-primary text-primary-foreground shadow-sm"
                   : "text-muted-foreground hover:text-foreground"
@@ -425,7 +425,7 @@ export function Analytics() {
                   const best = bestWeekday?.weekday === day.weekday;
                   return (
                     <div key={day.weekday} className="flex flex-1 flex-col items-center gap-1.5">
-                      <span className="font-mono text-[10px] text-muted-foreground">
+                      <span className="font-mono text-[11px] text-muted-foreground">
                         {day.planned > 0 ? `${value}%` : "–"}
                       </span>
                       <div className="flex h-24 w-full items-end rounded-md bg-secondary/60">
@@ -438,7 +438,7 @@ export function Analytics() {
                           }}
                         />
                       </div>
-                      <span className="text-[10px] font-bold uppercase tracking-tighter text-muted-foreground">
+                      <span className="text-[11px] font-bold uppercase tracking-tighter text-muted-foreground">
                         {/* date-fns' own short form, not the first two letters
                             of the full name: Polish abbreviates piątek as "pt"
                             and niedziela as "nd", neither of which a slice
@@ -588,7 +588,7 @@ function YearCard({
               return (
                 <div key={week[0].day} className="relative h-3 w-[11px]">
                   {month !== prev && i > 0 && (
-                    <span className="absolute left-0 top-0 whitespace-nowrap text-[9px] text-muted-foreground">
+                    <span className="absolute left-0 top-0 whitespace-nowrap text-[11px] text-muted-foreground">
                       {format(new Date(`${week[0].day}T00:00:00`), "LLL", { locale: dateLocale })}
                     </span>
                   )}
@@ -620,7 +620,7 @@ function YearCard({
           </div>
         </div>
       </div>
-      <div className="mt-2 flex items-center justify-end gap-1 text-[10px] text-muted-foreground">
+      <div className="mt-2 flex items-center justify-end gap-1 text-[11px] text-muted-foreground">
         {t("insights_year_less")}
         {[0, 1, 2, 3, 4].map((level) => (
           <span
@@ -725,7 +725,7 @@ function TimingCard({ timing }: { timing: TimingInsights }) {
                 </div>
               ))}
             </div>
-            <div className="mt-1 flex justify-between font-mono text-[10px] text-muted-foreground">
+            <div className="mt-1 flex justify-between font-mono text-[11px] text-muted-foreground">
               {[0, 6, 12, 18, 24].map((h) => (
                 <span key={h}>{hourLabel(h)}</span>
               ))}

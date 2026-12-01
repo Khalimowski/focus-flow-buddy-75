@@ -416,7 +416,7 @@ export function TaskTimeline({
             shelfHighlight ? "border-primary bg-primary/10" : "border-border bg-card/50"
           }`}
         >
-          <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground px-1">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground px-1">
             {t("timeline_no_time")}
           </span>
           {untimed.map((task) => (
@@ -467,7 +467,7 @@ export function TaskTimeline({
                 className="absolute left-0 right-0 border-t border-border/40"
                 style={{ top: m - startMin }}
               >
-                <span className="absolute -left-11 -top-2 w-10 text-right text-[10px] font-mono text-muted-foreground">
+                <span className="absolute -left-11 -top-2 w-10 text-right text-[11px] font-mono text-muted-foreground">
                   {fmtMinutes(m)}
                 </span>
               </div>
@@ -540,7 +540,7 @@ export function TaskTimeline({
                       {item.title}
                     </div>
                     {height >= TIME_ROW_MIN_PX && (
-                      <div className="flex items-center gap-1 text-[10px] font-mono text-muted-foreground">
+                      <div className="flex items-center gap-1 text-[11px] font-mono text-muted-foreground">
                         <Clock className="size-2.5" />
                         {isDragged && dragging.minutes !== null
                           ? fmtMinutes(dragging.minutes)
@@ -586,7 +586,7 @@ export function TaskTimeline({
             {/* Time bubble while dragging */}
             {dragging && dragging.minutes !== null && (
               <div
-                className="absolute -left-12 z-30 pointer-events-none rounded-md bg-primary px-1.5 py-0.5 text-[10px] font-mono font-bold text-primary-foreground"
+                className="absolute -left-12 z-30 pointer-events-none rounded-md bg-primary px-1.5 py-0.5 text-[11px] font-mono font-bold text-primary-foreground"
                 style={{ top: dragging.minutes - startMin - 8 }}
               >
                 {fmtMinutes(dragging.minutes)}

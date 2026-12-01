@@ -88,7 +88,7 @@ const WEEK_DAYS = [
 ] as const;
 
 const chipClass = (selected: boolean) =>
-  `rounded-full border px-2.5 py-1 text-[10px] font-medium transition ${
+  `rounded-full border px-2.5 py-1 text-[11px] font-medium transition ${
     selected ? "border-mint bg-mint/15 text-mint" : "border-border text-muted-foreground hover:bg-secondary/50"
   }`;
 
@@ -420,7 +420,7 @@ export function AICoach() {
                   <>
                     <div className="flex items-center gap-2">
                       <h3 className="font-serif text-base leading-tight">AI Flow Coach</h3>
-                      <span className="rounded-full bg-primary/20 px-2 py-0.5 text-[8px] font-bold uppercase text-primary">
+                      <span className="rounded-full bg-primary/20 px-2 py-0.5 text-[11px] font-bold uppercase text-primary">
                         {t('ai_coach_beta')}
                       </span>
                     </div>
@@ -504,10 +504,10 @@ export function AICoach() {
                     )}
 
                     <div className="flex gap-2">
-                      <Button size="sm" onClick={interviewNext} className="flex-1 h-8 rounded-full text-[10px] font-bold uppercase">
+                      <Button size="sm" onClick={interviewNext} className="flex-1 h-8 rounded-full text-[11px] font-bold uppercase">
                         {interviewPage < 2 ? t('ai_coach_next') : t('ai_coach_done')}
                       </Button>
-                      <Button size="sm" variant="ghost" onClick={interviewSkip} className="h-8 rounded-full px-3 text-[10px] uppercase">
+                      <Button size="sm" variant="ghost" onClick={interviewSkip} className="h-8 rounded-full px-3 text-[11px] uppercase">
                         {t('ai_coach_skip')}
                       </Button>
                     </div>
@@ -535,11 +535,11 @@ export function AICoach() {
                           </span>
                           <span className="flex-1 min-w-0 truncate text-[11px] font-medium">{s.title}</span>
                           {s.time && (
-                            <span className="flex items-center gap-1 font-mono text-[9px] text-muted-foreground">
+                            <span className="flex items-center gap-1 font-mono text-[11px] text-muted-foreground">
                               <Clock className="size-2.5" /> {s.time}
                             </span>
                           )}
-                          <span className={`text-[8px] font-bold uppercase tracking-tighter ${
+                          <span className={`text-[11px] font-bold uppercase tracking-tighter ${
                             s.source === "habit" ? "text-primary" : "text-mint"
                           }`}>
                             {s.source === "habit" ? t('ai_coach_habit_tag') : s.source === "profile" ? t('ai_coach_profile_tag') : t('ai_coach_new_tag')}
@@ -550,7 +550,7 @@ export function AICoach() {
                       {suggestions.length < pool.length && (
                         <button
                           onClick={showMoreSuggestions}
-                          className="flex w-full items-center justify-center gap-1 rounded-lg p-1.5 text-[10px] font-bold uppercase tracking-tight text-primary transition hover:bg-primary/10"
+                          className="flex w-full items-center justify-center gap-1 rounded-lg p-1.5 text-[11px] font-bold uppercase tracking-tight text-primary transition hover:bg-primary/10"
                         >
                           <Plus className="size-3" strokeWidth={3} /> {t('ai_coach_more')}
                         </button>
@@ -559,7 +559,7 @@ export function AICoach() {
 
                     <button
                       onClick={openInterview}
-                      className="flex w-full items-center justify-center gap-1 rounded-lg p-1 text-[10px] font-medium uppercase tracking-tight text-muted-foreground transition hover:bg-secondary/50"
+                      className="flex w-full items-center justify-center gap-1 rounded-lg p-1 text-[11px] font-medium uppercase tracking-tight text-muted-foreground transition hover:bg-secondary/50"
                     >
                       <UserRound className="size-3" /> {t('ai_coach_update_info')}
                     </button>
@@ -569,11 +569,11 @@ export function AICoach() {
                         size="sm"
                         onClick={handleAccept}
                         disabled={selectedCount === 0}
-                        className="flex-1 h-8 rounded-full text-[10px] font-bold uppercase"
+                        className="flex-1 h-8 rounded-full text-[11px] font-bold uppercase"
                       >
                         {t('ai_coach_accept')} ({selectedCount})
                       </Button>
-                      <Button size="sm" variant="outline" onClick={handleRefuse} className="h-8 rounded-full px-3 text-[10px] uppercase">
+                      <Button size="sm" variant="outline" onClick={handleRefuse} className="h-8 rounded-full px-3 text-[11px] uppercase">
                         <RotateCcw className="mr-1 size-3" /> {t('ai_coach_reject')}
                       </Button>
                     </div>

@@ -624,7 +624,7 @@ export function Settings() {
           </div>
         </div>
 
-        <div className="mt-8 text-center text-[10px] text-muted-foreground">
+        <div className="mt-8 text-center text-[11px] text-muted-foreground">
           <Link
             to="/privacy"
             onClick={() => setOpen(false)}

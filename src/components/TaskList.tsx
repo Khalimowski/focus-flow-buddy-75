@@ -677,7 +677,7 @@ export function TaskList() {
               )}
               <Popover>
                 <PopoverTrigger asChild>
-                  <Button variant="secondary" size="sm" className="h-7 rounded-full px-2 text-[9px] font-bold gap-1">
+                  <Button variant="secondary" size="sm" className="h-7 rounded-full px-2 text-[11px] font-bold gap-1">
                     <CalendarIcon className="size-2.5" />
                     {format(editDate, shortDateFormat, { locale: dateLocale })}
                   </Button>
@@ -695,10 +695,10 @@ export function TaskList() {
               </Popover>
             </div>
             <div className="flex gap-1 ml-auto shrink-0">
-              <Button size="sm" variant="ghost" onClick={cancelEdit} className="h-7 px-1.5 text-[10px]">
+              <Button size="sm" variant="ghost" onClick={cancelEdit} className="h-7 px-1.5 text-[11px]">
                 <X className="size-3 mr-1" /> {t('cancel')}
               </Button>
-              <Button size="sm" onClick={saveEdit} className="h-7 px-2.5 text-[10px] shadow-sm">
+              <Button size="sm" onClick={saveEdit} className="h-7 px-2.5 text-[11px] shadow-sm">
                 <Save className="size-3 mr-1" /> {t('save')}
               </Button>
             </div>
@@ -750,7 +750,7 @@ export function TaskList() {
               {/* Why an overdue cycle is on today's list rather than the day it
                   was due. */}
               {item.kind === 'cycle' && item.overdueBy > 0 && !item.done && (
-                <span className="inline-flex shrink-0 items-center rounded-full bg-destructive/10 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-destructive">
+                <span className="inline-flex shrink-0 items-center rounded-full bg-destructive/10 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-destructive">
                   {item.overdueBy} {item.overdueBy === 1 ? t('cycle_days_over_one') : t('cycle_days_over_other')}
                 </span>
               )}
@@ -843,7 +843,7 @@ export function TaskList() {
                   : "border border-border bg-card text-muted-foreground"
               }`}
             >
-              <span className="text-[10px] font-bold uppercase tracking-tighter opacity-70">
+              <span className="text-[11px] font-bold uppercase tracking-tighter opacity-70">
                 {format(date, 'EEE', { locale: dateLocale })}
               </span>
               <span className="text-sm font-bold leading-none mt-1">{format(date, 'd')}</span>
@@ -907,7 +907,7 @@ export function TaskList() {
               )}
               <Popover>
                 <PopoverTrigger asChild>
-                  <Button variant="secondary" size="sm" className="h-8 rounded-full px-3 text-[10px] font-bold gap-1.5">
+                  <Button variant="secondary" size="sm" className="h-8 rounded-full px-3 text-[11px] font-bold gap-1.5">
                     <CalendarIcon className="size-3" />
                     {isSameDay(newTaskDate, new Date()) ? t('today') : format(newTaskDate, shortDateFormat, { locale: dateLocale })}
                   </Button>
@@ -947,7 +947,7 @@ export function TaskList() {
             onClick={() => switchView('list')}
             aria-label={t('view_list')}
             aria-pressed={viewMode === 'list'}
-            className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[10px] font-bold transition-all ${
+            className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-bold transition-all ${
               viewMode === 'list' ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
             }`}
           >
@@ -957,7 +957,7 @@ export function TaskList() {
             onClick={() => switchView('timeline')}
             aria-label={t('view_timeline')}
             aria-pressed={viewMode === 'timeline'}
-            className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[10px] font-bold transition-all ${
+            className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-bold transition-all ${
               viewMode === 'timeline' ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
             }`}
           >
@@ -969,7 +969,7 @@ export function TaskList() {
         <button
           onClick={() => setCalendarOpen(true)}
           aria-label={t('view_calendar')}
-          className="flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1.5 text-[10px] font-bold text-muted-foreground transition-all hover:text-foreground"
+          className="flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1.5 text-[11px] font-bold text-muted-foreground transition-all hover:text-foreground"
         >
           <CalendarDays className="size-3" /> {t('view_calendar')}
         </button>
@@ -1045,7 +1045,7 @@ export function TaskList() {
               <ChevronDown className={`size-5 transition-transform ${showDone ? "" : "-rotate-90"}`} />
             </span>
             <span className="flex-1 text-left">{t('todo_done_group')}</span>
-            <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-bold">{doneItems.length}</span>
+            <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-bold">{doneItems.length}</span>
           </button>
 
           <AnimatePresence initial={false}>

@@ -257,7 +257,7 @@ export function AuthGate() {
               </Button>
               <div className="flex items-center gap-3 py-1">
                 <div className="h-px flex-1 bg-border" />
-                <span className="text-[10px] uppercase tracking-wide text-muted-foreground">{t("auth_or")}</span>
+                <span className="text-[11px] uppercase tracking-wide text-muted-foreground">{t("auth_or")}</span>
                 <div className="h-px flex-1 bg-border" />
               </div>
               <Button variant="outline" className="w-full" onClick={() => void submitGoogle()} disabled={busy}>

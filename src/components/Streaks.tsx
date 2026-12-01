@@ -54,7 +54,7 @@ export function StreakStrip({ streak }: { streak: Streak }) {
     <div className="rounded-2xl border border-border bg-card p-5 shadow-soft">
       <div className="mb-4 flex items-start justify-between gap-3">
         <div>
-          <div className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
+          <div className="text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
             {t('streak_current')}
           </div>
           <div className="mt-1.5 flex items-baseline gap-2">

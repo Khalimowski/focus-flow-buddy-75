@@ -57,7 +57,7 @@ export function GmailImport({ onImport }: { onImport: (title: string) => void })
         <Button
           variant="secondary"
           size="sm"
-          className="h-8 rounded-full px-3 text-[10px] font-bold gap-1.5"
+          className="h-8 rounded-full px-3 text-[11px] font-bold gap-1.5"
         >
           <Mail className="size-3" />
           {t("gmail_import")}
