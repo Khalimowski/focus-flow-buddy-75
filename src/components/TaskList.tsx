@@ -846,7 +846,7 @@ export function TaskList() {
                 {format(date, 'EEE', { locale: dateLocale })}
               </span>
               <span className="text-sm font-bold leading-none mt-1">{format(date, 'd')}</span>
-              {isToday && !active && <div className="mt-1 size-1 rounded-full bg-primary animate-pulse" />}
+              {isToday && !active && <div className="mt-1 size-1 rounded-full bg-primary motion-safe:animate-pulse" />}
             </button>
           );
         })}

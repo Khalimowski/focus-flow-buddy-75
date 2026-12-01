@@ -165,7 +165,7 @@ export function MicButton({
         className={cn(
           "relative size-8 rounded-full p-0 shadow-soft",
           status === "listening" &&
-            "animate-pulse bg-destructive text-destructive-foreground hover:bg-destructive/90",
+            "motion-safe:animate-pulse bg-destructive text-destructive-foreground hover:bg-destructive/90",
           className,
         )}
       >
