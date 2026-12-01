@@ -3,7 +3,7 @@ id: pl-landing
 lang: pl
 type: landing
 slug:
-title: Aplikacja na ADHD na Androida, za darmo | FlowDay
+title: Aplikacja na ADHD na Androida, za darmo
 description: FlowDay to darmowa aplikacja na Androida do zadań, nawyków i przypomnień. Spokojna, bez wytykania potknięć. Zainstaluj i dodaj pierwsze zadanie.
 alternate: en-landing
 ---
