@@ -1,0 +1,10 @@
+{
+  "origin": "https://flowday.day",
+  "playPackage": "com.khalimowski.focusflow",
+  "cfBeaconToken": "",
+  "llmsIntro": "FlowDay is an ADHD-friendly task, habit and reminder app for Android.",
+  "nav": {
+    "pl": [{ "label": "FlowDay", "id": "landing-pl" }],
+    "en": [{ "label": "FlowDay", "id": "landing-en" }]
+  }
+}
