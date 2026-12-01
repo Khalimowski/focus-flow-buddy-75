@@ -25,8 +25,8 @@ export const Route = createFileRoute("/privacy")({
 });
 
 const UPDATED: Record<Language, string> = {
-  en: "Last updated: August 25, 2026",
-  pl: "Ostatnia aktualizacja: 25 sierpnia 2026",
+  en: "Last updated: December 1, 2026",
+  pl: "Ostatnia aktualizacja: 1 grudnia 2026",
 };
 
 type Block = { p: string } | { ul: string[] };
@@ -237,6 +237,9 @@ const POLICY: Record<Language, Section[]> = {
       blocks: [
         {
           p: "**None.** The app contains no analytics SDK, no crash-reporting SDK and no tracking pixels. The Insights and streak screens are computed on your device from data you already have. The only third party that receives device-level advertising data is AdMob, described above, and only in the free Android version.",
+        },
+        {
+          p: "The public information pages at flowday.day/pl/ and flowday.day/en/ (not the app) use **Cloudflare Web Analytics** to count visits in aggregate. It sets no cookies and builds no personal profile of visitors. It is processed by Cloudflare, under [Cloudflare's privacy policy](https://www.cloudflare.com/privacypolicy/). The app itself still contains no analytics.",
         },
         {
           p: "One exception worth naming: a preview build of the web app is hosted on Lovable, and that hosting environment can capture JavaScript error reports. The Google Play app and flowday.day do not.",
@@ -471,6 +474,9 @@ const POLICY: Record<Language, Section[]> = {
       blocks: [
         {
           p: "**Brak.** Aplikacja nie zawiera SDK analitycznego, SDK zgłaszania awarii ani pikseli śledzących. Ekrany Statystyk i passy liczone są na Twoim urządzeniu z danych, które już masz. Jedyną stroną trzecią otrzymującą dane reklamowe urządzenia jest opisany wyżej AdMob — i tylko w darmowej wersji na Androida.",
+        },
+        {
+          p: "Publiczne strony informacyjne pod adresami flowday.day/pl/ i flowday.day/en/ (nie sama aplikacja) korzystają z **Cloudflare Web Analytics**, aby zliczać wizyty zbiorczo. Nie ustawia ono plików cookie i nie tworzy profilu osobowego odwiedzających. Dane przetwarza Cloudflare, zgodnie z [polityką prywatności Cloudflare](https://www.cloudflare.com/privacypolicy/). Sama aplikacja nadal nie zawiera żadnej analityki.",
         },
         {
           p: "Jeden wyjątek wart nazwania: podglądowa kompilacja wersji webowej jest hostowana na Lovable, a to środowisko może zbierać zgłoszenia błędów JavaScriptu. Aplikacja z Google Play i flowday.day tego nie robią.",
