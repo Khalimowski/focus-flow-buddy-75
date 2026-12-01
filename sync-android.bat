@@ -55,8 +55,11 @@ if not exist android\app\src\main\assets\public\logo-lockup.png (
 )
 
 echo [9/10] Syncing Capacitor...
+rem bun installs node_modules\.bin\cap.exe (no .cmd shim); npm installs cap.cmd.
 if exist node_modules\.bin\cap.cmd (
-    call node_modules\.bin\cap sync android
+    call node_modules\.bin\cap.cmd sync android
+) else if exist node_modules\.bin\cap.exe (
+    call node_modules\.bin\cap.exe sync android
 ) else (
     call npx cap sync android
 )
@@ -71,9 +74,11 @@ for %%D in (pl en site-assets) do (
 for %%F in (sitemap.xml llms.txt) do (
     if exist android\app\src\main\assets\public\%%F del /q android\app\src\main\assets\public\%%F
 )
-if exist android\app\src\main\assets\public\pl (
-    echo ERROR: marketing pages are still in android\app\src\main\assets\public.
-    goto :fail
+for %%D in (pl en site-assets sitemap.xml llms.txt) do (
+    if exist android\app\src\main\assets\public\%%D (
+        echo ERROR: %%D is still in android\app\src\main\assets\public.
+        goto :fail
+    )
 )
 
 echo.
