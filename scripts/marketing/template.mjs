@@ -1,0 +1,223 @@
+// Renders a Page into a full static HTML document with SEO head and JSON-LD.
+import { escapeHtml, renderMarkdown } from "./markdown.mjs";
+
+const OG_IMAGE = "https://flowday.day/og.png";
+const BEACON = "https://static.cloudflareinsights.com/beacon.min.js";
+
+const TEXT = {
+  pl: {
+    cta: "Pobierz z Google Play",
+    disclaimer: "FlowDay to narzędzie organizacyjne, nie terapia ani porada medyczna.",
+    other: "English",
+    blog: "Blog",
+    privacy: "Prywatność",
+    navLabel: "Główna nawigacja",
+    crumbLabel: "Ścieżka",
+  },
+  en: {
+    cta: "Get it on Google Play",
+    disclaimer: "FlowDay is an organising tool, not therapy or medical advice.",
+    other: "Polski",
+    blog: "Blog",
+    privacy: "Privacy",
+    navLabel: "Main navigation",
+    crumbLabel: "Breadcrumb",
+  },
+};
+
+const esc = escapeHtml;
+const otherLang = (l) => (l === "pl" ? "en" : "pl");
+
+export function playUrl(lang, pageId, site) {
+  const referrer = `utm_source=flowday.day&utm_medium=seo&utm_campaign=${pageId}`;
+  return (
+    `https://play.google.com/store/apps/details?id=${encodeURIComponent(site.playPackage)}` +
+    `&hl=${lang}&referrer=${encodeURIComponent(referrer)}`
+  );
+}
+
+const home = (page, site) => `${site.origin}/${page.lang}/`;
+
+function breadcrumbs(page, site) {
+  const items = [{ name: "FlowDay", item: home(page, site) }];
+  if (page.type === "article") items.push({ name: TEXT[page.lang].blog, item: `${site.origin}/${page.lang}/blog/` });
+  items.push({ name: page.title, item: page.url });
+  return items;
+}
+
+// jsonLd(page, site) -> object[]
+export function jsonLd(page, site) {
+  const out = [];
+  const lang = page.lang;
+  if (page.type === "landing" || page.type === "feature") {
+    out.push({
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      name: "FlowDay",
+      operatingSystem: "Android",
+      applicationCategory: "ProductivityApplication",
+      inLanguage: lang,
+      description: page.description,
+      url: page.url,
+      downloadUrl: playUrl(lang, page.id, site),
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    });
+  }
+  if (page.type === "article") {
+    out.push({
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: page.title,
+      description: page.description,
+      datePublished: page.date,
+      dateModified: page.updated || page.date,
+      inLanguage: lang,
+      mainEntityOfPage: page.url,
+      author: { "@type": "Organization", name: "FlowDay" },
+      publisher: { "@type": "Organization", name: "FlowDay", url: site.origin },
+    });
+  }
+  if (page.faq && page.faq.length) {
+    out.push({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: page.faq.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: renderMarkdown(f.a) },
+      })),
+    });
+  }
+  if (page.type !== "landing") {
+    out.push({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: breadcrumbs(page, site).map((b, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: b.name,
+        item: b.item,
+      })),
+    });
+  }
+  return out;
+}
+
+const ldScript = (obj) =>
+  `<script type="application/ld+json">${JSON.stringify(obj).replace(/<\//g, "<\\/")}</script>`;
+
+function twinOf(page, pages) {
+  return page.alternate ? pages.find((p) => p.id === page.alternate) : undefined;
+}
+
+function head(page, pages, site) {
+  const twin = twinOf(page, pages);
+  const links = [`<link rel="alternate" hreflang="${page.lang}" href="${esc(page.url)}">`];
+  let xDefault = page.url;
+  if (twin) {
+    links.push(`<link rel="alternate" hreflang="${twin.lang}" href="${esc(twin.url)}">`);
+    xDefault = (page.lang === "en" ? page : twin).url;
+  }
+  links.push(`<link rel="alternate" hreflang="x-default" href="${esc(xDefault)}">`);
+  const t = esc(page.title);
+  const d = esc(page.description);
+  const lines = [
+    `<meta charset="utf-8">`,
+    `<meta name="viewport" content="width=device-width, initial-scale=1">`,
+    `<title>${t}</title>`,
+    `<meta name="description" content="${d}">`,
+    `<link rel="canonical" href="${esc(page.url)}">`,
+    ...links,
+    `<meta name="theme-color" content="#100E0C">`,
+    `<meta property="og:type" content="${page.type === "article" ? "article" : "website"}">`,
+    `<meta property="og:site_name" content="FlowDay">`,
+    `<meta property="og:title" content="${t}">`,
+    `<meta property="og:description" content="${d}">`,
+    `<meta property="og:url" content="${esc(page.url)}">`,
+    `<meta property="og:image" content="${OG_IMAGE}">`,
+    `<meta property="og:locale" content="${page.lang === "pl" ? "pl_PL" : "en_US"}">`,
+    `<meta name="twitter:card" content="summary_large_image">`,
+    `<meta name="twitter:title" content="${t}">`,
+    `<meta name="twitter:description" content="${d}">`,
+    `<meta name="twitter:image" content="${OG_IMAGE}">`,
+    `<link rel="icon" href="/favicon.png">`,
+    `<link rel="stylesheet" href="/site-assets/site.css">`,
+    ...jsonLd(page, site).map(ldScript),
+  ];
+  if (site.cfBeaconToken) {
+    const json = JSON.stringify({ token: site.cfBeaconToken })
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/'/g, "&#39;");
+    lines.push(`<script defer src="${BEACON}" data-cf-beacon='${json}'></script>`);
+  }
+  return lines.join("\n");
+}
+
+function cta(page, site, cls) {
+  return `<p class="cta ${cls}"><a class="play-badge" href="${esc(playUrl(page.lang, page.id, site))}" rel="noopener">${TEXT[page.lang].cta}</a></p>`;
+}
+
+function header(page, pages, site) {
+  const lang = page.lang;
+  const nav = (site.nav[lang] || [])
+    .map((n) => ({ n, p: pages.find((x) => x.id === n.id) }))
+    .filter((x) => x.p)
+    .map((x) => `<a href="${esc(x.p.url)}">${esc(x.n.label)}</a>`)
+    .join("");
+  const twin = twinOf(page, pages);
+  const other = otherLang(lang);
+  const switchUrl = twin ? twin.url : `${site.origin}/${other}/`;
+  return `<header class="site-header">
+<a class="brand" href="${esc(home(page, site))}"><img src="/logo-mark.png" alt="FlowDay" width="32" height="32"><span>FlowDay</span></a>
+<nav aria-label="${TEXT[lang].navLabel}">${nav}<a class="lang-switch" href="${esc(switchUrl)}" hreflang="${other}" lang="${other}">${TEXT[lang].other}</a></nav>
+</header>`;
+}
+
+function crumbsHtml(page, site) {
+  if (page.type === "landing") return "";
+  const items = breadcrumbs(page, site);
+  const li = items.map((b, i) =>
+    i === items.length - 1
+      ? `<li aria-current="page">${esc(b.name)}</li>`
+      : `<li><a href="${esc(b.item)}">${esc(b.name)}</a></li>`,
+  );
+  return `<nav class="crumbs" aria-label="${TEXT[page.lang].crumbLabel}"><ol>${li.join("")}</ol></nav>`;
+}
+
+function faqHtml(page) {
+  if (!page.faq || !page.faq.length) return "";
+  const items = page.faq
+    .map((f) => `<details><summary>${esc(f.q)}</summary>${renderMarkdown(f.a)}</details>`)
+    .join("\n");
+  return `<section class="faq">\n<h2>FAQ</h2>\n${items}\n</section>`;
+}
+
+// renderPage(page, pages, site) -> full HTML document string
+export function renderPage(page, pages, site) {
+  const lang = page.lang;
+  const heroCta = page.type === "index" ? "" : cta(page, site, "cta-hero");
+  const disclaimer = page.type === "article" ? `<p class="disclaimer">${TEXT[lang].disclaimer}</p>` : "";
+  return `<!doctype html>
+<html lang="${lang}">
+<head>
+${head(page, pages, site)}
+</head>
+<body>
+${header(page, pages, site)}
+<main>
+${crumbsHtml(page, site)}
+<article>
+<h1>${esc(page.title)}</h1>
+${heroCta}
+${page.html}
+${faqHtml(page)}
+</article>
+${cta(page, site, "cta-end")}
+${disclaimer}
+</main>
+<footer class="site-footer"><a href="/privacy">${TEXT[lang].privacy}</a><span>&copy; FlowDay</span></footer>
+</body>
+</html>
+`;
+}

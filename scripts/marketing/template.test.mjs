@@ -1,0 +1,143 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { loadPages, loadSite } from "./pages.mjs";
+import { playUrl, renderPage, jsonLd } from "./template.mjs";
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const SITE = loadSite(path.join(here, "..", "..", "marketing", "site", "site.json"));
+const pages = loadPages(path.join(here, "fixtures", "valid", "content"), SITE);
+const byId = (id) => pages.find((p) => p.id === id);
+
+function ldBlocks(html) {
+  return [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) =>
+    JSON.parse(m[1].replaceAll("<\\/", "</")),
+  );
+}
+
+test("playUrl carries utm referrer", () => {
+  const u = new URL(playUrl("pl", "pl-landing", SITE));
+  assert.equal(u.searchParams.get("id"), SITE.playPackage);
+  assert.equal(u.searchParams.get("referrer"), "utm_source=flowday.day&utm_medium=seo&utm_campaign=pl-landing");
+  assert.equal(u.searchParams.get("hl"), "pl");
+});
+
+test("title and description are escaped", () => {
+  const page = { ...byId("landing-en"), title: 'A "quoted" & <b> title', description: 'Say "hi" & bye' };
+  const html = renderPage(page, pages, SITE);
+  assert.ok(html.includes("<title>A &quot;quoted&quot; &amp; &lt;b&gt; title</title>"));
+  assert.ok(html.includes('content="Say &quot;hi&quot; &amp; bye"'));
+});
+
+test("head: canonical, hreflang pair and x-default", () => {
+  const p = byId("landing-pl");
+  const html = renderPage(p, pages, SITE);
+  assert.ok(html.includes(`<link rel="canonical" href="${p.url}">`));
+  assert.ok(html.includes('<html lang="pl">'));
+  assert.ok(html.includes(`hreflang="pl" href="${p.url}"`));
+  assert.ok(html.includes(`hreflang="en" href="${byId("landing-en").url}"`));
+  assert.ok(html.includes(`hreflang="x-default" href="${byId("landing-en").url}"`));
+  assert.ok(html.includes('href="/site-assets/site.css"'));
+  assert.ok(html.includes("https://flowday.day/og.png"));
+  assert.ok(html.includes('name="theme-color" content="#100E0C"'));
+});
+
+test("page without twin has no hreflang pointing elsewhere", () => {
+  const p = { ...byId("article-start-en"), alternate: undefined };
+  const html = renderPage(p, pages, SITE);
+  const hrefs = [...html.matchAll(/hreflang="[^"]+" href="([^"]+)"/g)].map((m) => m[1]);
+  assert.ok(hrefs.length > 0);
+  assert.ok(hrefs.every((h) => h === p.url));
+});
+
+test("beacon only with token, exactly once", () => {
+  const p = byId("landing-en");
+  assert.ok(!renderPage(p, pages, SITE).includes("cloudflareinsights"));
+  const html = renderPage(p, pages, { ...SITE, cfBeaconToken: "abc123" });
+  assert.equal(html.split("cloudflareinsights").length - 1, 1);
+  assert.ok(html.includes("abc123"));
+});
+
+test("JSON-LD parses and has offers price 0 on landing", () => {
+  const html = renderPage(byId("landing-en"), pages, SITE);
+  assert.ok(html.includes('"price":"0"'));
+  const blocks = ldBlocks(html).flat();
+  const app = blocks.find((b) => b["@type"] === "SoftwareApplication");
+  assert.equal(app.operatingSystem, "Android");
+  assert.equal(app.applicationCategory, "ProductivityApplication");
+  assert.ok(app.downloadUrl.includes("play.google.com"));
+  assert.ok(!blocks.some((b) => b["@type"] === "BreadcrumbList"));
+});
+
+test("article: disclaimer, breadcrumbs, Article ld, no SoftwareApplication", () => {
+  const p = byId("article-start-en");
+  const html = renderPage(p, pages, SITE);
+  assert.ok(html.includes("FlowDay is an organising tool, not therapy or medical advice."));
+  const blocks = jsonLd(p, SITE).concat();
+  const types = blocks.map((b) => b["@type"]);
+  assert.ok(types.includes("BreadcrumbList") && types.includes("Article"));
+  assert.ok(!types.includes("SoftwareApplication"));
+  const art = blocks.find((b) => b["@type"] === "Article");
+  assert.equal(art.datePublished, "2026-12-01");
+  assert.equal(art.inLanguage, "en");
+  const bc = blocks.find((b) => b["@type"] === "BreadcrumbList");
+  assert.deepEqual(bc.itemListElement.map((i) => i.item), [
+    "https://flowday.day/en/", "https://flowday.day/en/blog/", p.url,
+  ]);
+  assert.ok(ldBlocks(html).length >= 1);
+});
+
+test("PL article uses Polish disclaimer and CTA", () => {
+  const html = renderPage(byId("article-start-pl"), pages, SITE);
+  assert.ok(html.includes("FlowDay to narzędzie organizacyjne, nie terapia ani porada medyczna."));
+  assert.ok(html.includes("Pobierz z Google Play"));
+});
+
+test("FAQPage emitted when faq present, answers rendered", () => {
+  const p = { ...byId("landing-en"), faq: [{ q: "Is it free?", a: "Yes, **free**." }] };
+  const blocks = jsonLd(p, SITE);
+  const faq = blocks.find((b) => b["@type"] === "FAQPage");
+  assert.equal(faq.mainEntity[0].name, "Is it free?");
+  assert.ok(faq.mainEntity[0].acceptedAnswer.text.includes("<strong>free</strong>"));
+  assert.ok(renderPage(p, pages, SITE).includes("Is it free?"));
+});
+
+test("index page: breadcrumb only, no disclaimer", () => {
+  const p = { id: "blog-en", lang: "en", type: "index", slug: "blog", url: "https://flowday.day/en/blog/",
+    title: "FlowDay blog", description: "Articles about ADHD planning.", faq: [], html: "<ul><li>x</li></ul>" };
+  const html = renderPage(p, [...pages, p], SITE);
+  const types = jsonLd(p, SITE).map((b) => b["@type"]);
+  assert.deepEqual(types, ["BreadcrumbList"]);
+  assert.ok(!html.includes("organising tool"));
+});
+
+test("nav, language switch, logo, footer", () => {
+  const html = renderPage(byId("landing-en"), pages, SITE);
+  assert.ok(html.includes('href="https://flowday.day/pl/"'));
+  assert.ok(html.includes('src="/logo-mark.png"') && html.includes('alt="FlowDay"'));
+  assert.ok(html.includes('href="/privacy"'));
+  const art = renderPage(byId("article-start-en"), pages, SITE);
+  assert.ok(art.includes(`href="${byId("article-start-pl").url}"`));
+  assert.ok(art.includes('rel="noopener"'));
+});
+
+test("no scripts except JSON-LD and beacon", () => {
+  for (const token of ["", "tok"]) {
+    for (const p of pages) {
+      const html = renderPage(p, pages, { ...SITE, cfBeaconToken: token });
+      const tags = [...html.matchAll(/<script[^>]*>/g)].map((m) => m[0]);
+      for (const t of tags) {
+        assert.ok(t === '<script type="application/ld+json">' || t.includes("cloudflareinsights"), t);
+      }
+    }
+  }
+});
+
+test("</ is escaped inside JSON-LD", () => {
+  const p = { ...byId("landing-en"), faq: [{ q: "x", a: "</script><b>y" }] };
+  const html = renderPage(p, pages, SITE);
+  const inner = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+  assert.ok(inner.every((s) => !s.includes("</")));
+  assert.ok(ldBlocks(html).length >= 1);
+});
