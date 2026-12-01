@@ -1,0 +1,67 @@
+---
+id: pl-landing
+lang: pl
+type: landing
+slug:
+title: Aplikacja na ADHD na Androida, za darmo | FlowDay
+description: FlowDay to darmowa aplikacja na Androida do zadań, nawyków i przypomnień. Spokojna, bez wytykania potknięć. Zainstaluj i dodaj pierwsze zadanie.
+alternate: en-landing
+---
+
+## Aplikacja na ADHD, która nie wytyka potknięć
+
+FlowDay to darmowa aplikacja na ADHD na Androida. Zbiera w jednym miejscu zadania, nawyki, przypomnienia i codzienną serię. Jest zbudowana tak, żeby opuszczony dzień nie był końcem świata.
+
+Nie obiecujemy, że zmieni Twoją głowę. To narzędzie organizacyjne: pomaga zapisać rzecz, o której masz pamiętać, i przypomnieć o niej we właściwej chwili. Reszta zostaje po Twojej stronie.
+
+## Co dostajesz w jednej aplikacji
+
+- **Zadania z godziną i czasem trwania.** Ustawiasz godzinę, a przypomnienie włącza się samo. Do tego możesz dodać czas trwania, od 15 minut do 2 godzin.
+- **Nawyki w wybrane dni.** Siłownia tylko w poniedziałki o 18:00? Nawyk pojawi się wtedy, kiedy ma.
+- **Cykle.** Ochrona psa na pchły i kleszcze co 5 tygodni, coroczne szczepienie, urodziny. Widzisz datę i liczbę dni do niej.
+- **Lista „Do zrobienia”.** Miejsce na rzeczy bez dnia. Odhaczone chowają się w grupie „Zrobione”.
+- **Widżet na ekranie głównym.** Dzisiejsze zadania widzisz i odhaczasz bez otwierania aplikacji.
+- **Dyktowanie.** Mówisz „dentysta jutro o wpół do piątej”, a FlowDay ustawia dzień i godzinę.
+
+## Seria, która wybacza
+
+Seria liczy każdy dzień, w którym ukończysz cokolwiek: zadanie, pozycję z listy To-Do albo nawyk. Co 7 dni z rzędu dostajesz zamrożenie (możesz mieć 2). Jeśli opuścisz dzień, zamrożenie pokryje go samo.
+
+Dzięki temu jedno potknięcie nie kasuje tygodni starań. Szczegóły znajdziesz na stronie o [serii dni i zamrożeniach](/pl/seria-dni-zamrozenia/).
+
+## Jak zacząć w trzy minuty
+
+1. Zainstaluj FlowDay i przejdź krótki samouczek.
+2. Dodaj jedno zadanie na dziś i ustaw godzinę. Tylko jedno.
+3. Włącz powiadomienia, żeby przypomnienie mogło do Ciebie dotrzeć.
+4. Odhacz zadanie. Pierwszy dzień serii masz za sobą.
+
+Więcej o samych przypomnieniach przeczytasz na stronie [aplikacja do przypomnień dla ADHD](/pl/aplikacja-przypomnienia-adhd/). Jeśli wolisz zacząć od lektury, zajrzyj do artykułu [jak pamiętać o zadaniach przy ADHD](/pl/blog/jak-pamietac-o-zadaniach-adhd/).
+
+## Twoje dane na wszystkich urządzeniach
+
+Z kontem zadania, nawyki i seria synchronizują się między urządzeniami. Zmiany zrobione bez internetu zostają zapisane i wysyłają się, gdy znów jesteś online. Chcesz zacząć bez konta? Na Androidzie możesz wejść jako gość, a konto założyć później.
+
+FlowDay działa po polsku i po angielsku. Możesz też zsynchronizować zadania z Kalendarzem Google, jeśli połączysz konto.
+
+## FAQ
+
+### Czy FlowDay jest darmowy?
+
+Tak. Aplikacja na Androida jest darmowa i ma niewielki baner reklamowy. Premium jest opcjonalne: usuwa reklamy i odblokowuje wersję w przeglądarce. Kosztuje 14,99 zł miesięcznie albo 150 zł jednorazowo, a ceny w swojej walucie zobaczysz w Google Play.
+
+### Czy FlowDay leczy ADHD albo zastępuje specjalistę?
+
+Nie. FlowDay to narzędzie organizacyjne, a nie porada medyczna. Pomaga porządkować zadania i pamiętać o nich, ale w sprawach zdrowia warto rozmawiać ze specjalistą.
+
+### Czy potrzebuję konta?
+
+Do synchronizacji między urządzeniami tak. Na Androidzie możesz też zacząć jako gość, wtedy dane zostają tylko na tym telefonie.
+
+### Czy mogę dodawać zadania głosem?
+
+Tak, dyktowanie jest darmowe. Działa na Twoim telefonie, więc nie potrzebuje zasięgu. Przy pierwszym użyciu aplikacja pobiera pakiet głosowy.
+
+### Czy jest wersja na iPhone'a?
+
+Nie. FlowDay jest aplikacją na Androida. Wersja w przeglądarce jest częścią Premium.
