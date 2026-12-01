@@ -1,0 +1,91 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { buildMarketing } from "./build.mjs";
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.join(here, "..", "..");
+const VALID = path.join(here, "fixtures", "valid", "content");
+const NOW = new Date("2026-12-05T10:00:00Z");
+
+function tmp() {
+  return fs.mkdtempSync(path.join(os.tmpdir(), "mkt-build-"));
+}
+function makeSrc(mutate) {
+  const src = tmp();
+  fs.cpSync(VALID, path.join(src, "content"), { recursive: true });
+  fs.copyFileSync(path.join(ROOT, "marketing", "site", "site.json"), path.join(src, "site.json"));
+  fs.cpSync(path.join(ROOT, "marketing", "site", "assets"), path.join(src, "assets"), { recursive: true });
+  if (mutate) mutate(src);
+  return src;
+}
+const read = (...p) => fs.readFileSync(path.join(...p), "utf8");
+
+test("builds pages, blog indexes, assets, sitemap and llms.txt", () => {
+  const src = makeSrc();
+  const out = tmp();
+  const res = buildMarketing({ srcDir: src, outDir: out, now: NOW });
+  assert.deepEqual(res.errors, []);
+  assert.equal(res.pages, 8); // 6 content + 2 blog indexes
+  for (const f of [
+    "pl/index.html", "en/index.html", "en/adhd-app/index.html", "pl/aplikacja-na-adhd/index.html",
+    "en/blog/index.html", "pl/blog/index.html", "en/blog/start-your-day/index.html",
+    "pl/blog/jak-zaczac-dzien/index.html", "site-assets/site.css", "sitemap.xml", "llms.txt",
+  ]) assert.ok(fs.existsSync(path.join(out, f)), f);
+  const idx = read(out, "en/blog/index.html");
+  assert.match(idx, /FlowDay blog — ADHD, focus and habits/);
+  assert.match(idx, /href="\/en\/blog\/start-your-day\/"|https:\/\/flowday\.day\/en\/blog\/start-your-day\//);
+  assert.match(read(out, "pl/blog/index.html"), /Blog FlowDay — ADHD, skupienie i nawyki/);
+});
+
+test("sitemap is well-formed with hreflang pairs and lastmod", () => {
+  const out = tmp();
+  buildMarketing({ srcDir: makeSrc(), outDir: out, now: NOW });
+  const xml = read(out, "sitemap.xml");
+  assert.match(xml, /<urlset[^>]*xmlns:xhtml="http:\/\/www\.w3\.org\/1999\/xhtml"/);
+  for (const u of [
+    "https://flowday.day/en/", "https://flowday.day/pl/", "https://flowday.day/en/blog/",
+    "https://flowday.day/pl/blog/", "https://flowday.day/en/blog/start-your-day/", "https://flowday.day/privacy",
+  ]) {
+    assert.equal(xml.split(`<loc>${u}</loc>`).length - 1, 1, u);
+  }
+  assert.match(xml, /<xhtml:link rel="alternate" hreflang="pl" href="https:\/\/flowday\.day\/pl\/"\s*\/>/);
+  assert.match(xml, /<xhtml:link rel="alternate" hreflang="en" href="https:\/\/flowday\.day\/en\/"\s*\/>/);
+  assert.match(xml, /<lastmod>2026-12-01<\/lastmod>/); // article date
+  assert.match(xml, /<lastmod>2026-12-05<\/lastmod>/); // build date fallback
+  assert.equal(xml.split("<url>").length, xml.split("</url>").length);
+});
+
+test("llms.txt has title, intro and every page", () => {
+  const out = tmp();
+  buildMarketing({ srcDir: makeSrc(), outDir: out, now: NOW });
+  const txt = read(out, "llms.txt");
+  assert.match(txt, /^# FlowDay\n/);
+  assert.match(txt, /ADHD-friendly task, habit and reminder app/);
+  for (const u of ["https://flowday.day/pl/", "https://flowday.day/en/adhd-app/", "https://flowday.day/en/blog/", "https://flowday.day/pl/blog/jak-zaczac-dzien/"]) {
+    assert.ok(txt.includes(`(${u})`), u);
+  }
+  assert.equal((txt.match(/^- \[/gm) || []).length, 8);
+});
+
+test("invalid content returns errors and writes nothing", () => {
+  const src = makeSrc((s) => fs.rmSync(path.join(s, "content", "pl", "index.md")));
+  const out = tmp();
+  const res = buildMarketing({ srcDir: src, outDir: out, now: NOW });
+  assert.equal(res.pages, 0);
+  assert.ok(res.errors.length > 0);
+  assert.deepEqual(fs.readdirSync(out), []);
+});
+
+test("missing content dir returns a clear error and writes nothing", () => {
+  const src = tmp();
+  fs.copyFileSync(path.join(ROOT, "marketing", "site", "site.json"), path.join(src, "site.json"));
+  const out = tmp();
+  const res = buildMarketing({ srcDir: src, outDir: out, now: NOW });
+  assert.equal(res.pages, 0);
+  assert.match(res.errors[0], /content/);
+  assert.deepEqual(fs.readdirSync(out), []);
+});

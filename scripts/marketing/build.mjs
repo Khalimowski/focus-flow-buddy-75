@@ -1,0 +1,96 @@
+// Builds the static marketing site (pages, blog index, sitemap, llms.txt) into dist/client.
+import fs from "node:fs";
+import path from "node:path";
+import { loadSite, loadPages, validatePages } from "./pages.mjs";
+import { renderPage } from "./template.mjs";
+import { escapeHtml } from "./markdown.mjs";
+
+const LANGS = ["pl", "en"];
+const BLOG = {
+  pl: {
+    title: "Blog FlowDay — ADHD, skupienie i nawyki",
+    description: "Praktyczne artykuły o ADHD, skupieniu, planowaniu dnia i budowaniu nawyków, od zespołu aplikacji FlowDay.",
+    group: "Polski",
+  },
+  en: {
+    title: "FlowDay blog — ADHD, focus and habits",
+    description: "Practical articles about ADHD, focus, planning your day and building habits, from the team behind the FlowDay app.",
+    group: "English",
+  },
+};
+
+const xml = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+const ymd = (d) => new Date(d).toISOString().slice(0, 10);
+
+function blogIndexes(pages, site) {
+  const out = [];
+  for (const lang of LANGS) {
+    const articles = pages
+      .filter((p) => p.type === "article" && p.lang === lang)
+      .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    if (!articles.length) continue;
+    const items = articles
+      .map((a) => `<li><a href="/${lang}/blog/${a.slug.replace(/^blog\//, "")}/">${escapeHtml(a.title)}</a><p>${escapeHtml(a.description)}</p></li>`)
+      .join("\n");
+    out.push({
+      id: `${lang}-blog`, lang, slug: "blog", url: `${site.origin}/${lang}/blog/`, type: "index",
+      title: BLOG[lang].title, description: BLOG[lang].description,
+      alternate: `${lang === "pl" ? "en" : "pl"}-blog`, faq: [], html: `<ul class="post-list">\n${items}\n</ul>`, words: 0,
+    });
+  }
+  // an alternate is only valid when the twin exists
+  for (const p of out) if (!out.some((o) => o.id === p.alternate)) p.alternate = undefined;
+  return out;
+}
+
+function sitemap(pages, site, now) {
+  const byId = new Map(pages.map((p) => [p.id, p]));
+  const entries = pages.map((p) => {
+    const links = [];
+    const twin = p.alternate && byId.get(p.alternate);
+    if (twin) {
+      for (const q of [p, twin]) links.push(`    <xhtml:link rel="alternate" hreflang="${q.lang}" href="${xml(q.url)}" />`);
+    }
+    return `  <url>\n    <loc>${xml(p.url)}</loc>\n    <lastmod>${ymd(p.updated ?? p.date ?? now)}</lastmod>\n${links.length ? links.join("\n") + "\n" : ""}  </url>`;
+  });
+  entries.push(`  <url>\n    <loc>${xml(site.origin + "/privacy")}</loc>\n    <lastmod>${ymd(now)}</lastmod>\n  </url>`);
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries.join("\n")}\n</urlset>\n`;
+}
+
+function llms(pages, site) {
+  const parts = [`# FlowDay\n\n${site.llmsIntro}\n`];
+  for (const lang of LANGS) {
+    const list = pages.filter((p) => p.lang === lang);
+    if (!list.length) continue;
+    parts.push(`## ${BLOG[lang].group}\n\n${list.map((p) => `- [${p.title}](${p.url}): ${p.description}`).join("\n")}\n`);
+  }
+  return parts.join("\n");
+}
+
+export function buildMarketing({ srcDir = "marketing/site", outDir = "dist/client", now = new Date() } = {}) {
+  const contentDir = path.join(srcDir, "content");
+  if (!fs.existsSync(contentDir)) {
+    return { pages: 0, errors: [`${contentDir}: content directory not found, nothing to build`] };
+  }
+  let site, pages;
+  try {
+    site = loadSite(path.join(srcDir, "site.json"));
+    pages = loadPages(contentDir, site);
+  } catch (e) {
+    return { pages: 0, errors: [String(e.message || e)] };
+  }
+  const errors = validatePages(pages);
+  if (errors.length) return { pages: 0, errors };
+
+  const all = [...pages, ...blogIndexes(pages, site)];
+  for (const p of all) {
+    const dir = path.join(outDir, p.lang, p.slug);
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, "index.html"), renderPage(p, all, site));
+  }
+  const assets = path.join(srcDir, "assets");
+  if (fs.existsSync(assets)) fs.cpSync(assets, path.join(outDir, "site-assets"), { recursive: true });
+  fs.writeFileSync(path.join(outDir, "sitemap.xml"), sitemap(all, site, now));
+  fs.writeFileSync(path.join(outDir, "llms.txt"), llms(all, site));
+  return { pages: all.length, errors: [] };
+}

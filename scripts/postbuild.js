@@ -81,3 +81,20 @@ if (existsSync(wranglerConfig)) {
     console.warn(`⚠️ Postbuild: could not pin worker name: ${err}`);
   }
 }
+
+// Marketing pages, sitemap and llms.txt (Markdown in marketing/site -> dist/client).
+// Writes only under dist/client and never fails the build.
+try {
+  const { buildMarketing } = await import('./marketing/build.mjs');
+  const res = buildMarketing({
+    srcDir: resolve(root, 'marketing/site'),
+    outDir: resolve(root, 'dist/client'),
+  });
+  if (res.errors.length) {
+    console.warn(`⚠️ Marketing: skipped, ${res.errors.length} problem(s):\n  ${res.errors.join('\n  ')}`);
+  } else {
+    console.log(`✅ Marketing: ${res.pages} pages`);
+  }
+} catch (err) {
+  console.warn(`⚠️ Marketing: generator crashed: ${err}`);
+}
