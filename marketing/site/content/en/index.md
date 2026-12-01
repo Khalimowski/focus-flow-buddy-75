@@ -12,7 +12,7 @@ FlowDay is a free ADHD app for Android that keeps your tasks, habits and reminde
 
 If you want an ADHD app for Android that doesn't shout at you when a day goes sideways, it is built for exactly that.
 
-FlowDay is an organizing tool, not a medical product. It simply makes the everyday stuff (what to do, when, and what you promised yourself) a little easier to hold on to.
+FlowDay simply makes the everyday stuff (what to do, when, and what you promised yourself) a little easier to hold on to.
 
 ## Why this ADHD app for Android is different
 
@@ -54,7 +54,7 @@ Optional extras include syncing with your phone calendar or Google Calendar, and
 
 ### Is there a free ADHD app for Android?
 
-Yes. FlowDay is free to download and use on Android, with a small ad banner. Premium is optional: it removes the banner and unlocks the browser version, and costs 14,99 zł per month or 150 zł once. Google Play shows prices in your own currency.
+Yes. FlowDay is free to download and use on Android, with a small ad banner. Premium is optional: it removes the banner and unlocks the browser version, and costs PLN 14.99 per month or PLN 150 once. Google Play shows prices in your own currency.
 
 ### Which app reminds me of tasks if I have ADHD?
 

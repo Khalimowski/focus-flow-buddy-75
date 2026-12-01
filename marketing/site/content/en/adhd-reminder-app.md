@@ -68,7 +68,7 @@ No. On Android you can continue as a guest and your tasks and reminders stay on 
 
 ### Is there a free ADHD reminder app for Android?
 
-Yes. The Android app is free with a small ad banner. Optional Premium removes the banner and unlocks the browser version. It costs 14,99 zł per month or 150 zł once. Google Play shows prices in your own currency.
+Yes. The Android app is free with a small ad banner. Optional Premium removes the banner and unlocks the browser version. It costs PLN 14.99 per month or PLN 150 once. Google Play shows prices in your own currency.
 
 ### Does it replace professional support?
 

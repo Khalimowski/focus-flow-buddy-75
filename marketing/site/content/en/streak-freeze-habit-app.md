@@ -68,4 +68,4 @@ All three count. Finish any one task, to-do or habit to keep the day.
 
 ### Is there a free habit app with streak freezes?
 
-Yes. FlowDay is free on Android with a small ad banner. Optional Premium removes the banner and unlocks the browser version. It costs 14,99 zł per month or 150 zł once. Google Play shows prices in your own currency.
+Yes. FlowDay is free on Android with a small ad banner. Optional Premium removes the banner and unlocks the browser version. It costs PLN 14.99 per month or PLN 150 once. Google Play shows prices in your own currency.

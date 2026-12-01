@@ -72,4 +72,4 @@ Yes. You can change its name, next date, interval, reminder time and how it coun
 
 ### Is it free?
 
-Yes. The Android app is free with a small ad banner. Premium is optional and removes the banner. It costs 14,99 zł per month or 150 zł once. Google Play shows prices in your own currency.
+Yes. The Android app is free with a small ad banner. Premium is optional and removes the banner. It costs PLN 14.99 per month or PLN 150 once. Google Play shows prices in your own currency.

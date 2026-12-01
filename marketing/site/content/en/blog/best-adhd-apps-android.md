@@ -80,7 +80,7 @@ Don't install five apps at once. Each new system is another thing to remember.
 
 ### Is a free ADHD app enough?
 
-For many people, yes. FlowDay's Android app is free with a small ad banner. Premium removes the banner and unlocks the browser version. It costs 14,99 zł per month or 150 zł once, and Google Play shows prices in your own currency.
+For many people, yes. FlowDay's Android app is free with a small ad banner. Premium removes the banner and unlocks the browser version. It costs PLN 14.99 per month or PLN 150 once, and Google Play shows prices in your own currency.
 
 ### Can an app replace professional help?
 
