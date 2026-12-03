@@ -150,3 +150,11 @@ test("head preloads self-hosted fonts and asks for no external ones", () => {
     assert.ok(html.includes(`<link rel="preload" href="/site-assets/fonts/tinos-latin-${w}-normal.woff2" as="font" type="font/woff2" crossorigin>`));
   assert.ok(!html.includes("fonts.googleapis") && !html.includes("fonts.gstatic"));
 });
+
+test("only the landing gets the product layout", () => {
+  const land = renderPage(byId("landing-pl"), pages, SITE);
+  assert.ok(land.includes('<body class="page-landing">') && land.includes('class="hero"') && land.includes('class="cta-band"'));
+  assert.equal(land.split("<h1>").length - 1, 1);
+  const art = renderPage(byId("article-start-pl"), pages, SITE);
+  assert.ok(!art.includes('class="hero"') && !art.includes("page-landing"));
+});

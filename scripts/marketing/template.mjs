@@ -1,5 +1,6 @@
 // Renders a Page into a full static HTML document with SEO head and JSON-LD.
 import { escapeHtml, renderMarkdown } from "./markdown.mjs";
+import { layoutLanding } from "./landing.mjs";
 
 const OG_IMAGE = "https://flowday.day/og.png";
 const BEACON = "https://static.cloudflareinsights.com/beacon.min.js";
@@ -202,15 +203,16 @@ export function renderPage(page, pages, site) {
   const lang = page.lang;
   const heroCta = page.type === "index" ? "" : cta(page, site, "cta-hero");
   const disclaimer = page.type === "article" ? `<p class="disclaimer">${TEXT[lang].disclaimer}</p>` : "";
-  return `<!doctype html>
-<html lang="${lang}">
-<head>
-${head(page, pages, site)}
-</head>
-<body>
-${header(page, pages, site)}
-<main>
-${crumbsHtml(page, site)}
+  const landing = page.type === "landing";
+  const main = landing
+    ? `<article>
+${layoutLanding({ title: esc(page.title), html: page.html, ctaHtml: heroCta })}
+<div class="wrap">
+${faqHtml(page)}
+</div>
+</article>
+<div class="cta-band">${cta(page, site, "cta-end")}</div>`
+    : `${crumbsHtml(page, site)}
 <article>
 <h1>${esc(page.title)}</h1>
 ${heroCta}
@@ -218,7 +220,16 @@ ${page.html}
 ${faqHtml(page)}
 </article>
 ${cta(page, site, "cta-end")}
-${disclaimer}
+${disclaimer}`;
+  return `<!doctype html>
+<html lang="${lang}">
+<head>
+${head(page, pages, site)}
+</head>
+<body${landing ? ' class="page-landing"' : ""}>
+${header(page, pages, site)}
+<main>
+${main}
 </main>
 <footer class="site-footer"><a href="/privacy">${TEXT[lang].privacy}</a><span>&copy; FlowDay</span></footer>
 </body>

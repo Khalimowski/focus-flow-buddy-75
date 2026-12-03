@@ -66,3 +66,42 @@ pre,code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
 pre{overflow-x:auto}
 table{display:block;overflow-x:auto;max-width:100%}
 @media (min-width:700px){h1{font-size:2.75rem}h2{font-size:1.75rem}}
+
+/* Landing */
+.page-landing main{max-width:none;padding:0}
+.wrap{max-width:960px;margin:0 auto;padding-left:16px;padding-right:16px}
+.hero{padding:24px 0 48px}
+.block{padding:12px 0 36px}
+.band{background:var(--band);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.split{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 48px;align-items:center}
+.phone{justify-self:center;width:min(100%,280px)}
+.page-landing article .phone img{width:100%;margin:12px auto}
+.phones{display:flex;flex-wrap:wrap;justify-content:center;gap:0 32px}
+.phones .phone{flex:0 1 280px}
+.cards{list-style:none;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.cards li{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;box-shadow:var(--shadow);color:var(--soft)}
+.cards li strong{display:block;color:var(--ink);font-size:1.2rem;line-height:1.3;margin-bottom:4px}
+.steps{padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;counter-reset:step}
+.steps li{list-style:none;counter-increment:step;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;box-shadow:var(--shadow)}
+.steps li::before{content:counter(step);display:grid;place-items:center;width:40px;height:40px;margin-bottom:10px;border:1px solid var(--gold);border-radius:50%;color:var(--green);font-weight:700}
+.dots{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.dots i{width:24px;height:24px;border-radius:50%;background:var(--mint)}
+.dots .off{background:transparent;border:1px solid var(--soft)}
+.faq{padding:12px 0 36px}
+.cta-band{background:var(--green);padding:40px 16px;text-align:center}
+.cta-band .cta{margin:0}
+.cta-band .play-badge{background:var(--paper);color:var(--green)}
+.cta-band .play-badge:hover{filter:brightness(.94)}
+.cta-band a:focus-visible{outline-color:var(--paper)}
+.page-landing .site-footer{border-top:0}
+@media (min-width:700px){
+.hero{padding:48px 0 64px}
+.block{padding:24px 0 52px}
+.split{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:920px){
+.cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.steps{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
