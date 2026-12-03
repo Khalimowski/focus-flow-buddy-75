@@ -39,3 +39,9 @@ i `/en/`, zrzuty na szerokości 375 px i desktop. Bez bumpu wersji (nie kod apli
 
 ## Do decyzji buildera
 Sposób wydzielenia sekcji z Markdownu w szablonie, dokładne odstępy i cienie.
+
+## Uzupełnienie: oficjalna plakietka Google Play (zatwierdzone 2026-12-03)
+Czarny przycisk zastępuje oryginalna plakietka Google (PL/EN, bez przeróbek, hostowana
+u nas, 220 px), u góry i na dole każdej strony; w stopce wymagana nota o znaku towarowym.
+Podejścia: oficjalna grafika (wybrana, zgodna z zasadami marki) albo własna imitacja
+(odrzucona).

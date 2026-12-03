@@ -152,3 +152,17 @@ test("every font face has a well-formed unicode-range", () => {
     assert.match(range, /^U\+[0-9A-F]+(-[0-9A-F]+)?(,U\+[0-9A-F]+(-[0-9A-F]+)?)*$/, f.slice(0, 90));
   }
 });
+
+test("ships both Google Play badges", () => {
+  const out = tmp();
+  buildMarketing({ srcDir: makeSrc(), outDir: out, now: NOW });
+  for (const l of ["pl", "en"]) {
+    const png = fs.readFileSync(path.join(out, "site-assets", "badges", `google-play-${l}.png`));
+    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [646, 250], l);
+  }
+});
+
+test("badge image is not styled like an article screenshot", () => {
+  const css = read(ROOT, "marketing", "site", "assets", "site.css");
+  assert.match(css, /\.play-badge img\{[^}]*aspect-ratio:auto[^}]*\}/);
+});

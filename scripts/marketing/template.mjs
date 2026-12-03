@@ -8,6 +8,9 @@ const BEACON = "https://static.cloudflareinsights.com/beacon.min.js";
 const TEXT = {
   pl: {
     cta: "Pobierz z Google Play",
+    // The Polish PNG has no side padding and the English one does; these sizes draw equal artwork.
+    badge: { width: 192, height: 74 },
+    trademark: "Google Play i logo Google Play są znakami towarowymi firmy Google LLC.",
     disclaimer: "FlowDay to narzędzie organizacyjne, nie terapia ani porada medyczna.",
     other: "English",
     blog: "Blog",
@@ -17,6 +20,8 @@ const TEXT = {
   },
   en: {
     cta: "Get it on Google Play",
+    badge: { width: 220, height: 85 },
+    trademark: "Google Play and the Google Play logo are trademarks of Google LLC.",
     disclaimer: "FlowDay is an organizing tool, not therapy or medical advice.",
     other: "Polski",
     blog: "Blog",
@@ -160,7 +165,7 @@ function head(page, pages, site) {
 }
 
 function cta(page, site, cls) {
-  return `<p class="cta ${cls}"><a class="play-badge" href="${esc(playUrl(page.lang, page.id, site))}" rel="noopener">${TEXT[page.lang].cta}</a></p>`;
+  return `<p class="cta ${cls}"><a class="play-badge" href="${esc(playUrl(page.lang, page.id, site))}" rel="noopener"><img src="/site-assets/badges/google-play-${page.lang}.png" alt="${TEXT[page.lang].cta}" width="${TEXT[page.lang].badge.width}" height="${TEXT[page.lang].badge.height}"></a></p>`;
 }
 
 function header(page, pages, site) {
@@ -231,7 +236,7 @@ ${header(page, pages, site)}
 <main>
 ${main}
 </main>
-<footer class="site-footer"><a href="/privacy">${TEXT[lang].privacy}</a><span>&copy; FlowDay</span></footer>
+<footer class="site-footer"><a href="/privacy">${TEXT[lang].privacy}</a><span>&copy; FlowDay</span><p class="trademark">${TEXT[lang].trademark}</p></footer>
 </body>
 </html>
 `;

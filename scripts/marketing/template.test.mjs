@@ -158,3 +158,17 @@ test("only the landing gets the product layout", () => {
   const art = renderPage(byId("article-start-pl"), pages, SITE);
   assert.ok(!art.includes('class="hero"') && !art.includes("page-landing"));
 });
+
+test("CTA is the official Google Play badge in the page language, with attribution", () => {
+  for (const [id, lang, alt, note] of [
+    ["landing-pl", "pl", "Pobierz z Google Play", "Google Play i logo Google Play są znakami towarowymi firmy Google LLC."],
+    ["landing-en", "en", "Get it on Google Play", "Google Play and the Google Play logo are trademarks of Google LLC."],
+    ["article-start-pl", "pl", "Pobierz z Google Play", "Google Play i logo Google Play są znakami towarowymi firmy Google LLC."],
+  ]) {
+    const html = renderPage(byId(id), pages, SITE);
+    const badge = `<img src="/site-assets/badges/google-play-${lang}.png" alt="${alt}" width="${lang === "pl" ? 192 : 220}" height="${lang === "pl" ? 74 : 85}">`;
+    assert.equal(html.split(badge).length - 1, 2, id);
+    assert.ok(html.includes(note), id);
+    assert.ok(!html.includes("badges/static"), "badge is self-hosted");
+  }
+});

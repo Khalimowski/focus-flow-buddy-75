@@ -29,9 +29,11 @@ p,ul,ol{margin:0 0 1em}
 ul,ol{padding-left:1.4em}
 .crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:4px 8px;padding:0;margin:0;color:var(--soft);font-size:.875rem}
 .crumbs li+li::before{content:"/";margin-right:8px;color:var(--soft)}
-.cta{margin:1.25em 0}
-.play-badge{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 30px;background:var(--ink);color:var(--paper);font-weight:700;border-radius:16px;text-decoration:none;box-shadow:var(--shadow)}
-.play-badge:hover{filter:brightness(1.35)}
+.cta{margin:.5em 0}
+.play-badge{display:inline-block;border-radius:12px;line-height:0}
+.play-badge:lang(en){margin-left:-14px}
+.play-badge img{display:block;height:auto;aspect-ratio:auto;margin:0;border:0;border-radius:0;background:none;box-shadow:none}
+.play-badge:hover{filter:brightness(1.15)}
 .faq details{border:1px solid var(--line);border-radius:14px;background:var(--card);margin:0 0 8px;padding:0 18px;box-shadow:var(--shadow)}
 .faq summary{cursor:pointer;min-height:52px;padding:8px 0;display:flex;align-items:center;font-weight:700}
 .post-list{list-style:none;padding:0}
@@ -41,6 +43,7 @@ blockquote{margin:0 0 1em;padding-left:16px;border-left:2px solid var(--gold);co
 .disclaimer{margin-top:2em;padding-top:1em;border-top:1px solid var(--line);color:var(--soft);font-size:.9rem}
 .site-footer{max-width:960px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:12px;padding-bottom:28px;border-top:1px solid var(--line);color:var(--soft);font-size:.9rem}
 .site-footer a,.site-footer span{display:inline-flex;align-items:center;min-height:48px}
+.site-footer .trademark{flex-basis:100%;margin:0;font-size:.8rem}
 pre,code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
 pre{overflow-x:auto}
 table{display:block;overflow-x:auto;max-width:100%}
@@ -67,10 +70,9 @@ table{display:block;overflow-x:auto;max-width:100%}
 .dots i{width:24px;height:24px;border-radius:50%;background:var(--mint)}
 .dots .off{background:transparent;border:1px solid var(--soft)}
 .faq{padding:12px 0 36px}
-.cta-band{background:var(--green);padding:40px 16px;text-align:center}
+.cta-band{background:var(--green);padding:24px 16px;text-align:center}
 .cta-band .cta{margin:0}
-.cta-band .play-badge{background:var(--paper);color:var(--green)}
-.cta-band .play-badge:hover{filter:brightness(.94)}
+.cta-band .play-badge:lang(en){margin-left:0}
 .cta-band a:focus-visible{outline-color:var(--paper)}
 .page-landing .site-footer{border-top:0}
 @media (min-width:700px){
