@@ -142,3 +142,13 @@ test("missing font files are reported", () => {
   assert.equal(res.pages, 0);
   assert.match(res.errors.join(" "), /tinos/);
 });
+
+test("every font face has a well-formed unicode-range", () => {
+  const css = read(ROOT, "marketing", "site", "assets", "site.css");
+  const faces = [...css.matchAll(/@font-face\{[^}]*\}/g)].map((m) => m[0]);
+  assert.equal(faces.length, 6);
+  for (const f of faces) {
+    const range = /unicode-range:([^;}]*)/.exec(f)[1];
+    assert.match(range, /^U\+[0-9A-F]+(-[0-9A-F]+)?(,U\+[0-9A-F]+(-[0-9A-F]+)?)*$/, f.slice(0, 90));
+  }
+});
