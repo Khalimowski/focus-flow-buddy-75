@@ -18,6 +18,8 @@ Most habit apps are built for "every day". Real routines aren't. Gym is on Monda
 
 When you add a habit, choose the days it should run. Pick nothing and it repeats every day. Pick Mon at 18:00 for "Gym", and it only shows up on Mondays, in the habit list and in your Tasks for that day.
 
+![FlowDay Habits tab: the custom habit form with a weekday picker, above a list of daily habits with reminder times](/site-assets/screens/en-habits.webp)
+
 ## Set the times that suit you
 
 Each habit has its own reminder times, and the list shows the days next to them so you can see the whole routine at a glance.

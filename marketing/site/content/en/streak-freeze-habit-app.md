@@ -24,6 +24,8 @@ You don't have to finish everything. One small win is enough to keep the day. Th
 
 Tasks ticked off from the home screen widget and habits ticked off from their notification count too.
 
+![FlowDay Tasks screen with the streak card, the freeze counter and the field for adding a task](/site-assets/screens/en-streak.webp)
+
 ## How a habit streak freeze app works
 
 Every 7 days in a row earns you a freeze. You can hold up to 2 at a time.

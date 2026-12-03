@@ -37,6 +37,8 @@ When you tick an event off, FlowDay works out the next one. You choose, per even
 
 Pick the first for care routines, and the second for dates fixed by the calendar.
 
+![FlowDay Cycles tab: a new recurring event form with the next date, reminder time, repeat interval and how to count the following date](/site-assets/screens/en-cycles.webp)
+
 ## Cycles show up where you already look
 
 On the day something is due, it appears in your Tasks, alongside everything else you planned. An overdue one follows you to today instead of getting lost. Tick it there and the next date is set. Tapped by mistake? Tap it again to undo.

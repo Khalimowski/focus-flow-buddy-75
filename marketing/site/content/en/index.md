@@ -33,6 +33,10 @@ Most planners assume you will check them often and never fall behind. FlowDay as
 - **Voice input.** Tap the mic and say "dentist tomorrow at half past four". The dictation runs on your phone and is free.
 - **An evening check-in.** At a time you pick, FlowDay asks what to do with anything still open: move it to tomorrow, to another day, or to your To-Do list.
 
+![FlowDay Habits tab: the custom habit form with a weekday picker, above a list of daily habits with reminder times](/site-assets/screens/en-habits.webp)
+
+![FlowDay Cycles tab: a new recurring event form with the next date, reminder time, repeat interval and how to count the following date](/site-assets/screens/en-cycles.webp)
+
 ## Free, with a small ad banner
 
 The Android app is free. It shows a small ad banner at the bottom of the screen. If you would rather not see it, Premium removes the banner and also unlocks the browser version. Everything else stays free.
@@ -42,6 +46,8 @@ The Android app is free. It shows a small ad banner at the bottom of the screen.
 Everything works on your phone first. If you create an account, your tasks and habits sync between your devices, and changes you make offline are uploaded when you are back online. Prefer not to sign up? On Android you can continue as a guest, and your data stays on that device.
 
 Optional extras include syncing with your phone calendar or Google Calendar, and turning emails from Gmail into tasks. They are off until you switch them on.
+
+![FlowDay Tasks screen with the streak card, the freeze counter and the field for adding a task](/site-assets/screens/en-streak.webp)
 
 ## How to start in two minutes
 
