@@ -40,7 +40,7 @@ test("head: canonical, hreflang pair and x-default", () => {
   assert.ok(html.includes(`hreflang="x-default" href="${byId("landing-en").url}"`));
   assert.ok(html.includes('href="/site-assets/site.css"'));
   assert.ok(html.includes("https://flowday.day/og.png"));
-  assert.ok(html.includes('name="theme-color" content="#100E0C"'));
+  assert.ok(html.includes('name="theme-color" content="#F8F7F3"'));
 });
 
 test("page without twin has no hreflang pointing elsewhere", () => {
@@ -115,7 +115,8 @@ test("index page: breadcrumb only, no disclaimer", () => {
 test("nav, language switch, logo, footer", () => {
   const html = renderPage(byId("landing-en"), pages, SITE);
   assert.ok(html.includes('href="https://flowday.day/pl/"'));
-  assert.ok(html.includes('src="/logo-mark.png"') && html.includes('alt="FlowDay"'));
+  assert.ok(html.includes('src="/logo-lockup.png"') && html.includes('alt="FlowDay"'));
+  assert.ok(html.includes('width="138"') && html.includes('height="44"'));
   assert.ok(html.includes('href="/privacy"'));
   const art = renderPage(byId("article-start-en"), pages, SITE);
   assert.ok(art.includes(`href="${byId("article-start-pl").url}"`));
@@ -141,4 +142,11 @@ test("every < is escaped inside JSON-LD and round-trips", () => {
   assert.ok(inner.every((s) => !s.includes("<")));
   assert.ok(ldBlocks(html).some((o) => JSON.stringify(o).includes("x </script><b>")));
   assert.ok(ldBlocks(html).length >= 1);
+});
+
+test("head preloads self-hosted fonts and asks for no external ones", () => {
+  const html = renderPage(byId("landing-pl"), pages, SITE);
+  for (const w of ["400", "700"])
+    assert.ok(html.includes(`<link rel="preload" href="/site-assets/fonts/tinos-latin-${w}-normal.woff2" as="font" type="font/woff2" crossorigin>`));
+  assert.ok(!html.includes("fonts.googleapis") && !html.includes("fonts.gstatic"));
 });

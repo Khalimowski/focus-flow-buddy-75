@@ -6,6 +6,9 @@ import { renderPage } from "./template.mjs";
 import { escapeHtml } from "./markdown.mjs";
 
 const LANGS = ["pl", "en"];
+const FONTS = ["latin", "latin-ext"].flatMap((sub) =>
+  ["400-normal", "400-italic", "700-normal"].map((face) => `tinos-${sub}-${face}.woff2`),
+);
 const BLOG = {
   pl: {
     title: "Blog FlowDay — ADHD, skupienie i nawyki",
@@ -70,7 +73,12 @@ function llms(pages, site) {
   return parts.join("\n");
 }
 
-export function buildMarketing({ srcDir = "marketing/site", outDir = "dist/client", now = new Date() } = {}) {
+export function buildMarketing({
+  srcDir = "marketing/site",
+  outDir = "dist/client",
+  now = new Date(),
+  fontDir = "node_modules/@fontsource/tinos/files",
+} = {}) {
   const contentDir = path.join(srcDir, "content");
   if (!fs.existsSync(contentDir)) {
     return { pages: 0, errors: [`${contentDir}: content directory not found, nothing to build`] };
@@ -84,6 +92,8 @@ export function buildMarketing({ srcDir = "marketing/site", outDir = "dist/clien
   }
   const errors = validatePages(pages);
   if (errors.length) return { pages: 0, errors };
+  const missing = FONTS.filter((f) => !fs.existsSync(path.join(fontDir, f)));
+  if (missing.length) return { pages: 0, errors: missing.map((f) => `${path.join(fontDir, f)}: font file not found`) };
 
   const all = [...pages, ...blogIndexes(pages, site)];
   for (const p of all) {
@@ -93,6 +103,9 @@ export function buildMarketing({ srcDir = "marketing/site", outDir = "dist/clien
   }
   const assets = path.join(srcDir, "assets");
   if (fs.existsSync(assets)) fs.cpSync(assets, path.join(outDir, "site-assets"), { recursive: true });
+  const fonts = path.join(outDir, "site-assets", "fonts");
+  fs.mkdirSync(fonts, { recursive: true });
+  for (const f of FONTS) fs.copyFileSync(path.join(fontDir, f), path.join(fonts, f));
   fs.writeFileSync(path.join(outDir, "sitemap.xml"), sitemap(all, site, now));
   fs.writeFileSync(path.join(outDir, "llms.txt"), llms(all, site));
   return { pages: all.length, errors: [] };

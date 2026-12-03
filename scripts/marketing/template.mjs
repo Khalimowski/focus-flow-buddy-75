@@ -128,7 +128,8 @@ function head(page, pages, site) {
     `<meta name="description" content="${d}">`,
     `<link rel="canonical" href="${esc(page.url)}">`,
     ...links,
-    `<meta name="theme-color" content="#100E0C">`,
+    `<meta name="theme-color" content="#F8F7F3">`,
+    `<meta name="color-scheme" content="light">`,
     `<meta property="og:type" content="${page.type === "article" ? "article" : "website"}">`,
     `<meta property="og:site_name" content="FlowDay">`,
     `<meta property="og:title" content="${t}">`,
@@ -141,6 +142,9 @@ function head(page, pages, site) {
     `<meta name="twitter:description" content="${d}">`,
     `<meta name="twitter:image" content="${OG_IMAGE}">`,
     `<link rel="icon" href="/favicon.png">`,
+    ...["400", "700"].map(
+      (w) => `<link rel="preload" href="/site-assets/fonts/tinos-latin-${w}-normal.woff2" as="font" type="font/woff2" crossorigin>`,
+    ),
     `<link rel="stylesheet" href="/site-assets/site.css">`,
     ...jsonLd(page, site).map(ldScript),
   ];
@@ -169,7 +173,7 @@ function header(page, pages, site) {
   const other = otherLang(lang);
   const switchUrl = twin ? twin.url : `${site.origin}/${other}/`;
   return `<header class="site-header">
-<a class="brand" href="${esc(home(page, site))}"><img src="/logo-mark.png" alt="FlowDay" width="32" height="32"><span>FlowDay</span></a>
+<a class="brand" href="${esc(home(page, site))}"><img src="/logo-lockup.png" alt="FlowDay" width="138" height="44"></a>
 <nav aria-label="${TEXT[lang].navLabel}">${nav}<a class="lang-switch" href="${esc(switchUrl)}" hreflang="${other}" lang="${other}">${TEXT[lang].other}</a></nav>
 </header>`;
 }

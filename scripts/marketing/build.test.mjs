@@ -124,3 +124,21 @@ test("brackets in titles are escaped in llms.txt links", () => {
   assert.deepEqual(res.errors, []);
   assert.ok(read(out, "llms.txt").includes("- [ADHD app \\[beta\\] tasks and reminders](https://flowday.day/en/adhd-app/)"));
 });
+
+test("copies the six Tinos faces and css points at them", () => {
+  const out = tmp();
+  buildMarketing({ srcDir: makeSrc(), outDir: out, now: NOW });
+  const css = read(out, "site-assets/site.css");
+  for (const sub of ["latin", "latin-ext"])
+    for (const face of ["400-normal", "400-italic", "700-normal"]) {
+      const f = `tinos-${sub}-${face}.woff2`;
+      assert.ok(fs.existsSync(path.join(out, "site-assets/fonts", f)), f);
+      assert.ok(css.includes(`/site-assets/fonts/${f}`), f);
+    }
+});
+
+test("missing font files are reported", () => {
+  const res = buildMarketing({ srcDir: makeSrc(), outDir: tmp(), now: NOW, fontDir: tmp() });
+  assert.equal(res.pages, 0);
+  assert.match(res.errors.join(" "), /tinos/);
+});

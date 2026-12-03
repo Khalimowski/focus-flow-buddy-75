@@ -89,6 +89,7 @@ try {
   const res = buildMarketing({
     srcDir: resolve(root, 'marketing/site'),
     outDir: resolve(root, 'dist/client'),
+    fontDir: resolve(root, 'node_modules/@fontsource/tinos/files'),
   });
   if (res.errors.length) {
     console.warn(`⚠️ Marketing: skipped, ${res.errors.length} problem(s):\n  ${res.errors.join('\n  ')}`);
