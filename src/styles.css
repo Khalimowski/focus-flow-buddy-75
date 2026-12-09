@@ -130,6 +130,12 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-mint: var(--mint);
   --color-mint-foreground: var(--mint-foreground);
+  --color-habit: var(--habit);
+  --color-habit-text: var(--habit-text);
+  --color-habit-foreground: var(--habit-foreground);
+  --color-cycle: var(--cycle);
+  --color-cycle-text: var(--cycle-text);
+  --color-cycle-foreground: var(--cycle-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
@@ -179,6 +185,18 @@
   /* Sage lifts slightly off a dark ground to keep the streak dots legible. */
   --mint: oklch(0.8 0.095 160);
   --mint-foreground: oklch(0.2 0.02 160);
+  /* Readable-as-text variants. --mint is a fill colour; as text it only has to
+     clear 4.5:1 on --card, which on the dark ground it does as it is. Habits and
+     cycles used raw Tailwind amber/sky, whose white-on-fill labels fell below
+     that; each now has a fill, a text colour and a foreground chosen as a set
+     (scripts/a11y/a11y.test.mjs checks the ratios). */
+  --mint-text: oklch(0.8 0.095 160); /* same value as --mint */
+  --habit: oklch(0.78 0.14 75);
+  --habit-text: oklch(0.8 0.13 75);
+  --habit-foreground: oklch(0.2 0.03 75);
+  --cycle: oklch(0.74 0.11 235);
+  --cycle-text: oklch(0.8 0.1 235);
+  --cycle-foreground: oklch(0.2 0.03 235);
 
   --destructive: oklch(0.62 0.18 25);
   --destructive-foreground: oklch(0.98 0 0);
@@ -246,6 +264,15 @@
   /* The streak dots — a soft sage green on paper. */
   --mint: oklch(0.82 0.088 160);
   --mint-foreground: oklch(0.24 0.02 160);
+  /* On white, the pale --mint fill is nearly invisible as text, so text uses a
+     deeper step of the same hue. Habit and cycle follow the same rule. */
+  --mint-text: oklch(0.48 0.1 160);
+  --habit: oklch(0.72 0.15 75);
+  --habit-text: oklch(0.5 0.12 65);
+  --habit-foreground: oklch(0.2 0.04 70);
+  --cycle: oklch(0.68 0.12 235);
+  --cycle-text: oklch(0.48 0.11 240);
+  --cycle-foreground: oklch(0.18 0.03 240);
 
   --destructive: oklch(0.58 0.19 25);
   --destructive-foreground: oklch(0.99 0 0);
@@ -334,6 +361,19 @@
     ::-webkit-scrollbar-thumb:hover { background-color: var(--color-muted-foreground); }
   }
 
+  /* Honour the OS "remove animations" setting for everything that is plain CSS
+     (Tailwind transitions, the settings sheet's 500ms slide, pulses). Durations
+     are shortened rather than set to 0 so transitionend/animationend still fire
+     and nothing that waits on them hangs. */
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
   body {
     background-image: var(--gradient-focus);
     background-attachment: fixed;
@@ -376,7 +416,7 @@
     font-feature-settings: "tnum", "zero";
   }
   .text-mint {
-    color: var(--color-mint);
+    color: var(--mint-text);
   }
   .bg-mint {
     background-color: var(--color-mint);

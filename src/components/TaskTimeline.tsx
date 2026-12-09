@@ -390,14 +390,14 @@ export function TaskTimeline({
       className={`grid size-5 shrink-0 place-items-center rounded-full border transition ${
         item.done
           ? item.kind === "habit"
-            ? "border-amber-500 bg-amber-500 text-white"
+            ? "border-habit bg-habit text-habit-foreground"
             : item.kind === "cycle"
-              ? "border-sky-500 bg-sky-500 text-white"
+              ? "border-cycle bg-cycle text-cycle-foreground"
               : "border-mint bg-mint text-mint-foreground"
           : item.kind === "habit"
-            ? "border-border hover:border-amber-500"
+            ? "border-border hover:border-habit"
             : item.kind === "cycle"
-              ? "border-border hover:border-sky-500"
+              ? "border-border hover:border-cycle"
               : "border-border hover:border-primary"
       }`}
     >
@@ -416,7 +416,7 @@ export function TaskTimeline({
             shelfHighlight ? "border-primary bg-primary/10" : "border-border bg-card/50"
           }`}
         >
-          <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground px-1">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground px-1">
             {t("timeline_no_time")}
           </span>
           {untimed.map((task) => (
@@ -467,7 +467,7 @@ export function TaskTimeline({
                 className="absolute left-0 right-0 border-t border-border/40"
                 style={{ top: m - startMin }}
               >
-                <span className="absolute -left-11 -top-2 w-10 text-right text-[10px] font-mono text-muted-foreground">
+                <span className="absolute -left-11 -top-2 w-10 text-right text-[11px] font-mono text-muted-foreground">
                   {fmtMinutes(m)}
                 </span>
               </div>
@@ -508,9 +508,9 @@ export function TaskTimeline({
                     tight ? "gap-1 px-1.5" : "gap-2 px-2"
                   } ${
                     item.kind === "habit"
-                      ? "bg-amber-500/10 border-amber-500/20"
+                      ? "bg-habit/10 border-habit/20"
                       : item.kind === "cycle"
-                        ? "bg-sky-500/10 border-sky-500/20"
+                        ? "bg-cycle/10 border-cycle/20"
                         : "bg-card border-border"
                   } ${draggable ? "cursor-grab active:cursor-grabbing touch-pan-y" : ""} ${
                     isDragged
@@ -540,7 +540,7 @@ export function TaskTimeline({
                       {item.title}
                     </div>
                     {height >= TIME_ROW_MIN_PX && (
-                      <div className="flex items-center gap-1 text-[10px] font-mono text-muted-foreground">
+                      <div className="flex items-center gap-1 text-[11px] font-mono text-muted-foreground">
                         <Clock className="size-2.5" />
                         {isDragged && dragging.minutes !== null
                           ? fmtMinutes(dragging.minutes)
@@ -551,9 +551,9 @@ export function TaskTimeline({
                   {item.kind !== "task"
                     ? !compact &&
                       (item.kind === "habit" ? (
-                        <Sparkles className="size-3.5 shrink-0 text-amber-500/50" />
+                        <Sparkles className="size-3.5 shrink-0 text-habit-text/60" />
                       ) : (
-                        <CalendarSync className="size-3.5 shrink-0 text-sky-500/50" />
+                        <CalendarSync className="size-3.5 shrink-0 text-cycle-text/60" />
                       ))
                     : (!compact || expanded) && (
                         <div className="flex shrink-0 items-center">
@@ -586,7 +586,7 @@ export function TaskTimeline({
             {/* Time bubble while dragging */}
             {dragging && dragging.minutes !== null && (
               <div
-                className="absolute -left-12 z-30 pointer-events-none rounded-md bg-primary px-1.5 py-0.5 text-[10px] font-mono font-bold text-primary-foreground"
+                className="absolute -left-12 z-30 pointer-events-none rounded-md bg-primary px-1.5 py-0.5 text-[11px] font-mono font-bold text-primary-foreground"
                 style={{ top: dragging.minutes - startMin - 8 }}
               >
                 {fmtMinutes(dragging.minutes)}

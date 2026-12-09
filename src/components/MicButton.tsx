@@ -147,7 +147,7 @@ export function MicButton({
         <div
           role="status"
           className={cn(
-            "pointer-events-none absolute bottom-full right-0 mb-2 whitespace-nowrap rounded-full border px-3 py-1 text-[10px] font-bold shadow-soft",
+            "pointer-events-none absolute bottom-full right-0 mb-2 whitespace-nowrap rounded-full border px-3 py-1 text-[11px] font-bold shadow-soft",
             error ? "bg-destructive text-destructive-foreground border-destructive" : "bg-card",
           )}
         >
@@ -165,7 +165,7 @@ export function MicButton({
         className={cn(
           "relative size-8 rounded-full p-0 shadow-soft",
           status === "listening" &&
-            "animate-pulse bg-destructive text-destructive-foreground hover:bg-destructive/90",
+            "motion-safe:animate-pulse bg-destructive text-destructive-foreground hover:bg-destructive/90",
           className,
         )}
       >
