@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "@tanstack/react-router";
-import { Settings as SettingsIcon, Moon, Sun, Calendar, Sparkles, GraduationCap, Vibrate, Mail, CalendarCheck, Unlink, Languages, LayoutGrid, MoonStar } from "lucide-react";
+import { Settings as SettingsIcon, Moon, Sun, Calendar, Sparkles, GraduationCap, Vibrate, Mail, CalendarCheck, Unlink, Languages, LayoutGrid, MoonStar, ListTodo } from "lucide-react";
 import {
   Select,
   SelectContent,
@@ -31,6 +31,7 @@ import {
   syncAllToCalendar,
   applyVibrationSetting,
   refreshEndOfDayPrompt,
+  refreshWeeklyTodoPrompt,
   getWidgetPinState,
   requestWidgetPin,
   type WidgetPinState,
@@ -60,6 +61,9 @@ export function Settings() {
     vibrationType, setVibrationType,
     eodReview, setEodReview,
     eodTime, setEodTime,
+    todoWeekly, setTodoWeekly,
+    todoWeeklyDay, setTodoWeeklyDay,
+    todoWeeklyTime, setTodoWeeklyTime,
     googleGmail, setGoogleGmail,
     googleCalendarSync, setGoogleCalendarSync,
     googleHabitSync, setGoogleHabitSync,
@@ -159,6 +163,32 @@ export function Settings() {
     setEodTime(value);
     void refreshEndOfDayPrompt();
   };
+
+  // Weekly to-do reminder: every change re-arms the notification (no-op on web).
+  const handleTodoWeeklyChange = (enabled: boolean) => {
+    setTodoWeekly(enabled);
+    void refreshWeeklyTodoPrompt();
+  };
+
+  const handleTodoWeeklyDayChange = (value: string) => {
+    setTodoWeeklyDay(Number(value));
+    void refreshWeeklyTodoPrompt();
+  };
+
+  const handleTodoWeeklyTimeChange = (value: string) => {
+    // An empty time field would leave the reminder with no hour
+    if (!value) return;
+    setTodoWeeklyTime(value);
+    void refreshWeeklyTodoPrompt();
+  };
+
+  // Monday first; values use JS numbering (0 = Sunday). 2024-01-07 was a Sunday.
+  const weekdayOptions = [1, 2, 3, 4, 5, 6, 0].map((day) => {
+    const name = new Intl.DateTimeFormat(language, { weekday: "long" }).format(
+      new Date(2024, 0, 7 + day),
+    );
+    return { day, name: name.charAt(0).toUpperCase() + name.slice(1) };
+  });
 
   const handleCalendarSyncChange = async (enabled: boolean) => {
     // Optimistically update so the toggle moves immediately
@@ -422,6 +452,61 @@ export function Settings() {
               </div>
             )}
           </div>
+
+          {/* Android only: the reminder is a native notification, so on the web
+              the switch would do nothing. */}
+          {isNative() && (
+            <div className="space-y-3">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <ListTodo className="size-4" />
+                  <div className="flex flex-col">
+                    <Label htmlFor="todo-weekly" className="text-sm font-medium">
+                      {t('todo_weekly_setting')}
+                    </Label>
+                    <span className="text-xs text-muted-foreground">{t('todo_weekly_setting_desc')}</span>
+                  </div>
+                </div>
+                <Switch
+                  id="todo-weekly"
+                  checked={todoWeekly}
+                  onCheckedChange={handleTodoWeeklyChange}
+                />
+              </div>
+              {todoWeekly && (
+                <>
+                  <div className="flex items-center justify-between pl-7">
+                    <Label htmlFor="todo-weekly-day" className="text-xs text-muted-foreground">
+                      {t('todo_weekly_day_label')}
+                    </Label>
+                    <Select value={String(todoWeeklyDay)} onValueChange={handleTodoWeeklyDayChange}>
+                      <SelectTrigger id="todo-weekly-day" className="w-36">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {weekdayOptions.map(({ day, name }) => (
+                          <SelectItem key={day} value={String(day)}>
+                            {name}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div className="flex items-center justify-between pl-7">
+                    <Label htmlFor="todo-weekly-time" className="text-xs text-muted-foreground">
+                      {t('todo_weekly_time_label')}
+                    </Label>
+                    <TimePicker
+                      id="todo-weekly-time"
+                      value={todoWeeklyTime}
+                      onChange={handleTodoWeeklyTimeChange}
+                      className="w-28 justify-center"
+                    />
+                  </div>
+                </>
+              )}
+            </div>
+          )}
 
           <div className="space-y-2">
             <div className="flex items-center gap-3">
