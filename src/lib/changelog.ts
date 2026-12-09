@@ -12,7 +12,7 @@
 import type { Language } from "./i18n";
 import { STORAGE_KEYS, loadJSON, saveJSON } from "./storage";
 
-export const APP_VERSION = "1.14.11";
+export const APP_VERSION = "1.14.13";
 
 export type ChangelogEntry = {
   version: string;
@@ -22,6 +22,17 @@ export type ChangelogEntry = {
 
 /** Newest first. */
 export const CHANGELOG: ChangelogEntry[] = [
+  {
+    version: "1.14.13",
+    items: {
+      en: [
+        "New in Settings: a weekly reminder about your to-do list. Pick the day and time, and once a week your phone tells you how many things are waiting there. If the list is empty, it stays quiet.",
+      ],
+      pl: [
+        "Nowość w Ustawieniach: cotygodniowe przypomnienie o liście to-do. Wybierz dzień i godzinę, a raz w tygodniu telefon powie Ci, ile rzeczy na niej czeka. Gdy lista jest pusta, przypomnienie nie przyjdzie.",
+      ],
+    },
+  },
   {
     version: "1.14.10",
     items: {
