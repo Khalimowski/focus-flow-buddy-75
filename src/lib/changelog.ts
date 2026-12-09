@@ -34,6 +34,21 @@ export const CHANGELOG: ChangelogEntry[] = [
     },
   },
   {
+    version: "1.14.12",
+    items: {
+      en: [
+        "Easier to read: small labels are a little larger, and the colours of habits, cycles and green text have more contrast, especially in the light theme.",
+        "If your phone is set to remove animations, FlowDay now follows it: no more pulsing dot or sliding panels.",
+        "Better with screen readers: messages are read aloud, form errors are announced, and each day of your streak says whether it was kept.",
+      ],
+      pl: [
+        "Łatwiej się czyta: małe napisy są trochę większe, a kolory nawyków, cykli i zielonego tekstu mają lepszy kontrast, zwłaszcza w jasnym motywie.",
+        "Jeśli w telefonie wyłączysz animacje, FlowDay się do tego stosuje: koniec z pulsującą kropką i wysuwanymi panelami.",
+        "Lepsza obsługa czytników ekranu: komunikaty są czytane na głos, błędy formularzy są zapowiadane, a każdy dzień serii mówi, czy został zaliczony.",
+      ],
+    },
+  },
+  {
     version: "1.14.10",
     items: {
       en: [

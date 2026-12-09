@@ -217,7 +217,7 @@ export function SimpleToDo() {
               />
               <Popover>
                 <PopoverTrigger asChild>
-                  <Button variant="secondary" size="sm" className="h-7 rounded-full px-2 text-[9px] font-bold gap-1">
+                  <Button variant="secondary" size="sm" className="h-7 rounded-full px-2 text-[11px] font-bold gap-1">
                     <CalendarIcon className="size-2.5" />
                     {isSameDay(schedDate, new Date()) ? t('today') : format(schedDate, shortDateFormat, { locale: dateLocale })}
                   </Button>
@@ -235,10 +235,10 @@ export function SimpleToDo() {
               </Popover>
             </div>
             <div className="flex gap-1 ml-auto shrink-0">
-              <Button size="sm" variant="ghost" onClick={() => setSchedulingId(null)} className="h-7 px-1.5 text-[10px]">
+              <Button size="sm" variant="ghost" onClick={() => setSchedulingId(null)} className="h-7 px-1.5 text-[11px]">
                 <X className="size-3 mr-1" /> {t('cancel')}
               </Button>
-              <Button size="sm" onClick={() => moveToTasks(item)} className="h-7 px-2.5 text-[10px] shadow-sm">
+              <Button size="sm" onClick={() => moveToTasks(item)} className="h-7 px-2.5 text-[11px] shadow-sm">
                 <ListTodo className="size-3 mr-1" /> {t('move_to_tasks')}
               </Button>
             </div>
@@ -365,7 +365,7 @@ export function SimpleToDo() {
               <ChevronDown className={`size-5 transition-transform ${showDone ? "" : "-rotate-90"}`} />
             </span>
             <span className="flex-1 text-left">{t('todo_done_group')}</span>
-            <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-bold">{doneItems.length}</span>
+            <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-bold">{doneItems.length}</span>
           </button>
 
           <AnimatePresence initial={false}>

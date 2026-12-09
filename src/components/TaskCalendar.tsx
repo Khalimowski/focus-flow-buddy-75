@@ -160,7 +160,7 @@ export function TaskCalendar({
           {task.title}
         </div>
         {task.remindAt && (
-          <div className="flex items-center gap-1 font-mono text-[10px] text-muted-foreground">
+          <div className="flex items-center gap-1 font-mono text-[11px] text-muted-foreground">
             <Clock className="size-2.5" />
             {timeLabel(task)}
           </div>
@@ -193,7 +193,7 @@ export function TaskCalendar({
               key={option}
               onClick={() => switchScale(option)}
               aria-pressed={scale === option}
-              className={`rounded-full px-3 py-1.5 text-[10px] font-bold transition-all ${
+              className={`rounded-full px-3 py-1.5 text-[11px] font-bold transition-all ${
                 scale === option
                   ? "bg-primary text-primary-foreground shadow-sm"
                   : "text-muted-foreground hover:text-foreground"
@@ -217,7 +217,7 @@ export function TaskCalendar({
             variant="ghost"
             size="sm"
             onClick={() => onSelectDate(startOfDay(new Date()))}
-            className="h-8 rounded-full bg-secondary px-3 text-[10px] font-bold hover:bg-accent"
+            className="h-8 rounded-full bg-secondary px-3 text-[11px] font-bold hover:bg-accent"
           >
             {t("calendar_today")}
           </Button>
@@ -241,7 +241,7 @@ export function TaskCalendar({
             {weekdayLabels.map((label, i) => (
               <div
                 key={i}
-                className="text-center text-[9px] font-bold uppercase tracking-wider text-muted-foreground"
+                className="text-center text-[11px] font-bold uppercase tracking-wider text-muted-foreground"
               >
                 {label}
               </div>
@@ -263,7 +263,7 @@ export function TaskCalendar({
                   } ${inMonth ? "" : "opacity-40"}`}
                 >
                   <span
-                    className={`text-[10px] font-bold ${
+                    className={`text-[11px] font-bold ${
                       isSameDay(date, new Date()) ? "text-primary" : "text-muted-foreground"
                     }`}
                   >
@@ -284,7 +284,7 @@ export function TaskCalendar({
                         {dayTasks.slice(0, MAX_CHIPS).map((task) => (
                           <span
                             key={task.id}
-                            className={`truncate rounded px-1 text-[9px] leading-tight ${
+                            className={`truncate rounded px-1 text-[11px] leading-tight ${
                               task.done
                                 ? "bg-mint/10 text-muted-foreground line-through"
                                 : "bg-primary/15 text-foreground"
@@ -294,7 +294,7 @@ export function TaskCalendar({
                           </span>
                         ))}
                         {dayTasks.length > MAX_CHIPS && (
-                          <span className="px-1 text-[9px] text-muted-foreground">
+                          <span className="px-1 text-[11px] text-muted-foreground">
                             {t("calendar_more").replace("{n}", String(dayTasks.length - MAX_CHIPS))}
                           </span>
                         )}
@@ -329,13 +329,13 @@ export function TaskCalendar({
                     <span className="text-xs font-bold capitalize">
                       {format(date, "EEEE d MMM", { locale: dateLocale })}
                       {isSameDay(date, new Date()) && (
-                        <span className="ml-2 rounded-full bg-primary/15 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-primary">
+                        <span className="ml-2 rounded-full bg-primary/15 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-primary">
                           {t("calendar_today")}
                         </span>
                       )}
                     </span>
                     {dayTasks.length > 0 && (
-                      <span className="shrink-0 rounded-full bg-secondary px-2 py-0.5 font-mono text-[10px] text-muted-foreground">
+                      <span className="shrink-0 rounded-full bg-secondary px-2 py-0.5 font-mono text-[11px] text-muted-foreground">
                         {dayTasks.length}
                       </span>
                     )}

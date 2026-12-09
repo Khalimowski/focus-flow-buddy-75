@@ -354,7 +354,7 @@ export function EndOfDayReview() {
                           </span>
                         )}
                         {overdue && (
-                          <span className="rounded-full bg-amber-500/10 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-amber-600">
+                          <span className="rounded-full bg-habit/10 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-habit-text">
                             {t("eod_overdue")} ·{" "}
                             {format(parseISO(task.dueDate), longDateFormat, { locale: dateLocale })}
                           </span>
