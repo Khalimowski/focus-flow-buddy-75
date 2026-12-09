@@ -35,6 +35,12 @@ interface I18nState {
   // reminder is scheduled per device.
   eodReview: boolean;
   eodTime: string;
+  // Weekly to-do reminder: once a week, on todoWeeklyDay (JS numbering,
+  // 0 = Sunday) at todoWeeklyTime ("HH:mm"), say how much waits on the to-do
+  // list. Device-local, like the end-of-day reminder.
+  todoWeekly: boolean;
+  todoWeeklyDay: number;
+  todoWeeklyTime: string;
   // Google integrations (need a connected Google account, see lib/google.ts).
   // Unlike everything above, these three sync across devices — see
   // publishGooglePrefs below.
@@ -52,6 +58,9 @@ interface I18nState {
   setVibrationType: (type: VibrationType) => void;
   setEodReview: (enabled: boolean) => void;
   setEodTime: (time: string) => void;
+  setTodoWeekly: (enabled: boolean) => void;
+  setTodoWeeklyDay: (day: number) => void;
+  setTodoWeeklyTime: (time: string) => void;
   setGoogleGmail: (enabled: boolean) => void;
   setGoogleCalendarSync: (enabled: boolean) => void;
   setGoogleHabitSync: (enabled: boolean) => void;
@@ -70,6 +79,9 @@ export const useI18nStore = create<I18nState>()(
       vibrationType: 'long',
       eodReview: true,
       eodTime: '23:30',
+      todoWeekly: true,
+      todoWeeklyDay: 0,
+      todoWeeklyTime: '18:00',
       googleGmail: false,
       googleCalendarSync: false,
       googleHabitSync: false,
@@ -85,6 +97,9 @@ export const useI18nStore = create<I18nState>()(
       setVibrationType: (vibrationType) => set({ vibrationType }),
       setEodReview: (eodReview) => set({ eodReview }),
       setEodTime: (eodTime) => set({ eodTime }),
+      setTodoWeekly: (todoWeekly) => set({ todoWeekly }),
+      setTodoWeeklyDay: (todoWeeklyDay) => set({ todoWeeklyDay }),
+      setTodoWeeklyTime: (todoWeeklyTime) => set({ todoWeeklyTime }),
       setGoogleGmail: (googleGmail) => set({ googleGmail }),
       setGoogleCalendarSync: (googleCalendarSync) => set({ googleCalendarSync }),
       setGoogleHabitSync: (googleHabitSync) => set({ googleHabitSync }),

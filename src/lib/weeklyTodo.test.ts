@@ -4,15 +4,24 @@ import { nextWeeklyAt, weeklyTodoText } from "./weeklyTodo.ts";
 
 // 2026-12-09 is a Wednesday; 2026-12-13 a Sunday.
 test("nextWeeklyAt: later in the week lands on that weekday at the time", () => {
-  assert.deepEqual(nextWeeklyAt(new Date(2026, 11, 9, 10, 0), 0, "18:00"), new Date(2026, 11, 13, 18, 0));
+  assert.deepEqual(
+    nextWeeklyAt(new Date(2026, 11, 9, 10, 0), 0, "18:00"),
+    new Date(2026, 11, 13, 18, 0),
+  );
 });
 
 test("nextWeeklyAt: chosen day is today and the time is still ahead -> today", () => {
-  assert.deepEqual(nextWeeklyAt(new Date(2026, 11, 13, 10, 0), 0, "18:00"), new Date(2026, 11, 13, 18, 0));
+  assert.deepEqual(
+    nextWeeklyAt(new Date(2026, 11, 13, 10, 0), 0, "18:00"),
+    new Date(2026, 11, 13, 18, 0),
+  );
 });
 
 test("nextWeeklyAt: chosen day is today and the time has come -> next week", () => {
-  assert.deepEqual(nextWeeklyAt(new Date(2026, 11, 13, 18, 0), 0, "18:00"), new Date(2026, 11, 20, 18, 0));
+  assert.deepEqual(
+    nextWeeklyAt(new Date(2026, 11, 13, 18, 0), 0, "18:00"),
+    new Date(2026, 11, 20, 18, 0),
+  );
 });
 
 test("nextWeeklyAt: keeps the local hour across a DST change", () => {
@@ -41,7 +50,11 @@ test("weeklyTodoText: en shows three titles then an ellipsis", () => {
 });
 
 test("weeklyTodoText: pl plural forms", () => {
-  const titleFor = (n: number) => weeklyTodoText(Array.from({ length: n }, (_, i) => `t${i}`), "pl")!.title;
+  const titleFor = (n: number) =>
+    weeklyTodoText(
+      Array.from({ length: n }, (_, i) => `t${i}`),
+      "pl",
+    )!.title;
   assert.equal(titleFor(1), "Lista to-do: 1 rzecz czeka");
   assert.equal(titleFor(3), "Lista to-do: 3 rzeczy czekają");
   assert.equal(titleFor(5), "Lista to-do: 5 rzeczy czeka");
