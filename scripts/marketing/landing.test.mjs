@@ -49,3 +49,12 @@ test("one image without cards gives a split; streak heading gets hidden dots", (
   assert.match(out, /<section class="block[^"]*"><div class="wrap split">/);
   assert.match(out, /<div class="dots" aria-hidden="true">(<i[^>]*><\/i>){7}<\/div>/);
 });
+
+test("heroExtra lands once inside the hero phone, and only when there is a shot", () => {
+  const md = "Lead.\n\n![s](/x/pl-streak.webp)";
+  const withShot = layoutLanding({ title: "T", html: renderMarkdown(md), ctaHtml: "", heroExtra: "<b>X</b>" });
+  assert.equal(count(withShot, "<b>X</b>"), 1);
+  assert.match(hero(withShot), /<div class="phone"><img [^>]*><b>X<\/b><\/div>/);
+  const noShot = layoutLanding({ title: "T", html: renderMarkdown("Lead."), ctaHtml: "", heroExtra: "<b>X</b>" });
+  assert.ok(!noShot.includes("<b>X</b>") && !noShot.includes('class="phone'));
+});

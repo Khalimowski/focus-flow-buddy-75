@@ -8,6 +8,8 @@ const BEACON = "https://static.cloudflareinsights.com/beacon.min.js";
 const TEXT = {
   pl: {
     cta: "Pobierz z Google Play",
+    pause: "Zatrzymaj animację",
+    play: "Uruchom animację",
     // The Polish PNG has no side padding and the English one does; these sizes draw equal artwork.
     badge: { width: 192, height: 74 },
     trademark: "Google Play i logo Google Play są znakami towarowymi firmy Google LLC.",
@@ -20,6 +22,8 @@ const TEXT = {
   },
   en: {
     cta: "Get it on Google Play",
+    pause: "Pause animation",
+    play: "Play animation",
     badge: { width: 220, height: 85 },
     trademark: "Google Play and the Google Play logo are trademarks of Google LLC.",
     disclaimer: "FlowDay is an organizing tool, not therapy or medical advice.",
@@ -116,7 +120,18 @@ function twinOf(page, pages) {
   return page.alternate ? pages.find((p) => p.id === page.alternate) : undefined;
 }
 
-function head(page, pages, site) {
+const heroVideoSrc = (page, site) => (page.type === "landing" ? site.heroVideo?.[page.lang] : undefined);
+
+// The video is decoration over the screenshot: it stays hidden until hero-video.js
+// has actually started it, so without scripts the page is exactly the still.
+function heroVideoHtml(page, site) {
+  const src = heroVideoSrc(page, site);
+  if (!src) return "";
+  const { pause, play } = TEXT[page.lang];
+  return `<video class="hero-video" src="${esc(src)}" muted loop playsinline preload="none" aria-hidden="true" width="480" height="933"></video><button class="video-toggle" type="button" hidden aria-pressed="false" data-pause="${pause}" data-play="${play}">${pause}</button>`;
+}
+
+function head(page, pages, site, withVideo) {
   const twin = twinOf(page, pages);
   const links = [`<link rel="alternate" hreflang="${page.lang}" href="${esc(page.url)}">`];
   let xDefault = page.url;
@@ -154,6 +169,7 @@ function head(page, pages, site) {
     `<link rel="stylesheet" href="/site-assets/site.css">`,
     ...jsonLd(page, site).map(ldScript),
   ];
+  if (withVideo) lines.push(`<script defer src="/site-assets/hero-video.js"></script>`);
   if (site.cfBeaconToken) {
     const json = JSON.stringify({ token: site.cfBeaconToken })
       .replace(/&/g, "&amp;")
@@ -211,7 +227,7 @@ export function renderPage(page, pages, site) {
   const landing = page.type === "landing";
   const main = landing
     ? `<article>
-${layoutLanding({ title: esc(page.title), html: page.html, ctaHtml: heroCta })}
+${layoutLanding({ title: esc(page.title), html: page.html, ctaHtml: heroCta, heroExtra: heroVideoHtml(page, site) })}
 <div class="wrap">
 ${faqHtml(page)}
 </div>
@@ -229,7 +245,7 @@ ${disclaimer}`;
   return `<!doctype html>
 <html lang="${lang}">
 <head>
-${head(page, pages, site)}
+${head(page, pages, site, main.includes('class="hero-video"'))}
 </head>
 <body${landing ? ' class="page-landing"' : ""}>
 ${header(page, pages, site)}

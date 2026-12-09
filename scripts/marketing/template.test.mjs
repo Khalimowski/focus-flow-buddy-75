@@ -135,6 +135,26 @@ test("no scripts except JSON-LD and beacon", () => {
   }
 });
 
+test("with a hero video the only extra script is hero-video.js, on the landing only", () => {
+  for (const p of pages) {
+    const html = renderPage(p.type === "landing" ? landingWithShot(p.id) : p, pages, { ...SITE, heroVideo: VIDEO });
+    const extra = [...html.matchAll(/<script[^>]*>/g)].map((m) => m[0]).filter((t) => t.includes("hero-video"));
+    assert.deepEqual(extra, p.type === "landing" ? ['<script defer src="/site-assets/hero-video.js">'] : [], p.id);
+  }
+});
+
+test("video: scripts in the head stay JSON-LD, beacon and hero-video", () => {
+  for (const token of ["", "tok"]) {
+    for (const p of pages) {
+      const html = renderPage(p, pages, { ...SITE, cfBeaconToken: token });
+      const tags = [...html.matchAll(/<script[^>]*>/g)].map((m) => m[0]);
+      for (const t of tags) {
+        assert.ok(!t.includes("hero-video"), t);
+      }
+    }
+  }
+});
+
 test("every < is escaped inside JSON-LD and round-trips", () => {
   const p = { ...byId("landing-en"), faq: [{ q: "x </script><b>", a: "</script><b>y" }] };
   const html = renderPage(p, pages, SITE);
@@ -171,4 +191,56 @@ test("CTA is the official Google Play badge in the page language, with attributi
     assert.ok(html.includes(note), id);
     assert.ok(!html.includes("badges/static"), "badge is self-hosted");
   }
+});
+
+const VIDEO = { pl: "/site-assets/video/hero-pl.webm", en: "/site-assets/video/hero-en.webm" };
+const withVideo = { ...SITE, heroVideo: VIDEO };
+// The fixture landings have no screenshot, so the hero has no phone frame to put a video in.
+const SHOT = '<p><img src="/site-assets/screens/x-streak.webp" alt="s" loading="lazy"></p>';
+const landingWithShot = (id) => ({ ...byId(id), html: byId(id).html + SHOT });
+
+test("video: landing with a video gets the video, toggle and script once", () => {
+  for (const [id, lang, pause, play] of [
+    ["landing-pl", "pl", "Zatrzymaj animację", "Uruchom animację"],
+    ["landing-en", "en", "Pause animation", "Play animation"],
+  ]) {
+    const html = renderPage(landingWithShot(id), pages, withVideo);
+    assert.equal(html.split("<video").length - 1, 1, id);
+    assert.equal(html.split("hero-video.js").length - 1, 1, id);
+    assert.ok(
+      html.includes(
+        `<video class="hero-video" src="/site-assets/video/hero-${lang}.webm" muted loop playsinline preload="none" aria-hidden="true" width="480" height="933"></video>`,
+      ),
+      id,
+    );
+    assert.ok(!/autoplay/i.test(html), "no autoplay");
+    assert.ok(
+      html.includes(
+        `<button class="video-toggle" type="button" hidden aria-pressed="false" data-pause="${pause}" data-play="${play}">${pause}</button>`,
+      ),
+      id,
+    );
+  }
+});
+
+test("video: a landing without a screenshot gets neither video nor script", () => {
+  const html = renderPage(byId("landing-pl"), pages, withVideo);
+  for (const x of ["<video", "hero-video", "video-toggle"]) assert.ok(!html.includes(x), x);
+});
+
+test("video: without site.heroVideo for the language nothing changes", () => {
+  for (const site of [SITE, { ...SITE, heroVideo: { en: VIDEO.en } }]) {
+    const html = renderPage(byId("landing-pl"), pages, site);
+    for (const x of ["<video", "hero-video", "video-toggle"]) assert.ok(!html.includes(x), x);
+  }
+});
+
+test("video: other page types never get the video", () => {
+  for (const id of ["article-start-pl", "article-start-en"]) {
+    const html = renderPage(byId(id), pages, withVideo);
+    assert.ok(!html.includes("<video") && !html.includes("hero-video"), id);
+  }
+  const idx = { id: "blog-en", lang: "en", type: "index", slug: "blog", url: "https://flowday.day/en/blog/",
+    title: "FlowDay blog", description: "Articles.", faq: [], html: "<ul><li>x</li></ul>" };
+  assert.ok(!renderPage(idx, [...pages, idx], withVideo).includes("<video"));
 });

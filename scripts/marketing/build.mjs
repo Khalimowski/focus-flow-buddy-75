@@ -95,6 +95,15 @@ export function buildMarketing({
   const missing = FONTS.filter((f) => !fs.existsSync(path.join(fontDir, f)));
   if (missing.length) return { pages: 0, errors: missing.map((f) => `${path.join(fontDir, f)}: font file not found`) };
 
+  // A hero video is used only for languages whose file is actually shipped.
+  const heroVideo = {};
+  for (const lang of LANGS) {
+    if (fs.existsSync(path.join(srcDir, "assets", "video", `hero-${lang}.webm`))) {
+      heroVideo[lang] = `/site-assets/video/hero-${lang}.webm`;
+    }
+  }
+  site = { ...site, heroVideo };
+
   const all = [...pages, ...blogIndexes(pages, site)];
   for (const p of all) {
     const dir = path.join(outDir, p.lang, p.slug);

@@ -37,8 +37,9 @@ function block({ text, images }, index) {
   return `<section class="${cls}"><div class="wrap">${body}${phones(images)}</div></section>`;
 }
 
-// layoutLanding({ title (escaped by the caller), html, ctaHtml }) -> html
-export function layoutLanding({ title, html, ctaHtml }) {
+// layoutLanding({ title (escaped by the caller), html, ctaHtml, heroExtra }) -> html
+// heroExtra (trusted HTML) goes inside the hero phone frame, right after the screenshot.
+export function layoutLanding({ title, html, ctaHtml, heroExtra = "" }) {
   // The first chunk is the preamble, or the first section when there is none.
   const parts = html.split(/(?=<h2[ >])/).filter((p) => p.trim()).map(splitImages);
   const intro = parts.shift() ?? { text: "", images: [] };
@@ -53,7 +54,7 @@ export function layoutLanding({ title, html, ctaHtml }) {
   }
 
   const copy = `<div><h1>${title}</h1>\n${styleLists(intro.text)}\n${ctaHtml}</div>`;
-  const hero = `<section class="hero"><div class="wrap${shot ? " split" : ""}">${copy}${shot ? phone(shot) : ""}</div>${
+  const hero = `<section class="hero"><div class="wrap${shot ? " split" : ""}">${copy}${shot ? phone(shot + heroExtra) : ""}</div>${
     intro.images.length ? `<div class="wrap">${phones(intro.images)}</div>` : ""
   }</section>`;
   return [hero, ...parts.map(block)].join("\n");

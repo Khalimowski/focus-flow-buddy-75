@@ -166,3 +166,21 @@ test("badge image is not styled like an article screenshot", () => {
   const css = read(ROOT, "marketing", "site", "assets", "site.css");
   assert.match(css, /\.play-badge img\{[^}]*aspect-ratio:auto[^}]*\}/);
 });
+
+test("build: heroVideo is set only for files that exist", () => {
+  const src = makeSrc((s) => {
+    fs.mkdirSync(path.join(s, "assets", "video"), { recursive: true });
+    fs.writeFileSync(path.join(s, "assets", "video", "hero-pl.webm"), "x");
+    for (const l of ["pl", "en"]) {
+      const f = path.join(s, "content", l, "index.md");
+      // The shot has to precede "## FAQ", or it would belong to an FAQ answer.
+      const md = fs.readFileSync(f, "utf8").replace("## FAQ", "![s](/site-assets/screens/x-streak.webp)\n\n## FAQ");
+      fs.writeFileSync(f, md);
+    }
+  });
+  const out = tmp();
+  buildMarketing({ srcDir: src, outDir: out, now: NOW });
+  assert.ok(read(out, "pl", "index.html").includes('src="/site-assets/video/hero-pl.webm"'));
+  assert.ok(!read(out, "en", "index.html").includes("<video"));
+  assert.ok(fs.existsSync(path.join(out, "site-assets", "video", "hero-pl.webm")));
+});
