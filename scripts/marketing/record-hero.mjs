@@ -2,7 +2,10 @@
 // (marketing/site/assets/video/hero-<lang>.webm) from the real app running locally.
 //
 //   VITE_PREMIUM_FREE_FOR_ALL=true npm run dev        # app on http://localhost:8080
-//   node scripts/marketing/record-hero.mjs pl marketing/site/assets/video/hero-pl.webm
+//   node scripts/marketing/record-hero.mjs pl marketing/site/assets/video/hero-pl.webm \n//        --still marketing/site/assets/screens/pl-streak.webp
+//
+// --still writes the video's first frame as the hero screenshot, so the still the page
+// shows before the video starts is pixel-for-pixel what the video opens with.
 //
 // Nothing leaves the machine and nothing in src/ is touched: Chrome answers the
 // app's Neon Auth / Data API requests itself (a demo session, empty tables), so the
@@ -13,11 +16,12 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import http from "node:http";
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 
-const [lang, outFile] = process.argv.slice(2);
+const [lang, outFile, ...rest] = process.argv.slice(2);
+const stillFile = rest[0] === "--still" ? rest[1] : undefined; // also write frame 0 as the page's still screenshot (WebP)
 if (!["pl", "en"].includes(lang) || !outFile) {
-  console.error("usage: node scripts/marketing/record-hero.mjs <pl|en> <outFile>");
+  console.error("usage: node scripts/marketing/record-hero.mjs <pl|en> <outFile> [--still <webpFile>]");
   process.exit(2);
 }
 const APP = process.env.APP_URL || "http://localhost:8080/";
@@ -89,8 +93,20 @@ async function main() {
     "--mute-audio", "--disable-background-timer-throttling", "--disable-renderer-backgrounding",
     "--disable-backgrounding-occluded-windows", "--autoplay-policy=no-user-gesture-required", "about:blank",
   ], { stdio: "ignore" });
-  const cleanup = () => { try { chrome.kill(); } catch {} };
-  process.on("exit", cleanup);
+  // Chrome's renderer and GPU processes keep the profile open, so the whole tree has to go.
+  const cleanup = () => {
+    if (process.platform === "win32") spawnSync("taskkill", ["/pid", String(chrome.pid), "/T", "/F"], { stdio: "ignore" });
+    else { try { chrome.kill(); } catch {} }
+  };
+  // Chrome leaves ~60 MB per run in its profile: remove it on every way out, errors included.
+  process.on("exit", () => {
+    cleanup();
+    // Windows releases the files a moment after the processes die; wait and retry (synchronously, we are exiting).
+    for (let i = 0; i < 20; i++) {
+      try { fs.rmSync(profile, { recursive: true, force: true }); break; }
+      catch { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 300); }
+    }
+  });
 
   let targets;
   for (let i = 0; i < 60; i++) {
@@ -153,9 +169,8 @@ async function main() {
   const worker = async (offset) => {
     await sleep(offset);
     while (recording) {
-      const t = Date.now() / 1000;
       const { data } = await page.send("Page.captureScreenshot", { format: "jpeg", quality: 85, optimizeForSpeed: true });
-      frames.push({ t, data });
+      frames.push({ t: Date.now() / 1000, data }); // stamped when the pixels arrive, not when they were asked for
     }
   };
   const grabber = Promise.all([0, 110, 220].map(worker));
@@ -175,7 +190,7 @@ async function main() {
   const reveal = async (sel) => { const at = await center(sel); await scrollBy(at[1] - VIEW.height * 0.5, 8); await sleep(150); };
   const toTop = async () => { await scrollBy(-(await ev(`window.scrollY`)), 8); await sleep(150); };
 
-  await sleep(300); // opening hold: this frame is the still screenshot
+  await sleep(1300); // opening hold: idle screen, the same as the still (and longer than one capture)
   await ev(`document.querySelector('[data-tour="add-task"] input').focus()`); await sleep(300);
   await typeText(COPY.task); await sleep(300);
   await click(`button[aria-label="${COPY.add}"]`); await sleep(500);
@@ -223,15 +238,21 @@ async function main() {
     await new Promise(res=>{const id=setInterval(()=>{const ms=performance.now()-t;draw(Math.min(ms,total));if(ms>=total){clearInterval(id);res()}},33)});
     rec.stop();await done;
     const buf=new Uint8Array(await new Blob(chunks).arrayBuffer());let s="";for(let i=0;i<buf.length;i+=32768)s+=String.fromCharCode(...buf.subarray(i,i+32768));
-    return btoa(s)})()`;
+    window.__first=imgs[0];return btoa(s)})()`;
   const r = await enc.send("Runtime.evaluate", { expression: encodeFn, awaitPromise: true, returnByValue: true });
   if (r.exceptionDetails) throw new Error(`encoder: ${JSON.stringify(r.exceptionDetails).slice(0, 400)}`);
   const bytes = Buffer.from(r.result.value, "base64");
   fs.mkdirSync(path.dirname(outFile), { recursive: true });
   fs.writeFileSync(outFile, bytes);
   console.log(`${outFile}: ${bytes.length} bytes, ${frames.length} frames, ${(timeline.at(-1).ms / 1000).toFixed(1)} s`);
+  if (stillFile) {
+    const webp = await enc.send("Runtime.evaluate", { awaitPromise: true, returnByValue: true, expression: `new Promise(res=>{const c=document.getElementById("c");const g=c.getContext("2d");g.globalAlpha=1;g.drawImage(window.__first,0,0,${W},${H});c.toBlob(async b=>{const buf=new Uint8Array(await b.arrayBuffer());let s="";for(let i=0;i<buf.length;i+=32768)s+=String.fromCharCode(...buf.subarray(i,i+32768));res(btoa(s))},"image/webp",0.9)})` });
+    fs.mkdirSync(path.dirname(stillFile), { recursive: true });
+    fs.writeFileSync(stillFile, Buffer.from(webp.result.value, "base64"));
+    console.log(`${stillFile}: ${fs.statSync(stillFile).size} bytes`);
+  }
   server.close();
-  page.close(); enc.close(); cleanup();
+  page.close(); enc.close();
   process.exit(0);
 }
 
