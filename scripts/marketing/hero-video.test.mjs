@@ -17,7 +17,7 @@ function emitter() {
 }
 
 // Runs hero-video.js against hand-made stand-ins for the page and the browser.
-function boot({ reduced = false, saveData = false, readyState = "complete", playRejects = false, noObserver = false } = {}) {
+function boot({ reduced = false, saveData = false, readyState = "complete", playRejects = false, noObserver = false, inView = true } = {}) {
   const frameClasses = new Set();
   const video = Object.assign(emitter(), {
     plays: 0,
@@ -56,6 +56,8 @@ function boot({ reduced = false, saveData = false, readyState = "complete", play
     };
   }
   vm.runInNewContext(SRC, g);
+  // A browser reports the frame's visibility right after observe(); the tests do the same.
+  if (observe && inView !== null) observe(inView);
   return { video, toggle, attrs, frameClasses, win: g, seen: (visible) => observe(visible) };
 }
 const tick = () => new Promise((r) => setImmediate(r));
@@ -126,4 +128,16 @@ test("without IntersectionObserver it still plays", () => {
 
 test("the script stays small", () => {
   assert.ok(SRC.split("\n").length <= 40, `${SRC.split("\n").length} lines`);
+});
+
+test("not in view at load: no play() (so nothing is downloaded) until the frame scrolls into view", () => {
+  const { video, seen } = boot({ inView: false });
+  assert.equal(video.plays, 0);
+  seen(true);
+  assert.equal(video.plays, 1);
+});
+
+test("without an observer yet (before its first report) the video does not start", () => {
+  const { video } = boot({ inView: null });
+  assert.equal(video.plays, 0);
 });

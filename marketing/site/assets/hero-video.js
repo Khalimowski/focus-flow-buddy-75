@@ -1,5 +1,4 @@
-// Starts the hero demo loop after the page has loaded, unless the visitor asked
-// for less motion or less data. Without this script the page shows the still.
+// Starts the hero demo loop once loaded and in view, unless the visitor wants less motion or data.
 (function () {
   var video = document.querySelector(".hero-video");
   var toggle = document.querySelector(".video-toggle");
@@ -7,10 +6,11 @@
   var connection = navigator.connection;
   if (matchMedia("(prefers-reduced-motion: reduce)").matches || (connection && connection.saveData)) return;
 
-  var loaded = false, visible = true, userPaused = false;
+  // With an observer, nothing starts (or downloads) until it has reported on the frame.
+  var loaded = false, reported = !("IntersectionObserver" in window), visible = reported, userPaused = false;
 
   function update() {
-    if (!loaded) return;
+    if (!loaded || !reported) return;
     if (userPaused || !visible) return void video.pause();
     var started = video.play();
     if (started && started.catch) started.catch(function () {});
@@ -28,6 +28,7 @@
   });
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function (entries) {
+      reported = true;
       visible = entries[0].isIntersecting;
       update();
     }, { threshold: 0.25 }).observe(video.parentNode);

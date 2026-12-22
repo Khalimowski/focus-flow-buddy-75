@@ -196,3 +196,11 @@ test("hero videos: both exist, are WebM, fit the 500 KB budget", () => {
     assert.ok(bytes.length <= 500 * 1024, `${l}: ${bytes.length} bytes is over the budget`);
   }
 });
+
+test("the pause button keeps its space while hidden, so showing it shifts nothing", () => {
+  const css = read(ROOT, "marketing", "site", "assets", "site.css");
+  // The standalone rule (line start); the reduced-motion media query may still remove it entirely.
+  const rule = /^\.video-toggle\[hidden\]\{([^}]*)\}/m.exec(css)[1];
+  assert.match(rule, /visibility:hidden/);
+  assert.ok(!/display:none/.test(rule), "display:none would reserve no space");
+});
