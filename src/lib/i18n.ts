@@ -35,6 +35,12 @@ interface I18nState {
   // reminder is scheduled per device.
   eodReview: boolean;
   eodTime: string;
+  // Weekly to-do reminder: once a week, on todoWeeklyDay (JS numbering,
+  // 0 = Sunday) at todoWeeklyTime ("HH:mm"), say how much waits on the to-do
+  // list. Device-local, like the end-of-day reminder.
+  todoWeekly: boolean;
+  todoWeeklyDay: number;
+  todoWeeklyTime: string;
   // Google integrations (need a connected Google account, see lib/google.ts).
   // Unlike everything above, these three sync across devices — see
   // publishGooglePrefs below.
@@ -52,6 +58,9 @@ interface I18nState {
   setVibrationType: (type: VibrationType) => void;
   setEodReview: (enabled: boolean) => void;
   setEodTime: (time: string) => void;
+  setTodoWeekly: (enabled: boolean) => void;
+  setTodoWeeklyDay: (day: number) => void;
+  setTodoWeeklyTime: (time: string) => void;
   setGoogleGmail: (enabled: boolean) => void;
   setGoogleCalendarSync: (enabled: boolean) => void;
   setGoogleHabitSync: (enabled: boolean) => void;
@@ -70,6 +79,9 @@ export const useI18nStore = create<I18nState>()(
       vibrationType: 'long',
       eodReview: true,
       eodTime: '23:30',
+      todoWeekly: true,
+      todoWeeklyDay: 0,
+      todoWeeklyTime: '18:00',
       googleGmail: false,
       googleCalendarSync: false,
       googleHabitSync: false,
@@ -85,6 +97,9 @@ export const useI18nStore = create<I18nState>()(
       setVibrationType: (vibrationType) => set({ vibrationType }),
       setEodReview: (eodReview) => set({ eodReview }),
       setEodTime: (eodTime) => set({ eodTime }),
+      setTodoWeekly: (todoWeekly) => set({ todoWeekly }),
+      setTodoWeeklyDay: (todoWeeklyDay) => set({ todoWeeklyDay }),
+      setTodoWeeklyTime: (todoWeeklyTime) => set({ todoWeeklyTime }),
       setGoogleGmail: (googleGmail) => set({ googleGmail }),
       setGoogleCalendarSync: (googleCalendarSync) => set({ googleCalendarSync }),
       setGoogleHabitSync: (googleHabitSync) => set({ googleHabitSync }),
@@ -181,6 +196,9 @@ export const translations = {
     streak_best: "Best",
     streak_freezes: "Freezes",
     streak_freezes_hint: "Every 7 days in a row earns a freeze (up to 2). A freeze covers a missed day on its own.",
+    streak_cell_done: "done",
+    streak_cell_frozen: "covered by a freeze",
+    streak_cell_missed: "nothing done",
     streak_desc: "Finish one task, to-do or habit a day to keep the chain alive. Every 7 days earns a freeze that covers a missed day.",
     day: "day",
     days: "days",
@@ -256,6 +274,10 @@ export const translations = {
     eod_setting: "End-of-day check-in",
     eod_setting_desc: "Ask what to do with unfinished tasks.",
     eod_time_label: "Check-in time",
+    todo_weekly_setting: "Weekly to-do reminder",
+    todo_weekly_setting_desc: "A nudge about what's waiting on your to-do list.",
+    todo_weekly_day_label: "Day",
+    todo_weekly_time_label: "Time",
     oauth_popup_finishing: "Finishing Google sign-in… this window will close itself.",
     reminder_title: "Reminder",
     time_picker_title: "Pick a time",
@@ -672,6 +694,9 @@ export const translations = {
     streak_best: "Rekord",
     streak_freezes: "Zamrożenia",
     streak_freezes_hint: "Każde 7 dni z rzędu daje zamrożenie (maks. 2). Zamrożenie samo pokrywa opuszczony dzień.",
+    streak_cell_done: "zrobione",
+    streak_cell_frozen: "pokryte zamrożeniem",
+    streak_cell_missed: "nic nie zrobiono",
     streak_desc: "Ukończ dziennie jedno zadanie, to-do lub nawyk, żeby nie przerwać serii. Każde 7 dni daje zamrożenie, które pokrywa opuszczony dzień.",
     day: "dzień",
     days: "dni",
@@ -747,6 +772,10 @@ export const translations = {
     eod_setting: "Podsumowanie dnia",
     eod_setting_desc: "Wieczorem zapytamy, co zrobić z niedokończonymi zadaniami.",
     eod_time_label: "Godzina podsumowania",
+    todo_weekly_setting: "Cotygodniowe przypomnienie o to-do",
+    todo_weekly_setting_desc: "Przypomnienie o tym, co czeka na liście to-do.",
+    todo_weekly_day_label: "Dzień",
+    todo_weekly_time_label: "Godzina",
     oauth_popup_finishing: "Kończymy logowanie przez Google… to okno zamknie się samo.",
     reminder_title: "Przypomnienie",
     time_picker_title: "Wybierz godzinę",

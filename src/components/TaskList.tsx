@@ -631,14 +631,14 @@ export function TaskList() {
       className={`flex items-center gap-3 border p-3 ${
         nested
           ? item.kind === 'habit'
-            ? "rounded-xl bg-amber-500/[0.06] border-amber-500/25"
+            ? "rounded-xl bg-habit/[0.06] border-habit/25"
             : item.kind === 'cycle'
-              ? "rounded-xl bg-sky-500/[0.06] border-sky-500/25"
+              ? "rounded-xl bg-cycle/[0.06] border-cycle/25"
               : "rounded-xl border-border bg-surface"
           : item.kind === 'habit'
-            ? "rounded-2xl bg-amber-500/[0.06] border-amber-500/25 shadow-soft"
+            ? "rounded-2xl bg-habit/[0.06] border-habit/25 shadow-soft"
             : item.kind === 'cycle'
-              ? "rounded-2xl bg-sky-500/[0.06] border-sky-500/25 shadow-soft"
+              ? "rounded-2xl bg-cycle/[0.06] border-cycle/25 shadow-soft"
               : "rounded-2xl bg-card border-border shadow-soft"
       }`}
     >
@@ -677,7 +677,7 @@ export function TaskList() {
               )}
               <Popover>
                 <PopoverTrigger asChild>
-                  <Button variant="secondary" size="sm" className="h-7 rounded-full px-2 text-[9px] font-bold gap-1">
+                  <Button variant="secondary" size="sm" className="h-7 rounded-full px-2 text-[11px] font-bold gap-1">
                     <CalendarIcon className="size-2.5" />
                     {format(editDate, shortDateFormat, { locale: dateLocale })}
                   </Button>
@@ -695,10 +695,10 @@ export function TaskList() {
               </Popover>
             </div>
             <div className="flex gap-1 ml-auto shrink-0">
-              <Button size="sm" variant="ghost" onClick={cancelEdit} className="h-7 px-1.5 text-[10px]">
+              <Button size="sm" variant="ghost" onClick={cancelEdit} className="h-7 px-1.5 text-[11px]">
                 <X className="size-3 mr-1" /> {t('cancel')}
               </Button>
-              <Button size="sm" onClick={saveEdit} className="h-7 px-2.5 text-[10px] shadow-sm">
+              <Button size="sm" onClick={saveEdit} className="h-7 px-2.5 text-[11px] shadow-sm">
                 <Save className="size-3 mr-1" /> {t('save')}
               </Button>
             </div>
@@ -717,40 +717,40 @@ export function TaskList() {
             className={`grid size-6 shrink-0 place-items-center rounded-full border transition ${
               item.done
                 ? item.kind === 'habit'
-                  ? "border-amber-500 bg-amber-500 text-white"
+                  ? "border-habit bg-habit text-habit-foreground"
                   : item.kind === 'cycle'
-                    ? "border-sky-500 bg-sky-500 text-white"
+                    ? "border-cycle bg-cycle text-cycle-foreground"
                     : "border-mint bg-mint text-mint-foreground"
                 : item.kind === 'habit'
-                  ? "border-border hover:border-amber-500"
+                  ? "border-border hover:border-habit"
                   : item.kind === 'cycle'
-                    ? "border-border hover:border-sky-500"
+                    ? "border-border hover:border-cycle"
                     : "border-border hover:border-primary"
             }`}
           >
             {item.done && <Check className="size-3.5" strokeWidth={3} />}
           </button>
           <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
               <div
                 className={`font-serif text-[15px] leading-snug break-words min-w-0 ${item.done ? "text-muted-foreground line-through" : ""}`}
               >
                 {item.title}
               </div>
               {item.kind === 'habit' && (
-                <span className="inline-flex items-center rounded-full bg-amber-500/10 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-amber-600">
+                <span className="inline-flex shrink-0 items-center rounded-full bg-habit/10 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-habit-text">
                   {t('habits')}
                 </span>
               )}
               {item.kind === 'cycle' && (
-                <span className="inline-flex shrink-0 items-center rounded-full bg-sky-500/10 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-sky-600">
+                <span className="inline-flex shrink-0 items-center rounded-full bg-cycle/10 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-cycle-text">
                   {t('cycles')}
                 </span>
               )}
               {/* Why an overdue cycle is on today's list rather than the day it
                   was due. */}
               {item.kind === 'cycle' && item.overdueBy > 0 && !item.done && (
-                <span className="inline-flex shrink-0 items-center rounded-full bg-destructive/10 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-destructive">
+                <span className="inline-flex shrink-0 items-center rounded-full bg-destructive/10 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-destructive">
                   {item.overdueBy} {item.overdueBy === 1 ? t('cycle_days_over_one') : t('cycle_days_over_other')}
                 </span>
               )}
@@ -805,12 +805,12 @@ export function TaskList() {
             </div>
           )}
           {item.kind === 'habit' && (
-            <div className="flex items-center justify-center size-8 text-amber-500/40">
+            <div className="flex items-center justify-center size-8 text-habit-text/60">
               <Sparkles className="size-4" />
             </div>
           )}
           {item.kind === 'cycle' && (
-            <div className="flex items-center justify-center size-8 text-sky-500/40">
+            <div className="flex items-center justify-center size-8 text-cycle-text/60">
               <CalendarSync className="size-4" />
             </div>
           )}
@@ -832,6 +832,7 @@ export function TaskList() {
           return (
             <button
               key={i}
+              aria-pressed={active}
               onClick={() => {
                 setSelectedDate(startOfDay(date));
                 setNewTaskDate(startOfDay(date));
@@ -842,11 +843,11 @@ export function TaskList() {
                   : "border border-border bg-card text-muted-foreground"
               }`}
             >
-              <span className="text-[10px] font-bold uppercase tracking-tighter opacity-70">
+              <span className="text-[11px] font-bold uppercase tracking-tighter opacity-70">
                 {format(date, 'EEE', { locale: dateLocale })}
               </span>
               <span className="text-sm font-bold leading-none mt-1">{format(date, 'd')}</span>
-              {isToday && !active && <div className="mt-1 size-1 rounded-full bg-primary animate-pulse" />}
+              {isToday && !active && <div className="mt-1 size-1 rounded-full bg-primary motion-safe:animate-pulse" />}
             </button>
           );
         })}
@@ -875,6 +876,7 @@ export function TaskList() {
             name="task-title"
             autoComplete="off"
             placeholder={t('task_input_placeholder')}
+            aria-label={t('task_input_placeholder')}
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && add()}
@@ -905,7 +907,7 @@ export function TaskList() {
               )}
               <Popover>
                 <PopoverTrigger asChild>
-                  <Button variant="secondary" size="sm" className="h-8 rounded-full px-3 text-[10px] font-bold gap-1.5">
+                  <Button variant="secondary" size="sm" className="h-8 rounded-full px-3 text-[11px] font-bold gap-1.5">
                     <CalendarIcon className="size-3" />
                     {isSameDay(newTaskDate, new Date()) ? t('today') : format(newTaskDate, shortDateFormat, { locale: dateLocale })}
                   </Button>
@@ -945,7 +947,7 @@ export function TaskList() {
             onClick={() => switchView('list')}
             aria-label={t('view_list')}
             aria-pressed={viewMode === 'list'}
-            className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[10px] font-bold transition-all ${
+            className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-bold transition-all ${
               viewMode === 'list' ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
             }`}
           >
@@ -955,7 +957,7 @@ export function TaskList() {
             onClick={() => switchView('timeline')}
             aria-label={t('view_timeline')}
             aria-pressed={viewMode === 'timeline'}
-            className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[10px] font-bold transition-all ${
+            className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-bold transition-all ${
               viewMode === 'timeline' ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
             }`}
           >
@@ -967,7 +969,7 @@ export function TaskList() {
         <button
           onClick={() => setCalendarOpen(true)}
           aria-label={t('view_calendar')}
-          className="flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1.5 text-[10px] font-bold text-muted-foreground transition-all hover:text-foreground"
+          className="flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1.5 text-[11px] font-bold text-muted-foreground transition-all hover:text-foreground"
         >
           <CalendarDays className="size-3" /> {t('view_calendar')}
         </button>
@@ -1043,7 +1045,7 @@ export function TaskList() {
               <ChevronDown className={`size-5 transition-transform ${showDone ? "" : "-rotate-90"}`} />
             </span>
             <span className="flex-1 text-left">{t('todo_done_group')}</span>
-            <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-bold">{doneItems.length}</span>
+            <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-bold">{doneItems.length}</span>
           </button>
 
           <AnimatePresence initial={false}>

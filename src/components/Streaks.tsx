@@ -26,7 +26,7 @@ export function useStreak() {
 }
 
 export function StreakStrip({ streak }: { streak: Streak }) {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
   // Back to the original fortnight of dated squares. The two-row dot grid that
   // replaced it read as decoration: you could see *that* a day was kept but not
   // *which*, so the strip stopped answering "did I miss Tuesday?".
@@ -39,6 +39,14 @@ export function StreakStrip({ streak }: { streak: Streak }) {
       done: streak.days.includes(key),
       frozen: streak.frozen?.includes(key) ?? false,
       label: d.getDate(),
+      // The visible cell is just a number; this is what a screen reader says.
+      spoken: `${d.toLocaleDateString(language, { day: "numeric", month: "long" })}: ${
+        streak.days.includes(key)
+          ? t('streak_cell_done')
+          : streak.frozen?.includes(key)
+            ? t('streak_cell_frozen')
+            : t('streak_cell_missed')
+      }`,
     };
   });
 
@@ -46,7 +54,7 @@ export function StreakStrip({ streak }: { streak: Streak }) {
     <div className="rounded-2xl border border-border bg-card p-5 shadow-soft">
       <div className="mb-4 flex items-start justify-between gap-3">
         <div>
-          <div className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
+          <div className="text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
             {t('streak_current')}
           </div>
           <div className="mt-1.5 flex items-baseline gap-2">
@@ -85,7 +93,9 @@ export function StreakStrip({ streak }: { streak: Streak }) {
           <div
             key={c.key}
             title={c.key}
-            className={`grid aspect-square place-items-center rounded-md border font-mono text-[10px] leading-none transition ${
+            role="img"
+            aria-label={c.spoken}
+            className={`grid aspect-square place-items-center rounded-md border font-mono text-[11px] leading-none transition ${
               c.done
                 ? "border-mint bg-mint/80 text-mint-foreground shadow-soft"
                 : c.frozen

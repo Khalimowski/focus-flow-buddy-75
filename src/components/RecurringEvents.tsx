@@ -554,7 +554,7 @@ function Countdown({ left }: { left: number }) {
           <span className="font-mono text-lg font-semibold leading-none">{Math.abs(left)}</span>
           <span
             className={cn(
-              "mt-0.5 text-[10px] leading-tight",
+              "mt-0.5 text-[11px] leading-tight",
               left < 0 ? "opacity-80" : "text-muted-foreground",
             )}
           >

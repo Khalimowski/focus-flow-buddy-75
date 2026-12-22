@@ -60,7 +60,7 @@ export function WhatsNew() {
           <DialogTitle className="flex items-center gap-2 text-base">
             <Sparkles className="size-4 text-primary" />
             {t("whats_new_title")}
-            <span className="rounded-full bg-primary/10 px-2 py-0.5 font-mono text-[10px] font-medium text-primary">
+            <span className="rounded-full bg-primary/10 px-2 py-0.5 font-mono text-[11px] font-medium text-primary">
               v{entries[0].version}
             </span>
           </DialogTitle>
@@ -73,7 +73,7 @@ export function WhatsNew() {
               {/* Only worth naming the version when they skipped a release and
                   are catching up on more than one. */}
               {entries.length > 1 && (
-                <div className="font-mono text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+                <div className="font-mono text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
                   {t("version")} {entry.version}
                 </div>
               )}

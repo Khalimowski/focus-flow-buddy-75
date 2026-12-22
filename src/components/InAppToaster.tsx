@@ -2,8 +2,10 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Bell, X } from "lucide-react";
 import { subscribeNotif, type InAppNotif } from "@/lib/notifications";
+import { useTranslation } from "@/lib/i18n";
 
 export function InAppToaster() {
+  const { t } = useTranslation();
   const [items, setItems] = useState<InAppNotif[]>([]);
 
   useEffect(() => {
@@ -17,7 +19,11 @@ export function InAppToaster() {
   }, []);
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 top-[calc(1rem+env(safe-area-inset-top,0px))] z-50 flex flex-col items-center gap-2 px-4">
+    <div
+      role="status"
+      aria-live="polite"
+      className="pointer-events-none fixed inset-x-0 top-[calc(1rem+env(safe-area-inset-top,0px))] z-50 flex flex-col items-center gap-2 px-4"
+    >
       <AnimatePresence>
         {items.slice(0, 3).map((n) => (
           <motion.div
@@ -36,6 +42,7 @@ export function InAppToaster() {
               {n.body && <div className="mt-0.5 text-xs text-muted-foreground">{n.body}</div>}
             </div>
             <button
+              aria-label={t("close")}
               onClick={() => setItems((cur) => cur.filter((x) => x.id !== n.id))}
               className="rounded-md p-1 text-muted-foreground transition hover:bg-secondary"
             >

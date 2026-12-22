@@ -3,7 +3,8 @@ import { StatusBar } from "@capacitor/status-bar";
 import { CapacitorCalendar } from "@ebarooni/capacitor-calendar";
 import { Capacitor, registerPlugin, SystemBars, SystemBarsStyle } from "@capacitor/core";
 import { App } from "@capacitor/app";
-import { loadJSON, saveJSON, STORAGE_KEYS } from "./storage";
+import { loadJSON, registerSaveListener, saveJSON, STORAGE_KEYS } from "./storage";
+import { nextWeeklyAt, weeklyTodoText } from "./weeklyTodo";
 import { translations, useI18nStore, type VibrationType } from "./i18n";
 import { recordStat } from "./stats";
 import { recordHabitTick } from "./habitLog";
@@ -155,6 +156,7 @@ export async function applyVibrationSetting() {
     // Re-armed rather than cancelled above: scheduling by the same id replaces
     // it, which is all it takes to pick up the new channel.
     await refreshEndOfDayPrompt();
+    await refreshWeeklyTodoPrompt();
   } catch (e) {
     console.warn("[Native] applyVibrationSetting failed", e);
   }
@@ -401,6 +403,56 @@ export async function refreshEndOfDayPrompt() {
     });
   } catch (e) {
     console.warn("[Native] refreshEndOfDayPrompt failed", e);
+  }
+}
+
+// --- Weekly to-do reminder ---
+// Same shape as the end-of-day reminder: one one-shot notification under a
+// fixed id, re-armed from storage so the count is current when it fires and
+// an empty list stays silent. reconcileNotifications leaves its type alone.
+const TODO_WEEKLY_NOTIF_ID = hashId("todo:weekly");
+
+/**
+ * Arm (or clear) the weekly "your to-do list is waiting" reminder for the next
+ * occurrence of the chosen weekday and time. Idempotent — called on every
+ * reconcile (boot, resume, sync pull), every to-do save and setting change.
+ */
+export async function refreshWeeklyTodoPrompt() {
+  if (!isNative()) return;
+  try {
+    const settings = useI18nStore.getState();
+    const items = loadJSON<{ title: string; done: boolean }[]>(STORAGE_KEYS.todo, []);
+    const text = settings.todoWeekly
+      ? weeklyTodoText(
+          items.filter((i) => !i.done).map((i) => i.title),
+          settings.language,
+        )
+      : null;
+    if (!text) {
+      await cancelNative([TODO_WEEKLY_NOTIF_ID]);
+      return;
+    }
+
+    await ensureChannel();
+    await LocalNotifications.schedule({
+      notifications: [
+        {
+          id: TODO_WEEKLY_NOTIF_ID,
+          title: text.title,
+          body: text.body,
+          schedule: {
+            at: nextWeeklyAt(new Date(), settings.todoWeeklyDay, settings.todoWeeklyTime),
+            allowWhileIdle: true,
+          },
+          channelId: currentChannelId(),
+          smallIcon: "ic_stat_icon",
+          sound: "boink",
+          extra: { type: "todo-weekly" },
+        },
+      ],
+    });
+  } catch (e) {
+    console.warn("[Native] refreshWeeklyTodoPrompt failed", e);
   }
 }
 
@@ -763,6 +815,9 @@ export async function reconcileNotifications() {
   } catch (e) {
     console.warn("[Native] reconcileNotifications failed", e);
   }
+  // Boot, resume and sync pulls all pass through here, so the weekly count
+  // follows to-do changes made on another device too.
+  await refreshWeeklyTodoPrompt();
 }
 
 // Set once initNative has run. The screen re-runs its boot effect on every
@@ -777,6 +832,10 @@ export async function initNative() {
   if (!isNative() || nativeInitialized) return;
   nativeInitialized = true;
   console.log("[Native] Initializing features...");
+
+  registerSaveListener((key) => {
+    if (key === STORAGE_KEYS.todo) void refreshWeeklyTodoPrompt();
+  });
 
   // Register notification actions
   try {

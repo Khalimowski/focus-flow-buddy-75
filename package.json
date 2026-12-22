@@ -12,7 +12,9 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "test:marketing": "node --test \"scripts/marketing/*.test.mjs\""
+    "test:marketing": "node --test \"scripts/marketing/*.test.mjs\"",
+    "test:unit": "node --test \"src/lib/*.test.ts\"",
+    "test:a11y": "node --test \"scripts/a11y/*.test.mjs\""
   },
   "dependencies": {
     "@capacitor-community/admob": "8.0.0",

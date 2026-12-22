@@ -194,7 +194,7 @@ function PlanOption({
           {monthly ? t("premium_plan_monthly") : t("premium_plan_lifetime")}
         </span>
         {!monthly && (
-          <span className="ml-auto rounded-full bg-mint/15 px-2 py-0.5 text-[10px] font-medium text-mint">
+          <span className="ml-auto rounded-full bg-mint/15 px-2 py-0.5 text-[11px] font-medium text-mint">
             {t("premium_plan_best_value")}
           </span>
         )}

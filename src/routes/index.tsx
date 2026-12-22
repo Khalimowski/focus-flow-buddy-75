@@ -320,6 +320,7 @@ function Home() {
               <button
                 key={t.id}
                 onClick={() => setTab(t.id)}
+                aria-current={active ? "page" : undefined}
                 // Every tab is its own tour anchor, so a step can spotlight
                 // one list instead of the whole bar. Insights keeps the bare
                 // name the Premium and browser tours already point at.
