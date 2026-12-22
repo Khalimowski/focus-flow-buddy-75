@@ -169,6 +169,8 @@ test("badge image is not styled like an article screenshot", () => {
 
 test("build: heroVideo is set only for files that exist", () => {
   const src = makeSrc((s) => {
+    // makeSrc copies the real assets, which now include both videos: start from none.
+    fs.rmSync(path.join(s, "assets", "video"), { recursive: true, force: true });
     fs.mkdirSync(path.join(s, "assets", "video"), { recursive: true });
     fs.writeFileSync(path.join(s, "assets", "video", "hero-pl.webm"), "x");
     for (const l of ["pl", "en"]) {
@@ -183,4 +185,14 @@ test("build: heroVideo is set only for files that exist", () => {
   assert.ok(read(out, "pl", "index.html").includes('src="/site-assets/video/hero-pl.webm"'));
   assert.ok(!read(out, "en", "index.html").includes("<video"));
   assert.ok(fs.existsSync(path.join(out, "site-assets", "video", "hero-pl.webm")));
+});
+
+test("hero videos: both exist, are WebM, fit the 500 KB budget", () => {
+  for (const l of ["pl", "en"]) {
+    const f = path.join(ROOT, "marketing", "site", "assets", "video", `hero-${l}.webm`);
+    assert.ok(fs.existsSync(f), `${l}: ${f} is missing`);
+    const bytes = fs.readFileSync(f);
+    assert.deepEqual([...bytes.subarray(0, 4)], [0x1a, 0x45, 0xdf, 0xa3], `${l}: not a WebM/EBML file`);
+    assert.ok(bytes.length <= 500 * 1024, `${l}: ${bytes.length} bytes is over the budget`);
+  }
 });
